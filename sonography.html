@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonography & Ultrasound Scans | LifeCare Diagnostics</title>
+    <meta name="description" content="NABL accredited sonography and ultrasound imaging center. Offering pregnancy scans, abdominal Dopplers, thyroid ultrasounds and 2D Echocardiography with expert radiologists.">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Early theme init script to avoid FOUC -->
+    <script src="js/theme.js"></script>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Top Bar & Main Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-left">
+                    <div class="top-bar-info">
+                        <i data-lucide="phone" style="width: 14px; height: 14px;"></i>
+                        <span>Emergency: +1 (800) 555-0199</span>
+                    </div>
+                    <div class="top-bar-info">
+                        <i data-lucide="mail" style="width: 14px; height: 14px;"></i>
+                        <span>support@lifecarehealth.com</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="top-bar-info">
+                        <i data-lucide="clock" style="width: 14px; height: 14px;"></i>
+                        <span>24/7 Emergency & Lab Services</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <nav class="main-navbar">
+                <!-- Logo -->
+                <a href="index.html" class="logo" id="header-logo">
+                    <i data-lucide="heart-pulse" style="width: 28px; height: 28px;"></i>
+                    LifeCare<span>Center</span>
+                </a>
+
+                <!-- Navigation Center Menu -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="tests.html" class="nav-link">Individual Tests</a></li>
+                    <li><a href="packages.html" class="nav-link">Health Packages</a></li>
+                    <li><a href="sonography.html" class="nav-link active">Sonography</a></li>
+                    <li><a href="index.html#other-services" class="nav-link">Other Services</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                    <li class="nav-menu-cta" style="display: none;">
+                        <a href="appointment.html" class="btn btn-primary" style="display: block; width: 100%;">Book Appointment</a>
+                    </li>
+                </ul>
+
+                <!-- Actions Right -->
+                <div class="nav-actions">
+                    <!-- Theme Toggler Switch -->
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch" for="theme-toggle-chk">
+                            <input type="checkbox" id="theme-toggle-chk">
+                            <span class="slider-toggle">
+                                <i data-lucide="sun"></i>
+                                <i data-lucide="moon"></i>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+                        <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
+                    </a>
+
+                    <!-- Book Appointment CTA -->
+                    <a href="appointment.html" class="btn btn-primary nav-cta-btn">
+                        <i data-lucide="calendar" style="width: 16px; height: 16px;"></i> Book Appointment
+                    </a>
+
+                    <!-- Mobile Hamburger Toggle -->
+                    <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle Mobile Menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Subpage Hero Header -->
+    <section class="subpage-hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.75) 100%); padding: 140px 0 60px; color: #ffffff; text-align: center;">
+        <div class="container animate-up">
+            <h1 style="color: #ffffff; font-size: 2.75rem; margin-bottom: 12px;">Premium Sonography & Ultrasounds</h1>
+            <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.85); max-width: 600px; margin: 0 auto;">Painless, radiation-free medical imaging conducted on automated scanners by specialist radiologists.</p>
+        </div>
+    </section>
+
+    <!-- Scanning Services Grid -->
+    <section style="padding: 80px 0;">
+        <div class="container">
+            <div class="grid-2" style="align-items: center; margin-bottom: 60px; gap: 40px;">
+                <div class="zoom-wrapper animate-left" style="border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border: 4px solid var(--glass-border);">
+                    <img src="assets/services/sonography.png" alt="Advanced GE Voluson Ultrasound Machine" style="width: 100%; border-radius: var(--radius-md);">
+                </div>
+                <div class="animate-right">
+                    <span class="section-tag">Clinical Equipment</span>
+                    <h2 style="font-size: 2rem; margin-bottom: 20px;">State-of-the-Art 3D/4D Transducers</h2>
+                    <p style="margin-bottom: 16px;">
+                        LifeCare Sonography Wing employs premium GE Voluson ultrasound machines. By utilizing high-frequency acoustic waves, our machinery generates real-time, high-density visualization of fetal growths, pelvic details, vascular flows, and abdominal tissues.
+                    </p>
+                    <p style="margin-bottom: 20px; font-weight: 600; color: var(--primary);">
+                        All procedures are conducted in absolute privacy, with digital reports compiled and signed off by senior consulting radiologists.
+                    </p>
+                    <div style="display: flex; gap: 16px;">
+                        <a href="appointment.html?service=sonography" class="btn btn-primary">Schedule a Scan Slot</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Cards List -->
+            <div class="grid-3" style="margin-top: 50px;">
+                <!-- Scan 1 -->
+                <div class="glass-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <span class="badge badge-success">Pregnancy Growth</span>
+                        </div>
+                        <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Obstetric 3D/4D Pregnancy Scan</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+                            Tracks gestational growth, placenta placement, fetal heart rate, and developmental milestones in high detail.
+                        </p>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); border-top: 1px dashed var(--border-color); padding-top: 12px; margin-bottom: 20px;">
+                            <p style="margin-bottom: 4px;"><i data-lucide="user" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Radiologist: Dr. Aisha Rahman</p>
+                            <p><i data-lucide="clipboard" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Prep: Drink 4 glasses of water</p>
+                        </div>
+                    </div>
+                    <button onclick="addToCart({id: 'sono-pregnancy', name: 'Obstetric Pregnancy Scan', price: 0})" class="btn btn-primary" style="width: 100%;">Book Scan Slot</button>
+                </div>
+
+                <!-- Scan 2 -->
+                <div class="glass-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <span class="badge badge-info">Abdomen & Pelvis</span>
+                        </div>
+                        <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Whole Abdomen & Pelvis Scan</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+                            Evaluates internal organs including liver, kidneys, gallbladder, pancreas, spleen, and bladder structures.
+                        </p>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); border-top: 1px dashed var(--border-color); padding-top: 12px; margin-bottom: 20px;">
+                            <p style="margin-bottom: 4px;"><i data-lucide="user" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Radiologist: Dr. Aisha Rahman</p>
+                            <p><i data-lucide="clipboard" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Prep: Fasting for 6 hours</p>
+                        </div>
+                    </div>
+                    <button onclick="addToCart({id: 'sono-abdomen', name: 'Whole Abdomen Scan', price: 0})" class="btn btn-primary" style="width: 100%;">Book Scan Slot</button>
+                </div>
+
+                <!-- Scan 3 -->
+                <div class="glass-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <span class="badge badge-warning">Vascular</span>
+                        </div>
+                        <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Color Doppler (Arterial/Venous)</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+                            Maps blood flow velocity and clots within key arteries and veins of lower extremities or carotid paths.
+                        </p>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); border-top: 1px dashed var(--border-color); padding-top: 12px; margin-bottom: 20px;">
+                            <p style="margin-bottom: 4px;"><i data-lucide="user" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Radiologist: Dr. Sarah Jenkins</p>
+                            <p><i data-lucide="clipboard" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Prep: No special preparation</p>
+                        </div>
+                    </div>
+                    <button onclick="addToCart({id: 'sono-doppler', name: 'Vascular Color Doppler Scan', price: 0})" class="btn btn-primary" style="width: 100%;">Book Scan Slot</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Column 1 -->
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
+                        LifeCare<span>Center</span>
+                    </a>
+                    <p class="footer-text">
+                        LifeCare Hospital & Diagnostic Center is a premium healthcare provider offering NABL-standard medical laboratory testing, expert OPD doctor consultations, and advanced diagnostic imaging.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Linkedin"><i data-lucide="linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Home</a></li>
+                        <li><a href="about.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> About Us</a></li>
+                        <li><a href="tests.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Individual Tests</a></li>
+                        <li><a href="packages.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Health Packages</a></li>
+                        <li><a href="doctors.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> OPD Doctors</a></li>
+                        <li><a href="contact.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="footer-col">
+                    <h4>Diagnostic Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="sonography.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Sonography & Doppler</a></li>
+                        <li><a href="tests.html?category=blood"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Blood Pathology</a></li>
+                        <li><a href="index.html#other-services"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Digital X-Ray</a></li>
+                        <li><a href="tests.html?category=cardiology"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> 2D Echocardiography</a></li>
+                        <li><a href="appointment.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Home Sample Collection</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 -->
+                <div class="footer-col">
+                    <h4>Stay Connected</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Subscribe to our health newsletters for wellness updates and test booking offers.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+                        <input type="email" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-secondary btn-icon" aria-label="Subscribe"><i data-lucide="send" style="width: 16px; height: 16px;"></i></button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 LifeCare Hospital & Diagnostic Center. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/18005550199" target="_blank" class="float-btn float-whatsapp pulse-green" aria-label="Chat on WhatsApp">
+            <i data-lucide="message-square"></i>
+            <span class="float-btn-tooltip">Chat with us</span>
+        </a>
+        <!-- Call -->
+        <a href="tel:+18005550199" class="float-btn float-call pulse-blue" aria-label="Call Emergency Line">
+            <i data-lucide="phone"></i>
+            <span class="float-btn-tooltip">Call Emergency Desk</span>
+        </a>
+        <!-- Book Appointment Calendar -->
+        <a href="appointment.html" class="float-btn float-appointment" aria-label="Book Appointment Now">
+            <i data-lucide="calendar"></i>
+            <span class="float-btn-tooltip">Book Appointment</span>
+        </a>
+        <!-- Back to Top -->
+        <button id="back-to-top" class="float-btn float-backtop" aria-label="Back To Top">
+            <i data-lucide="arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

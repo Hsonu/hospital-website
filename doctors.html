@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPD Specialist Doctors Directory | LifeCare Hospital</title>
+    <meta name="description" content="View our directory of highly qualified outpatient doctors at LifeCare Hospital. Filtering by Cardiology, Pediatrics, and Neurology. Check consulting times and book slots online.">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Early theme init script to avoid FOUC -->
+    <script src="js/theme.js"></script>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Top Bar & Main Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-left">
+                    <div class="top-bar-info">
+                        <i data-lucide="phone" style="width: 14px; height: 14px;"></i>
+                        <span>Emergency: +1 (800) 555-0199</span>
+                    </div>
+                    <div class="top-bar-info">
+                        <i data-lucide="mail" style="width: 14px; height: 14px;"></i>
+                        <span>support@lifecarehealth.com</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="top-bar-info">
+                        <i data-lucide="clock" style="width: 14px; height: 14px;"></i>
+                        <span>24/7 Emergency & Lab Services</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <nav class="main-navbar">
+                <!-- Logo -->
+                <a href="index.html" class="logo" id="header-logo">
+                    <i data-lucide="heart-pulse" style="width: 28px; height: 28px;"></i>
+                    LifeCare<span>Center</span>
+                </a>
+
+                <!-- Navigation Center Menu -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="tests.html" class="nav-link">Individual Tests</a></li>
+                    <li><a href="packages.html" class="nav-link">Health Packages</a></li>
+                    <li><a href="sonography.html" class="nav-link">Sonography</a></li>
+                    <li><a href="index.html#other-services" class="nav-link">Other Services</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                    <li class="nav-menu-cta" style="display: none;">
+                        <a href="appointment.html" class="btn btn-primary" style="display: block; width: 100%;">Book Appointment</a>
+                    </li>
+                </ul>
+
+                <!-- Actions Right -->
+                <div class="nav-actions">
+                    <!-- Theme Toggler Switch -->
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch" for="theme-toggle-chk">
+                            <input type="checkbox" id="theme-toggle-chk">
+                            <span class="slider-toggle">
+                                <i data-lucide="sun"></i>
+                                <i data-lucide="moon"></i>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+                        <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
+                    </a>
+
+                    <!-- Book Appointment CTA -->
+                    <a href="appointment.html" class="btn btn-primary nav-cta-btn">
+                        <i data-lucide="calendar" style="width: 16px; height: 16px;"></i> Book Appointment
+                    </a>
+
+                    <!-- Mobile Hamburger Toggle -->
+                    <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle Mobile Menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Subpage Hero Header -->
+    <section class="subpage-hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.75) 100%); padding: 140px 0 60px; color: #ffffff; text-align: center;">
+        <div class="container animate-up">
+            <h1 style="color: #ffffff; font-size: 2.75rem; margin-bottom: 12px;">OPD Doctors Directory</h1>
+            <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.85); max-width: 600px; margin: 0 auto;">Select from our board of certified medical specialists. Schedule and pre-book consultation slots.</p>
+        </div>
+    </section>
+
+    <!-- OPD Directory Catalog -->
+    <section style="padding: 80px 0;">
+        <div class="container">
+            
+            <!-- Specialty Filter tabs -->
+            <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; margin-bottom: 40px; text-align: center;">
+                <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1.5px;">Filter Doctors by Department</span>
+                <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;" id="doctor-filters">
+                    <button class="btn btn-outline filter-btn active" data-specialty="all" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">All Specialties</button>
+                    <button class="btn btn-outline filter-btn" data-specialty="cardiology" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Cardiology</button>
+                    <button class="btn btn-outline filter-btn" data-specialty="pediatrics" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Pediatrics</button>
+                    <button class="btn btn-outline filter-btn" data-specialty="neurology" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Neurology</button>
+                </div>
+            </div>
+
+            <!-- Doctors Grid -->
+            <div class="grid-3" id="doctors-list-grid">
+                
+                <!-- Doctor Card 1 -->
+                <div class="glass-card doctor-card-item" data-specialty="cardiology" style="padding: 24px; text-align: center;">
+                    <div class="zoom-wrapper" style="width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 20px; border: 3px solid var(--primary);">
+                        <img src="assets/doctors/doctor1.png" alt="Dr. Sarah Jenkins" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 4px;">Dr. Sarah Jenkins</h3>
+                    <p style="font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 8px;">MD, DNB (Cardiology)</p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">12+ Years Exp • Interventional Cardiology</p>
+                    
+                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 12px; font-size: 0.8rem; margin-bottom: 20px; text-align: left; color: var(--text-secondary);">
+                        <p><i data-lucide="clock" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Mon - Fri: 10:00 AM - 01:00 PM</p>
+                    </div>
+
+                    <!-- Interactive Slot Status Grid -->
+                    <div style="margin-bottom: 20px; text-align: left;">
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Available slots for today:</span>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">10:15 AM</span>
+                            <span class="badge badge-warning" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">11:00 AM</span>
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">12:30 PM</span>
+                        </div>
+                    </div>
+
+                    <a href="appointment.html?doctor=jenkins" class="btn btn-primary" style="width: 100%;">Book Doctor Slot</a>
+                </div>
+
+                <!-- Doctor Card 2 -->
+                <div class="glass-card doctor-card-item" data-specialty="pediatrics" style="padding: 24px; text-align: center;">
+                    <div class="zoom-wrapper" style="width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 20px; border: 3px solid var(--accent);">
+                        <img src="assets/doctors/doctor2.png" alt="Dr. Marcus Vance" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 4px;">Dr. Marcus Vance</h3>
+                    <p style="font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 8px;">MD (Pediatrics), Fellowship Neonatology</p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">8+ Years Exp • Child Growth & Care</p>
+                    
+                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 12px; font-size: 0.8rem; margin-bottom: 20px; text-align: left; color: var(--text-secondary);">
+                        <p><i data-lucide="clock" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Mon - Sat: 02:00 PM - 05:00 PM</p>
+                    </div>
+
+                    <!-- Interactive Slot Status Grid -->
+                    <div style="margin-bottom: 20px; text-align: left;">
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Available slots for today:</span>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">02:00 PM</span>
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">03:30 PM</span>
+                            <span class="badge badge-warning" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">04:15 PM</span>
+                        </div>
+                    </div>
+
+                    <a href="appointment.html?doctor=vance" class="btn btn-primary" style="width: 100%;">Book Doctor Slot</a>
+                </div>
+
+                <!-- Doctor Card 3 -->
+                <div class="glass-card doctor-card-item" data-specialty="neurology" style="padding: 24px; text-align: center;">
+                    <div class="zoom-wrapper" style="width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 20px; border: 3px solid var(--primary);">
+                        <img src="assets/doctors/doctor3.png" alt="Dr. Aisha Rahman" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 4px;">Dr. Aisha Rahman</h3>
+                    <p style="font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 8px;">DM (Neurology), MD Internal Med</p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">15+ Years Exp • Neurological Diagnostics</p>
+                    
+                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 12px; font-size: 0.8rem; margin-bottom: 20px; text-align: left; color: var(--text-secondary);">
+                        <p><i data-lucide="clock" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Tue, Thu, Sat: 11:00 AM - 02:00 PM</p>
+                    </div>
+
+                    <!-- Interactive Slot Status Grid -->
+                    <div style="margin-bottom: 20px; text-align: left;">
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Available slots for today:</span>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">11:15 AM</span>
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">12:00 PM</span>
+                            <span class="badge badge-warning" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">01:30 PM</span>
+                        </div>
+                    </div>
+
+                    <a href="appointment.html?doctor=rahman" class="btn btn-primary" style="width: 100%;">Book Doctor Slot</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Script for filtering doctors locally -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('#doctor-filters .filter-btn');
+            const doctorCards = document.querySelectorAll('.doctor-card-item');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const spec = btn.getAttribute('data-specialty');
+                    doctorCards.forEach(card => {
+                        const cardSpec = card.getAttribute('data-specialty');
+                        if (spec === 'all' || cardSpec === spec) {
+                            card.style.display = 'block';
+                            card.classList.add('animate-fade');
+                        } else {
+                            card.style.display = 'none';
+                            card.classList.remove('animate-fade');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Column 1 -->
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
+                        LifeCare<span>Center</span>
+                    </a>
+                    <p class="footer-text">
+                        LifeCare Hospital & Diagnostic Center is a premium healthcare provider offering NABL-standard medical laboratory testing, expert OPD doctor consultations, and advanced diagnostic imaging.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Linkedin"><i data-lucide="linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Home</a></li>
+                        <li><a href="about.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> About Us</a></li>
+                        <li><a href="tests.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Individual Tests</a></li>
+                        <li><a href="packages.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Health Packages</a></li>
+                        <li><a href="doctors.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> OPD Doctors</a></li>
+                        <li><a href="contact.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="footer-col">
+                    <h4>Diagnostic Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="sonography.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Sonography & Doppler</a></li>
+                        <li><a href="tests.html?category=blood"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Blood Pathology</a></li>
+                        <li><a href="index.html#other-services"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Digital X-Ray</a></li>
+                        <li><a href="tests.html?category=cardiology"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> 2D Echocardiography</a></li>
+                        <li><a href="appointment.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Home Sample Collection</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 -->
+                <div class="footer-col">
+                    <h4>Stay Connected</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Subscribe to our health newsletters for wellness updates and test booking offers.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+                        <input type="email" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-secondary btn-icon" aria-label="Subscribe"><i data-lucide="send" style="width: 16px; height: 16px;"></i></button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 LifeCare Hospital & Diagnostic Center. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/18005550199" target="_blank" class="float-btn float-whatsapp pulse-green" aria-label="Chat on WhatsApp">
+            <i data-lucide="message-square"></i>
+            <span class="float-btn-tooltip">Chat with us</span>
+        </a>
+        <!-- Call -->
+        <a href="tel:+18005550199" class="float-btn float-call pulse-blue" aria-label="Call Emergency Line">
+            <i data-lucide="phone"></i>
+            <span class="float-btn-tooltip">Call Emergency Desk</span>
+        </a>
+        <!-- Book Appointment Calendar -->
+        <a href="appointment.html" class="float-btn float-appointment" aria-label="Book Appointment Now">
+            <i data-lucide="calendar"></i>
+            <span class="float-btn-tooltip">Book Appointment</span>
+        </a>
+        <!-- Back to Top -->
+        <button id="back-to-top" class="float-btn float-backtop" aria-label="Back To Top">
+            <i data-lucide="arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

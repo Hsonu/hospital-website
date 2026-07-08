@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment & Diagnostics | LifeCare</title>
+    <meta name="description" content="Schedule diagnostic tests, health packages, sonography sessions, or OPD doctor consultations. Review your testing cart and secure a time slot online.">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Early theme init script to avoid FOUC -->
+    <script src="js/theme.js"></script>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Top Bar & Main Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-left">
+                    <div class="top-bar-info">
+                        <i data-lucide="phone" style="width: 14px; height: 14px;"></i>
+                        <span>Emergency: +1 (800) 555-0199</span>
+                    </div>
+                    <div class="top-bar-info">
+                        <i data-lucide="mail" style="width: 14px; height: 14px;"></i>
+                        <span>support@lifecarehealth.com</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="top-bar-info">
+                        <i data-lucide="clock" style="width: 14px; height: 14px;"></i>
+                        <span>24/7 Emergency & Lab Services</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <nav class="main-navbar">
+                <!-- Logo -->
+                <a href="index.html" class="logo" id="header-logo">
+                    <i data-lucide="heart-pulse" style="width: 28px; height: 28px;"></i>
+                    LifeCare<span>Center</span>
+                </a>
+
+                <!-- Navigation Center Menu -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="tests.html" class="nav-link">Individual Tests</a></li>
+                    <li><a href="packages.html" class="nav-link">Health Packages</a></li>
+                    <li><a href="sonography.html" class="nav-link">Sonography</a></li>
+                    <li><a href="index.html#other-services" class="nav-link">Other Services</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                    <li class="nav-menu-cta" style="display: none;">
+                        <a href="appointment.html" class="btn btn-primary" style="display: block; width: 100%;">Book Appointment</a>
+                    </li>
+                </ul>
+
+                <!-- Actions Right -->
+                <div class="nav-actions">
+                    <!-- Theme Toggler Switch -->
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch" for="theme-toggle-chk">
+                            <input type="checkbox" id="theme-toggle-chk">
+                            <span class="slider-toggle">
+                                <i data-lucide="sun"></i>
+                                <i data-lucide="moon"></i>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+                        <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
+                    </a>
+
+                    <!-- Book Appointment CTA -->
+                    <a href="appointment.html" class="btn btn-primary nav-cta-btn active">
+                        <i data-lucide="calendar" style="width: 16px; height: 16px;"></i> Book Appointment
+                    </a>
+
+                    <!-- Mobile Hamburger Toggle -->
+                    <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle Mobile Menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Appointment Area -->
+    <section style="padding: 140px 0 80px; background-color: var(--bg-secondary); min-height: 100vh;">
+        <div class="container">
+            <div class="grid-3" style="grid-template-columns: 2fr 1.2fr; gap: 40px; align-items: flex-start;">
+                
+                <!-- Left: Form Wizard -->
+                <div class="glass-card animate-left" style="padding: 40px;">
+                    
+                    <form id="appointment-wizard-form" style="display: flex; flex-direction: column; gap: 24px;">
+                        
+                        <!-- Step 1: Booking Type -->
+                        <div class="wizard-step" id="step-1">
+                            <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary);">Step 1: Select Appointment Type</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <label style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; background: var(--bg-primary);">
+                                    <input type="radio" name="booking-type" value="doctor" checked style="accent-color: var(--primary);">
+                                    <div>
+                                        <span style="font-weight: 700; display: block; font-size: 0.95rem;">OPD Doctor</span>
+                                        <span style="font-size: 0.75rem; color: var(--text-secondary);">Clinic Consultations</span>
+                                    </div>
+                                </label>
+                                <label style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; background: var(--bg-primary);">
+                                    <input type="radio" name="booking-type" value="lab" style="accent-color: var(--primary);">
+                                    <div>
+                                        <span style="font-weight: 700; display: block; font-size: 0.95rem;">Diagnostics</span>
+                                        <span style="font-size: 0.75rem; color: var(--text-secondary);">Pathology & Scans</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Specific Details (Changes dynamically based on Step 1) -->
+                        <div class="wizard-step" id="step-2">
+                            <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary);">Step 2: Choose Details & Time Slot</h3>
+                            
+                            <!-- Doctor Options -->
+                            <div id="wrapper-doctor-select" style="margin-bottom: 16px;">
+                                <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">OPD Specialist</label>
+                                <select id="doctor-select" name="doctor-id" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none; font-family: inherit;">
+                                    <option value="jenkins">Dr. Sarah Jenkins (Cardiology)</option>
+                                    <option value="vance">Dr. Marcus Vance (Pediatrics)</option>
+                                    <option value="rahman">Dr. Aisha Rahman (Neurology)</option>
+                                </select>
+                            </div>
+
+                            <!-- Diagnostic Option details (Shown if radio is 'lab') -->
+                            <div id="wrapper-lab-options" style="display: none; margin-bottom: 16px;">
+                                <div style="margin-bottom: 16px;">
+                                    <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Select Diagnostic Test / Package</label>
+                                    <select id="test-select" name="test-name" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none; font-family: inherit;">
+                                        <option value="test-cbc">Complete Blood Count (CBC)</option>
+                                        <option value="test-lipid">Lipid Profile (Cholesterol)</option>
+                                        <option value="test-thyroid">Thyroid Profile (T3/T4/TSH)</option>
+                                        <option value="test-hba1c">Diabetes HbA1c Screen</option>
+                                        <option value="test-vitd3">Vitamin D3 (25-Hydroxy)</option>
+                                        <option value="test-urine">Urine Routine & Microscopy</option>
+                                        <option value="test-lft">Liver Function Test (LFT)</option>
+                                        <option value="test-kft">Kidney Function Test (KFT)</option>
+                                        <option value="test-covid">Covid-19 RT-PCR Swab</option>
+                                        <option value="test-testosterone">Serum Testosterone</option>
+                                        <option value="pkg-exec">Executive Full Body Checkup</option>
+                                        <option value="pkg-cardiac">Cardiac Screening Package</option>
+                                        <option value="pkg-women">Women's Wellness Screen</option>
+                                        <option value="sono-pregnancy">Obstetric Pregnancy Scan (Sonography)</option>
+                                        <option value="sono-abdomen">Whole Abdomen Scan (Sonography)</option>
+                                        <option value="sono-doppler">Vascular Color Doppler Scan (Sonography)</option>
+                                    </select>
+                                </div>
+                                <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Sample Collection Mode</label>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                                    <label style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px; display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary);">
+                                        <input type="radio" name="collection-mode" value="home" checked style="accent-color: var(--accent);"> Home Sample Draw (Free)
+                                    </label>
+                                    <label style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px; display: flex; align-items: center; gap: 8px; cursor: pointer; background: var(--bg-primary);">
+                                        <input type="radio" name="collection-mode" value="hospital" style="accent-color: var(--accent);"> Hospital Walkthrough
+                                    </label>
+                                </div>
+                                <div id="wrapper-home-address">
+                                    <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Collection Full Address</label>
+                                    <input type="text" id="home-address" name="home-address" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                                </div>
+                            </div>
+
+                            <!-- DateTime Inputs -->
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;" id="wrapper-datetime">
+                                <div>
+                                    <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Consultation Date</label>
+                                    <input type="date" required id="appointment-date" name="appointment-date" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                                </div>
+                                <div>
+                                    <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Time Slot</label>
+                                    <select id="appointment-slot" name="appointment-slot" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none; font-family: inherit;">
+                                        <option value="1000">10:00 AM - 10:30 AM</option>
+                                        <option value="1130">11:30 AM - 12:00 PM</option>
+                                        <option value="1430">02:30 PM - 03:00 PM</option>
+                                        <option value="1600">04:00 PM - 04:30 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Patient Information -->
+                        <div class="wizard-step" id="step-3">
+                            <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary);">Step 3: Patient Details</h3>
+                            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                                <div>
+                                    <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Full Name</label>
+                                    <input type="text" required name="full-name" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                                </div>
+                                <div>
+                                    <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Age</label>
+                                    <input type="number" required name="age" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                                </div>
+                                <div>
+                                    <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Gender</label>
+                                    <select name="gender" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none; font-family: inherit;">
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div>
+                                    <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Contact Phone</label>
+                                    <input type="tel" required name="phone" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                                </div>
+                                <div>
+                                    <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Email Address</label>
+                                    <input type="email" name="email" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Actions -->
+                        <div style="border-top: 1px solid var(--border-color); padding-top: 20px;">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;" id="confirm-booking-btn">Book Appointment</button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Right: Cart System Overview -->
+                <div class="glass-card animate-right" id="cart" style="padding: 30px;">
+                    <h3 style="font-size: 1.35rem; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+                        <span><i data-lucide="shopping-basket" style="color: var(--accent); vertical-align: text-bottom;"></i> Diagnostic Basket</span>
+                        <button onclick="clearCart()" style="background: none; border: none; font-size: 0.8rem; color: var(--text-muted); cursor: pointer; text-decoration: underline;">Clear All</button>
+                    </h3>
+
+                    <!-- Cart Content -->
+                    <div id="cart-items-wrapper" style="display: flex; flex-direction: column; gap: 16px; max-height: 350px; overflow-y: auto; margin-bottom: 20px;">
+                        <!-- Dynamically injected cart items -->
+                    </div>
+
+                    <!-- Total Block (Removed Price) -->
+                    <div style="border-top: 2px solid var(--border-color); padding-top: 16px; display: none;">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem; margin-bottom: 20px;">
+                            <span>Total Due:</span>
+                            <span id="cart-total-price">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Local Booking Helper & Cart Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Form visibility toggles
+            const typeRadio = document.getElementsByName('booking-type');
+            const wrapDoc = document.getElementById('wrapper-doctor-select');
+            const wrapLab = document.getElementById('wrapper-lab-options');
+            const step2Title = document.querySelector('#step-2 h3');
+            
+            typeRadio.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (e.target.value === 'doctor') {
+                        wrapDoc.style.display = 'block';
+                        wrapLab.style.display = 'none';
+                        step2Title.innerText = "Step 2: Choose Doctor & Time Slot";
+                        document.getElementById('appointment-date').setAttribute('required', 'true');
+                    } else {
+                        wrapDoc.style.display = 'none';
+                        wrapLab.style.display = 'block';
+                        step2Title.innerText = "Step 2: Choose Collection Details";
+                        document.getElementById('appointment-date').removeAttribute('required');
+                    }
+                });
+            });
+
+            const collectionRadios = document.getElementsByName('collection-mode');
+            const wrapAddress = document.getElementById('wrapper-home-address');
+            
+            collectionRadios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (e.target.value === 'home') {
+                        wrapAddress.style.display = 'block';
+                        document.getElementById('home-address').setAttribute('required', 'true');
+                    } else {
+                        wrapAddress.style.display = 'none';
+                        document.getElementById('home-address').removeAttribute('required');
+                    }
+                });
+            });
+
+            // Parse URL parameters for dynamic defaults
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // Auto Select Doctor
+            const docParam = urlParams.get('doctor');
+            if (docParam) {
+                document.querySelector('input[name="booking-type"][value="doctor"]').checked = true;
+                const select = document.getElementById('doctor-select');
+                if (docParam === 'jenkins') select.value = 'jenkins';
+                if (docParam === 'vance') select.value = 'vance';
+                if (docParam === 'rahman') select.value = 'rahman';
+                wrapDoc.style.display = 'block';
+                wrapLab.style.display = 'none';
+            }
+
+            // Auto Select Package / Test
+            const pkgParam = urlParams.get('package');
+            if (pkgParam) {
+                document.querySelector('input[name="booking-type"][value="lab"]').checked = true;
+                wrapDoc.style.display = 'none';
+                wrapLab.style.display = 'block';
+                step2Title.innerText = "Step 2: Choose Collection Details";
+                
+                // Add mapping
+                let item = null;
+                if (pkgParam === 'executive') item = {id: 'pkg-exec', name: 'Executive Full Body Check', price: 0};
+                if (pkgParam === 'cardiac') item = {id: 'pkg-cardiac', name: 'Cardiac Screening Package', price: 0};
+                if (pkgParam === 'women') item = {id: 'pkg-women', name: 'Women\'s Wellness Screen', price: 0};
+                
+                if (item) {
+                    let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+                    // check duplicates
+                    if (!cart.some(c => c.id === item.id)) {
+                        cart.push(item);
+                        sessionStorage.setItem('cart', JSON.stringify(cart));
+                        if (typeof updateCartUI !== 'undefined') updateCartUI();
+                    }
+                }
+            }
+
+            // Sync test-select dropdown with cart items or URL params
+            const testSelect = document.getElementById('test-select');
+            
+            // Auto select based on URL param
+            if (pkgParam && testSelect) {
+                if (pkgParam === 'executive') testSelect.value = 'pkg-exec';
+                if (pkgParam === 'cardiac') testSelect.value = 'pkg-cardiac';
+                if (pkgParam === 'women') testSelect.value = 'pkg-women';
+            }
+            
+            // If cart is not empty on load and no URL param is present, select the last item
+            const initialCart = JSON.parse(sessionStorage.getItem('cart')) || [];
+            if (initialCart.length > 0) {
+                // Ensure diagnostics type is active
+                const labRadio = document.querySelector('input[name="booking-type"][value="lab"]');
+                if (labRadio && !docParam && !pkgParam) {
+                    labRadio.checked = true;
+                    wrapDoc.style.display = 'none';
+                    wrapLab.style.display = 'block';
+                    step2Title.innerText = "Step 2: Choose Collection Details";
+                }
+                
+                const lastItem = initialCart[initialCart.length - 1];
+                if (testSelect && lastItem.id) {
+                    testSelect.value = lastItem.id;
+                }
+            }
+
+            // Sync cart when user manually changes selection in the dropdown
+            if (testSelect) {
+                testSelect.addEventListener('change', (e) => {
+                    const selectedVal = e.target.value;
+                    const selectedText = testSelect.options[testSelect.selectedIndex].text;
+                    let cart = [];
+                    cart.push({ id: selectedVal, name: selectedText, price: 0 });
+                    sessionStorage.setItem('cart', JSON.stringify(cart));
+                    renderCartSummary();
+                    if (typeof updateCartUI !== 'undefined') updateCartUI();
+                });
+            }
+
+            // Load today's date constraint for appointment calendar
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointment-date').setAttribute('min', today);
+
+            // Wizard form submission
+            const wizForm = document.getElementById('appointment-wizard-form');
+            wizForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form data dynamically
+                const bookingType = document.querySelector('input[name="booking-type"]:checked').value;
+                const patientName = document.querySelector('input[name="full-name"]').value;
+                const age = document.querySelector('input[name="age"]').value;
+                const gender = document.querySelector('select[name="gender"]').value;
+                const phone = document.querySelector('input[name="phone"]').value;
+                const email = document.querySelector('input[name="email"]').value;
+                const date = document.querySelector('input[name="appointment-date"]').value;
+                const slotSelect = document.querySelector('select[name="appointment-slot"]');
+                const slotText = slotSelect.options[slotSelect.selectedIndex].text;
+                
+                let detailsText = '';
+                let serviceSelected = '';
+                
+                if (bookingType === 'doctor') {
+                    const docSelect = document.querySelector('select[name="doctor-id"]');
+                    const docText = docSelect ? docSelect.options[docSelect.selectedIndex].text : 'Specialist Doctor';
+                    detailsText = `Your appointment with <strong>${docText}</strong> is confirmed for <strong>${patientName}</strong> on <strong>${date}</strong> during the <strong>${slotText}</strong> slot. SMS/Email alerts have been dispatched.`;
+                    serviceSelected = docText;
+                } else {
+                    const testSelect = document.querySelector('select[name="test-name"]');
+                    const testText = testSelect ? testSelect.options[testSelect.selectedIndex].text : 'Selected Test';
+                    const colMode = document.querySelector('input[name="collection-mode"]:checked').value;
+                    const modeText = colMode === 'home' ? 'Home Sample Collection' : 'Hospital Walkthrough';
+                    detailsText = `Your diagnostic booking for <strong>${testText}</strong> (${modeText}) is confirmed for <strong>${patientName}</strong> on <strong>${date}</strong> during the <strong>${slotText}</strong> slot. SMS/Email alerts have been dispatched.`;
+                    serviceSelected = `${testText} (${modeText})`;
+                }
+                
+                // Save booking details to localStorage
+                const newBooking = {
+                    patientName: patientName,
+                    age: age,
+                    gender: gender,
+                    phone: phone,
+                    email: email,
+                    date: date,
+                    slot: slotText,
+                    type: bookingType === 'doctor' ? 'OPD Consultation' : 'Diagnostics',
+                    service: serviceSelected,
+                    address: (bookingType === 'lab' && document.querySelector('input[name="collection-mode"]:checked').value === 'home') ? document.getElementById('home-address').value : '',
+                    status: 'Scheduled',
+                    createdAt: new Date().toISOString()
+                };
+                
+                let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+                appointments.unshift(newBooking);
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+                
+                const detailsEl = document.getElementById('booking-success-details');
+                if (detailsEl) {
+                    detailsEl.innerHTML = detailsText;
+                }
+                
+                // Show custom success popup modal
+                const modal = document.getElementById('booking-success-modal');
+                if (modal) {
+                    modal.classList.add('active');
+                }
+                
+                // Clear cart
+                sessionStorage.removeItem('cart');
+                
+                // Handle close button redirect
+                const closeBtn = document.getElementById('success-modal-close-btn');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        window.location.href = 'index.html';
+                    });
+                }
+            });
+
+            // Initialize Cart display
+            renderCartSummary();
+        });
+
+        // Cart Summary Renderer (No Price)
+        function renderCartSummary() {
+            const wrapper = document.getElementById('cart-items-wrapper');
+            const totalEl = document.getElementById('cart-total-price');
+            
+            if (!wrapper) return;
+
+            let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+            wrapper.innerHTML = '';
+            
+            if (cart.length === 0) {
+                wrapper.innerHTML = `
+                    <div style="text-align: center; padding: 24px; color: var(--text-muted);">
+                        <i data-lucide="shopping-cart" style="width: 32px; height: 32px; margin-bottom: 8px;"></i>
+                        <p style="font-size: 0.85rem;">Your diagnostic basket is empty.</p>
+                        <a href="tests.html" style="font-size: 0.8rem; color: var(--primary); font-weight: 700; text-decoration: underline; margin-top: 8px; display: inline-block;">Browse Catalog</a>
+                    </div>
+                `;
+                if (totalEl) totalEl.innerText = '$0.00';
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+
+            cart.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.setAttribute('style', 'display: flex; justify-content: space-between; align-items: center; background: var(--bg-tertiary); padding: 12px; border-radius: var(--radius-sm);');
+                card.innerHTML = `
+                    <div>
+                        <span style="font-weight: 700; font-size: 0.9rem; display: block; color: var(--text-primary);">${item.name}</span>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" style="background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px;"><i data-lucide="trash-2" style="width: 16px; height: 16px;"></i></button>
+                `;
+                wrapper.appendChild(card);
+            });
+
+            if (totalEl) totalEl.innerText = '$0.00';
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        window.removeFromCart = (idx) => {
+            let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+            cart.splice(idx, 1);
+            sessionStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Sync with navbar cart count
+            const cartBadges = document.querySelectorAll('.cart-badge');
+            const totalItems = cart.length;
+            cartBadges.forEach(badge => {
+                badge.innerText = totalItems;
+                if (totalItems > 0) {
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+            });
+
+            renderCartSummary();
+        };
+
+        window.clearCart = () => {
+            sessionStorage.removeItem('cart');
+            const cartBadges = document.querySelectorAll('.cart-badge');
+            cartBadges.forEach(badge => badge.style.display = 'none');
+            renderCartSummary();
+        };
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Column 1 -->
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
+                        LifeCare<span>Center</span>
+                    </a>
+                    <p class="footer-text">
+                        LifeCare Hospital & Diagnostic Center is a premium healthcare provider offering NABL-standard medical laboratory testing, expert OPD doctor consultations, and advanced diagnostic imaging.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Linkedin"><i data-lucide="linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Home</a></li>
+                        <li><a href="about.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> About Us</a></li>
+                        <li><a href="tests.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Individual Tests</a></li>
+                        <li><a href="packages.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Health Packages</a></li>
+                        <li><a href="doctors.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> OPD Doctors</a></li>
+                        <li><a href="contact.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="footer-col">
+                    <h4>Diagnostic Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="sonography.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Sonography & Doppler</a></li>
+                        <li><a href="tests.html?category=blood"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Blood Pathology</a></li>
+                        <li><a href="index.html#other-services"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Digital X-Ray</a></li>
+                        <li><a href="tests.html?category=cardiology"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> 2D Echocardiography</a></li>
+                        <li><a href="appointment.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Home Sample Collection</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 -->
+                <div class="footer-col">
+                    <h4>Stay Connected</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Subscribe to our health newsletters for wellness updates and test booking offers.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+                        <input type="email" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-secondary btn-icon" aria-label="Subscribe"><i data-lucide="send" style="width: 16px; height: 16px;"></i></button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 LifeCare Hospital & Diagnostic Center. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/18005550199" target="_blank" class="float-btn float-whatsapp" aria-label="Chat on WhatsApp">
+            <i data-lucide="message-square"></i>
+        </a>
+        <!-- Call -->
+        <a href="tel:+18005550199" class="float-btn float-call" aria-label="Call Emergency Line">
+            <i data-lucide="phone"></i>
+        </a>
+        <!-- Book Appointment Calendar -->
+        <a href="appointment.html" class="float-btn float-appointment active" aria-label="Book Appointment Now">
+            <i data-lucide="calendar"></i>
+        </a>
+        <!-- Back to Top -->
+        <button id="back-to-top" class="float-btn float-backtop" aria-label="Back To Top">
+            <i data-lucide="arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- Booking Success Modal -->
+    <div id="booking-success-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content" style="text-align: center; padding: 40px 30px;">
+            <div style="width: 80px; height: 80px; background-color: rgba(16, 185, 129, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                <i data-lucide="check" style="width: 40px; height: 40px; color: #10b981;"></i>
+            </div>
+            <h3 style="font-size: 1.5rem; margin-bottom: 12px; color: var(--text-primary);">Booking Confirmed!</h3>
+            <p id="booking-success-details" style="color: var(--text-secondary); margin-bottom: 30px; font-size: 0.95rem; line-height: 1.6;">
+                Your appointment has been logged successfully. Email & SMS confirmation details have been dispatched to the patient.
+            </p>
+            <button id="success-modal-close-btn" class="btn btn-primary" style="width: 100%;">Back to Home</button>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Portal Login | LifeCare Hospital</title>
+    <meta name="description" content="Access your LifeCare patient dashboard to download diagnostic pathology reports, consult doctor history, or view scheduled appointments. Secure staff portal.">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Early theme init script to avoid FOUC -->
+    <script src="js/theme.js"></script>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Top Bar & Main Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-left">
+                    <div class="top-bar-info">
+                        <i data-lucide="phone" style="width: 14px; height: 14px;"></i>
+                        <span>Emergency: +1 (800) 555-0199</span>
+                    </div>
+                    <div class="top-bar-info">
+                        <i data-lucide="mail" style="width: 14px; height: 14px;"></i>
+                        <span>support@lifecarehealth.com</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="top-bar-info">
+                        <i data-lucide="clock" style="width: 14px; height: 14px;"></i>
+                        <span>24/7 Emergency & Lab Services</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <nav class="main-navbar">
+                <!-- Logo -->
+                <a href="index.html" class="logo" id="header-logo">
+                    <i data-lucide="heart-pulse" style="width: 28px; height: 28px;"></i>
+                    LifeCare<span>Center</span>
+                </a>
+
+                <!-- Navigation Center Menu -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="tests.html" class="nav-link">Individual Tests</a></li>
+                    <li><a href="packages.html" class="nav-link">Health Packages</a></li>
+                    <li><a href="sonography.html" class="nav-link">Sonography</a></li>
+                    <li><a href="index.html#other-services" class="nav-link">Other Services</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                    <li class="nav-menu-cta" style="display: none;">
+                        <a href="appointment.html" class="btn btn-primary" style="display: block; width: 100%;">Book Appointment</a>
+                    </li>
+                </ul>
+
+                <!-- Actions Right -->
+                <div class="nav-actions">
+                    <!-- Theme Toggler Switch -->
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch" for="theme-toggle-chk">
+                            <input type="checkbox" id="theme-toggle-chk">
+                            <span class="slider-toggle">
+                                <i data-lucide="sun"></i>
+                                <i data-lucide="moon"></i>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline active" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+                        <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
+                    </a>
+
+                    <!-- Book Appointment CTA -->
+                    <a href="appointment.html" class="btn btn-primary nav-cta-btn">
+                        <i data-lucide="calendar" style="width: 16px; height: 16px;"></i> Book Appointment
+                    </a>
+
+                    <!-- Mobile Hamburger Toggle -->
+                    <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle Mobile Menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Area Wrapper -->
+    <section style="min-height: calc(100vh - var(--header-height)); display: flex; align-items: center; justify-content: center; padding: 120px 0 80px; background-color: var(--bg-secondary);">
+        <div class="container" style="max-width: 480px; width: 100%;">
+            
+            <!-- Tab switches -->
+            <div style="display: flex; background: var(--bg-tertiary); border-radius: var(--radius-md); padding: 6px; margin-bottom: 24px; border: 1px solid var(--border-color);" id="login-tabs">
+                <button class="btn btn-white" id="tab-patient" style="flex: 1; padding: 10px; font-size: 0.9rem; border-radius: var(--radius-sm); border: none; box-shadow: var(--shadow-sm);">Patient Login</button>
+                <button class="btn" id="tab-doctor" style="flex: 1; padding: 10px; font-size: 0.9rem; border-radius: var(--radius-sm); border: none; background: none; color: var(--text-secondary);">Doctor Portal</button>
+            </div>
+
+            <!-- Patient Form -->
+            <div class="glass-card animate-up" id="form-patient-wrapper" style="padding: 36px;">
+                <h2 style="font-size: 1.5rem; text-align: center; margin-bottom: 24px;">Patient Portal Access</h2>
+                
+                <form onsubmit="event.preventDefault(); alert('Login successful! Redirecting to report portal...'); window.location.href='index.html';" style="display: flex; flex-direction: column; gap: 20px;">
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Registered Email</label>
+                        <div style="position: relative;">
+                            <input type="email" required placeholder="john@example.com" style="width: 100%; border: 1px solid var(--border-color); padding: 12px 12px 12px 40px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                            <i data-lucide="mail" style="position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; color: var(--text-muted);"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Account Password</label>
+                        <div style="position: relative;">
+                            <input type="password" id="pat-password" required placeholder="••••••••" style="width: 100%; border: 1px solid var(--border-color); padding: 12px 40px 12px 40px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                            <i data-lucide="key" style="position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; color: var(--text-muted);"></i>
+                            <button type="button" onclick="togglePass('pat-password', this)" style="position: absolute; right: 14px; top: 14px; border: none; background: none; cursor: pointer; color: var(--text-muted);"><i data-lucide="eye" style="width: 16px; height: 16px;"></i></button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;">
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-secondary);">
+                            <input type="checkbox" style="width: 16px; height: 16px; accent-color: var(--primary);"> Remember Me
+                        </label>
+                        <a href="#" style="color: var(--primary); font-weight: 600;">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login to Dashboard</button>
+                </form>
+
+                <p style="text-align: center; font-size: 0.85rem; margin-top: 24px; color: var(--text-secondary);">
+                    New patient? <a href="#" style="color: var(--accent); font-weight: 700;">Create Health Account</a>
+                </p>
+            </div>
+
+            <!-- Doctor Form -->
+            <div class="glass-card" id="form-doctor-wrapper" style="padding: 36px; display: none;">
+                <h2 style="font-size: 1.5rem; text-align: center; margin-bottom: 24px;">Clinical Staff Access</h2>
+                
+                <form onsubmit="event.preventDefault(); alert('Staff credentials validated! Loading scheduling dashboard...'); window.location.href='doctor-dashboard.html';" style="display: flex; flex-direction: column; gap: 20px;">
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Medical Registry ID</label>
+                        <div style="position: relative;">
+                            <input type="text" required placeholder="MED-990-202" style="width: 100%; border: 1px solid var(--border-color); padding: 12px 12px 12px 40px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                            <i data-lucide="shield" style="position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; color: var(--text-muted);"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Staff Passcode</label>
+                        <div style="position: relative;">
+                            <input type="password" id="doc-password" required placeholder="••••••••" style="width: 100%; border: 1px solid var(--border-color); padding: 12px 40px 12px 40px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                            <i data-lucide="key" style="position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; color: var(--text-muted);"></i>
+                            <button type="button" onclick="togglePass('doc-password', this)" style="position: absolute; right: 14px; top: 14px; border: none; background: none; cursor: pointer; color: var(--text-muted);"><i data-lucide="eye" style="width: 16px; height: 16px;"></i></button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary" style="width: 100%;">Authorize Portal Login</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Page Specific Script for switching tabs & passwords -->
+    <script>
+        const btnPat = document.getElementById('tab-patient');
+        const btnDoc = document.getElementById('tab-doctor');
+        const wrapPat = document.getElementById('form-patient-wrapper');
+        const wrapDoc = document.getElementById('form-doctor-wrapper');
+
+        btnPat.addEventListener('click', () => {
+            btnPat.className = "btn btn-white";
+            btnPat.style.background = "var(--bg-primary)";
+            btnPat.style.color = "var(--text-primary)";
+            btnPat.style.boxShadow = "var(--shadow-sm)";
+
+            btnDoc.className = "btn";
+            btnDoc.style.background = "none";
+            btnDoc.style.color = "var(--text-secondary)";
+            btnDoc.style.boxShadow = "none";
+
+            wrapPat.style.display = "block";
+            wrapDoc.style.display = "none";
+            wrapPat.classList.add('animate-fade');
+
+            // Auto-fill patient details for testing
+            const emailInput = document.querySelector('#form-patient-wrapper input[type="email"]');
+            if (emailInput) emailInput.value = "patient@lifecare.com";
+            const passInput = document.getElementById('pat-password');
+            if (passInput) passInput.value = "12345678";
+        });
+
+        btnDoc.addEventListener('click', () => {
+            btnDoc.className = "btn btn-white";
+            btnDoc.style.background = "var(--bg-primary)";
+            btnDoc.style.color = "var(--text-primary)";
+            btnDoc.style.boxShadow = "var(--shadow-sm)";
+
+            btnPat.className = "btn";
+            btnPat.style.background = "none";
+            btnPat.style.color = "var(--text-secondary)";
+            btnPat.style.boxShadow = "none";
+
+            wrapDoc.style.display = "block";
+            wrapPat.style.display = "none";
+            wrapDoc.classList.add('animate-fade');
+
+            // Auto-fill doctor details for testing
+            const regInput = document.querySelector('#form-doctor-wrapper input[type="text"]');
+            if (regInput) regInput.value = "MED-990-202";
+            const passInput = document.getElementById('doc-password');
+            if (passInput) passInput.value = "12345678";
+        });
+
+        function togglePass(id, btn) {
+            const el = document.getElementById(id);
+            const icon = btn.querySelector('i') || btn;
+            if (el.type === "password") {
+                el.type = "text";
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                el.type = "password";
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // Auto-fill active tab on initial page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const emailInput = document.querySelector('#form-patient-wrapper input[type="email"]');
+            if (emailInput) emailInput.value = "patient@lifecare.com";
+            const passInput = document.getElementById('pat-password');
+            if (passInput) passInput.value = "12345678";
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Column 1 -->
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
+                        LifeCare<span>Center</span>
+                    </a>
+                    <p class="footer-text">
+                        LifeCare Hospital & Diagnostic Center is a premium healthcare provider offering NABL-standard medical laboratory testing, expert OPD doctor consultations, and advanced diagnostic imaging.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Linkedin"><i data-lucide="linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Home</a></li>
+                        <li><a href="about.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> About Us</a></li>
+                        <li><a href="tests.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Individual Tests</a></li>
+                        <li><a href="packages.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Health Packages</a></li>
+                        <li><a href="doctors.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> OPD Doctors</a></li>
+                        <li><a href="contact.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="footer-col">
+                    <h4>Diagnostic Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="sonography.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Sonography & Doppler</a></li>
+                        <li><a href="tests.html?category=blood"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Blood Pathology</a></li>
+                        <li><a href="index.html#other-services"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Digital X-Ray</a></li>
+                        <li><a href="tests.html?category=cardiology"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> 2D Echocardiography</a></li>
+                        <li><a href="appointment.html"><i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i> Home Sample Collection</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 -->
+                <div class="footer-col">
+                    <h4>Stay Connected</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Subscribe to our health newsletters for wellness updates and test booking offers.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+                        <input type="email" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-secondary btn-icon" aria-label="Subscribe"><i data-lucide="send" style="width: 16px; height: 16px;"></i></button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 LifeCare Hospital & Diagnostic Center. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/18005550199" target="_blank" class="float-btn float-whatsapp" aria-label="Chat on WhatsApp">
+            <i data-lucide="message-square"></i>
+        </a>
+        <!-- Call -->
+        <a href="tel:+18005550199" class="float-btn float-call" aria-label="Call Emergency Line">
+            <i data-lucide="phone"></i>
+        </a>
+        <!-- Book Appointment Calendar -->
+        <a href="appointment.html" class="float-btn float-appointment" aria-label="Book Appointment Now">
+            <i data-lucide="calendar"></i>
+        </a>
+        <!-- Back to Top -->
+        <button id="back-to-top" class="float-btn float-backtop" aria-label="Back To Top">
+            <i data-lucide="arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

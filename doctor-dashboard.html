@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Scheduling Dashboard - LifeCare Hospital</title>
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Early theme init script to avoid FOUC -->
+    <script src="js/theme.js"></script>
+    
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stat-num {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+        }
+        .dashboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .dashboard-table th {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            padding: 16px 20px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .dashboard-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        .dashboard-table tr:last-child td {
+            border-bottom: none;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .status-scheduled {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+        .status-completed {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        .status-cancelled {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .action-btn-complete {
+            color: #10b981;
+        }
+        .action-btn-complete:hover {
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+        .action-btn-cancel {
+            color: #ef4444;
+        }
+        .action-btn-cancel:hover {
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+        @media (max-width: 992px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 576px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">    <!-- Top Bar & Main Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-left">
+                    <div class="top-bar-info">
+                        <i data-lucide="phone" style="width: 14px; height: 14px;"></i>
+                        <span>Emergency: +1 (800) 555-0199</span>
+                    </div>
+                    <div class="top-bar-info">
+                        <i data-lucide="mail" style="width: 14px; height: 14px;"></i>
+                        <span>support@lifecarehealth.com</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="top-bar-info">
+                        <i data-lucide="clock" style="width: 14px; height: 14px;"></i>
+                        <span>24/7 Emergency & Lab Services</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <nav class="main-navbar">
+                <!-- Logo -->
+                <a href="index.html" class="logo" id="header-logo">
+                    <i data-lucide="heart-pulse" style="width: 28px; height: 28px;"></i>
+                    LifeCare<span>Center</span>
+                </a>
+
+                <!-- Navigation Center Menu -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="tests.html" class="nav-link">Individual Tests</a></li>
+                    <li><a href="packages.html" class="nav-link">Health Packages</a></li>
+                    <li><a href="doctors.html" class="nav-link">OPD Doctors</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                </ul>
+
+                <!-- Right Actions -->
+                <div class="nav-actions">
+                    <!-- Theme Toggler Switch -->
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch" for="theme-toggle-chk">
+                            <input type="checkbox" id="theme-toggle-chk">
+                            <span class="slider-toggle">
+                                <i data-lucide="sun"></i>
+                                <i data-lucide="moon"></i>
+                            </span>
+                        </label>
+                    </div>
+                    <!-- Doctor Logout -->
+                    <button onclick="logoutDoctor()" class="btn btn-secondary" style="display: flex; align-items: center; gap: 8px; font-weight: 700; border-radius: var(--radius-sm);">
+                        <i data-lucide="log-out" style="width: 16px; height: 16px;"></i> Logout
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Dashboard Main Area -->
+    <main style="padding: 140px 0 80px; background-color: var(--bg-secondary); min-height: 100vh;">
+        <div class="container">
+            
+            <!-- Welcome Header -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px;">
+                <div>
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">Clinical Panel</span>
+                    <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--text-primary); margin-top: 4px;">Welcome, Dr. Jenkins</h1>
+                </div>
+                <div style="background: var(--bg-primary); padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-weight: 600; display: flex; align-items: center; gap: 8px; font-size: 0.9rem;">
+                    <i data-lucide="calendar" style="color: var(--primary); width: 18px; height: 18px;"></i>
+                    <span id="current-date-display">Wednesday, July 8, 2026</span>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="dashboard-grid">
+                <!-- Stat 1 -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                        <i data-lucide="clipboard-list"></i>
+                    </div>
+                    <div>
+                        <div id="stat-total" class="stat-num">0</div>
+                        <div class="stat-label">Total Bookings</div>
+                    </div>
+                </div>
+                <!-- Stat 2 -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981;">
+                        <i data-lucide="user-check"></i>
+                    </div>
+                    <div>
+                        <div id="stat-opd" class="stat-num">0</div>
+                        <div class="stat-label">OPD Consults</div>
+                    </div>
+                </div>
+                <!-- Stat 3 -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                        <i data-lucide="flask-conical"></i>
+                    </div>
+                    <div>
+                        <div id="stat-diagnostics" class="stat-num">0</div>
+                        <div class="stat-label">Diagnostics</div>
+                    </div>
+                </div>
+                <!-- Stat 4 -->
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                        <i data-lucide="home"></i>
+                    </div>
+                    <div>
+                        <div id="stat-home" class="stat-num">0</div>
+                        <div class="stat-label">Home Collections</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Table Card -->
+            <div class="glass-card" style="padding: 30px; margin-bottom: 40px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 10px;">
+                        <i data-lucide="clock" style="color: var(--primary);"></i> Active Scheduling Queue
+                    </h3>
+                    <button onclick="clearAllAppointments()" class="btn" style="padding: 6px 12px; font-size: 0.8rem; border-color: var(--border-color); color: var(--text-secondary); background: none; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                        Reset Queue
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Patient Details</th>
+                                <th>Type</th>
+                                <th>Service Requested</th>
+                                <th>Date & Time</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-tbody">
+                            <!-- Populated via Javascript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0; text-align: center;">
+                <p>&copy; 2026 LifeCare Hospital & Diagnostic Center. Clinical Portal Admin Access.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        // Log out Doctor
+        function logoutDoctor() {
+            alert("Logging out of Clinical Panel...");
+            window.location.href = 'login.html';
+        }
+
+        // Initialize Mock Data if LocalStorage is empty
+        function initializeMockData() {
+            let appointments = JSON.parse(localStorage.getItem('appointments'));
+            
+            // If empty, preload mock bookings
+            if (!appointments || appointments.length === 0) {
+                const todayStr = new Date().toISOString().split('T')[0];
+                const tomorrowStr = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+                
+                appointments = [
+                    {
+                        patientName: "Jane Doe",
+                        age: "28",
+                        gender: "Female",
+                        phone: "+1 (555) 123-4567",
+                        email: "jane@example.com",
+                        date: tomorrowStr,
+                        slot: "10:00 AM - 10:30 AM",
+                        type: "OPD Consultation",
+                        service: "Dr. Sarah Jenkins (Cardiology)",
+                        status: "Scheduled",
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        patientName: "Richard Roe",
+                        age: "45",
+                        gender: "Male",
+                        phone: "+1 (555) 987-6543",
+                        email: "richard@example.com",
+                        date: tomorrowStr,
+                        slot: "11:30 AM - 12:00 PM",
+                        type: "Diagnostics",
+                        service: "Complete Blood Count (CBC) (Home Sample Collection)",
+                        address: "742 Evergreen Terrace, Sector 4, City Hub",
+                        status: "Scheduled",
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        patientName: "Baby Vance",
+                        age: "5",
+                        gender: "Male",
+                        phone: "+1 (555) 555-0123",
+                        email: "parent@example.com",
+                        date: todayStr,
+                        slot: "02:30 PM - 03:00 PM",
+                        type: "OPD Consultation",
+                        service: "Dr. Marcus Vance (Pediatrics)",
+                        status: "Completed",
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+            }
+        }
+
+        // Render Dashboard Table and Stats
+        function renderDashboard() {
+            initializeMockData();
+            
+            const appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+            const tbody = document.getElementById('dashboard-tbody');
+            
+            // Clear current table rows
+            tbody.innerHTML = '';
+            
+            // Stats variables
+            let total = appointments.length;
+            let opd = 0;
+            let diagnostics = 0;
+            let homeCollections = 0;
+            
+            if (total === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                            <i data-lucide="inbox" style="width: 32px; height: 32px; margin-bottom: 8px;"></i>
+                            <p>No active appointments found in the scheduler grid.</p>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                appointments.forEach((item, index) => {
+                    // Update stats counters
+                    if (item.type === 'OPD Consultation') {
+                        opd++;
+                    } else if (item.type === 'Diagnostics') {
+                        diagnostics++;
+                        if (item.service.includes('Home')) {
+                            homeCollections++;
+                        }
+                    }
+                    
+                    const row = document.createElement('tr');
+                    
+                    // Status styling class
+                    let statusClass = 'status-scheduled';
+                    if (item.status === 'Completed') statusClass = 'status-completed';
+                    if (item.status === 'Cancelled') statusClass = 'status-cancelled';
+                    
+                    let addressHtml = '';
+                    if (item.address) {
+                        addressHtml = `<div style="font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-top: 4px; display: flex; align-items: center; gap: 4px;"><i data-lucide="map-pin" style="width: 12px; height: 12px;"></i> Address: ${item.address}</div>`;
+                    }
+
+                    row.innerHTML = `
+                        <td>
+                            <div style="font-weight: 700; color: var(--text-primary);">${item.patientName}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Age: ${item.age} | ${item.gender}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">${item.phone}</div>
+                            ${addressHtml}
+                        </td>
+                        <td>
+                            <span style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">${item.type}</span>
+                        </td>
+                        <td>
+                            <div style="font-size: 0.85rem; color: var(--text-primary);">${item.service}</div>
+                        </td>
+                        <td>
+                            <div style="font-weight: 600; color: var(--text-primary);">${item.date}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">${item.slot}</div>
+                        </td>
+                        <td>
+                            <span class="status-pill ${statusClass}">${item.status}</span>
+                        </td>
+                        <td style="text-align: right;">
+                            <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                                <button onclick="updateStatus(${index}, 'Completed')" class="action-btn action-btn-complete" title="Mark Completed" ${item.status !== 'Scheduled' ? 'disabled style="opacity:0.3; cursor:default;"' : ''}>
+                                    <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
+                                </button>
+                                <button onclick="updateStatus(${index}, 'Cancelled')" class="action-btn action-btn-cancel" title="Cancel Appointment" ${item.status !== 'Scheduled' ? 'disabled style="opacity:0.3; cursor:default;"' : ''}>
+                                    <i data-lucide="x-circle" style="width: 18px; height: 18px;"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+            
+            // Set stats values
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-opd').innerText = opd;
+            document.getElementById('stat-diagnostics').innerText = diagnostics;
+            document.getElementById('stat-home').innerText = homeCollections;
+            
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // Update Appointment Status (Complete / Cancel)
+        window.updateStatus = function(index, newStatus) {
+            let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+            if (appointments[index]) {
+                appointments[index].status = newStatus;
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+                renderDashboard();
+            }
+        };
+
+        // Reset Queue
+        window.clearAllAppointments = function() {
+            if (confirm("Are you sure you want to reset the appointments database to default mock data?")) {
+                localStorage.removeItem('appointments');
+                renderDashboard();
+            }
+        };
+
+        // Initialize display
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current date string
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date-display').innerText = new Date().toLocaleDateString('en-US', options);
+            
+            renderDashboard();
+        });
+    </script>
+</body>
+</html>
