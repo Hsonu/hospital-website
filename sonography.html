@@ -74,19 +74,8 @@
 
                 <!-- Actions Right -->
                 <div class="nav-actions">
-                    <!-- Theme Toggler Switch -->
-                    <div class="theme-switch-wrapper">
-                        <label class="theme-switch" for="theme-toggle-chk">
-                            <input type="checkbox" id="theme-toggle-chk">
-                            <span class="slider-toggle">
-                                <i data-lucide="sun"></i>
-                                <i data-lucide="moon"></i>
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- Login Button -->
-                    <a href="login.html" class="btn btn-outline" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+<!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline" id="nav-login-btn">
                         <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
                     </a>
 
@@ -105,39 +94,38 @@
     </header>
 
     <!-- Subpage Hero Header -->
-    <section class="subpage-hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.75) 100%); padding: 140px 0 60px; color: #ffffff; text-align: center;">
+    <section class="subpage-hero" style="background: var(--primary); padding: 160px 0 80px; color: #ffffff; text-align: center;">
         <div class="container animate-up">
-            <h1 style="color: #ffffff; font-size: 2.75rem; margin-bottom: 12px;">Premium Sonography & Ultrasounds</h1>
+            <span class="section-tag" style="color: var(--accent);">Premium Sonography & Ultrasounds</span>
+            <h1 style="color: #ffffff; font-size: 3rem; margin-top: 8px; margin-bottom: 16px;">Diagnostic Imaging Center</h1>
             <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.85); max-width: 600px; margin: 0 auto;">Painless, radiation-free medical imaging conducted on automated scanners by specialist radiologists.</p>
         </div>
     </section>
 
     <!-- Scanning Services Grid -->
-    <section style="padding: 80px 0;">
+    <section style="padding: 100px 0; background-color: var(--bg-primary);">
         <div class="container">
-            <div class="grid-2" style="align-items: center; margin-bottom: 60px; gap: 40px;">
-                <div class="zoom-wrapper animate-left" style="border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border: 4px solid var(--glass-border);">
-                    <img src="assets/services/sonography.png" alt="Advanced GE Voluson Ultrasound Machine" style="width: 100%; border-radius: var(--radius-md);">
+            <div class="asym-row" style="margin-bottom: 80px;">
+                <div class="image-offset-frame">
+                    <img src="assets/services/sonography.png" alt="Advanced GE Voluson Ultrasound Machine" style="width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);">
                 </div>
                 <div class="animate-right">
                     <span class="section-tag">Clinical Equipment</span>
-                    <h2 style="font-size: 2rem; margin-bottom: 20px;">State-of-the-Art 3D/4D Transducers</h2>
-                    <p style="margin-bottom: 16px;">
+                    <h2 class="section-title">State-of-the-Art Transducers</h2>
+                    <p style="margin-bottom: 20px; color: var(--text-secondary);">
                         LifeCare Sonography Wing employs premium GE Voluson ultrasound machines. By utilizing high-frequency acoustic waves, our machinery generates real-time, high-density visualization of fetal growths, pelvic details, vascular flows, and abdominal tissues.
                     </p>
-                    <p style="margin-bottom: 20px; font-weight: 600; color: var(--primary);">
+                    <p style="margin-bottom: 30px; font-weight: 600; color: var(--accent);">
                         All procedures are conducted in absolute privacy, with digital reports compiled and signed off by senior consulting radiologists.
                     </p>
-                    <div style="display: flex; gap: 16px;">
-                        <a href="appointment.html?service=sonography" class="btn btn-primary">Schedule a Scan Slot</a>
-                    </div>
+                    <a href="appointment.html?service=sonography" class="btn btn-primary">Schedule a Scan Slot</a>
                 </div>
             </div>
 
             <!-- Detailed Cards List -->
             <div class="grid-3" style="margin-top: 50px;">
                 <!-- Scan 1 -->
-                <div class="glass-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
                             <span class="badge badge-success">Pregnancy Growth</span>
@@ -155,7 +143,7 @@
                 </div>
 
                 <!-- Scan 2 -->
-                <div class="glass-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
                             <span class="badge badge-info">Abdomen & Pelvis</span>
@@ -173,7 +161,7 @@
                 </div>
 
                 <!-- Scan 3 -->
-                <div class="glass-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
                             <span class="badge badge-warning">Vascular</span>
@@ -200,7 +188,7 @@
                 
                 <!-- Column 1 -->
                 <div class="footer-col">
-                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <a href="index.html" class="logo">
                         <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
                         LifeCare<span>Center</span>
                     </a>

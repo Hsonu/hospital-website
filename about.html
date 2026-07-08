@@ -74,19 +74,8 @@
 
                 <!-- Actions Right -->
                 <div class="nav-actions">
-                    <!-- Theme Toggler Switch -->
-                    <div class="theme-switch-wrapper">
-                        <label class="theme-switch" for="theme-toggle-chk">
-                            <input type="checkbox" id="theme-toggle-chk">
-                            <span class="slider-toggle">
-                                <i data-lucide="sun"></i>
-                                <i data-lucide="moon"></i>
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- Login Button -->
-                    <a href="login.html" class="btn btn-outline" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+<!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline" id="nav-login-btn">
                         <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
                     </a>
 
@@ -105,75 +94,87 @@
     </header>
 
     <!-- Subpage Hero Header -->
-    <section class="subpage-hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.75) 100%); padding: 140px 0 60px; color: #ffffff; text-align: center;">
+    <section class="subpage-hero" style="background: var(--primary); padding: 160px 0 80px; color: #ffffff; text-align: center;">
         <div class="container animate-up">
-            <h1 style="color: #ffffff; font-size: 2.75rem; margin-bottom: 12px;">About Our Clinical Institution</h1>
-            <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.85); max-width: 600px; margin: 0 auto;">Dedicated to providing world-class diagnostic testing accuracy and premium hospital services.</p>
+            <span class="section-tag" style="color: var(--accent);">About Our Clinical Institution</span>
+            <h1 style="color: #ffffff; font-size: 3rem; margin-top: 8px; margin-bottom: 16px;">Dedicated to world-class diagnostics.</h1>
+            <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.85); max-width: 620px; margin: 0 auto;">Bridging advanced pathology pipelines and radiographical imaging with expert patient care.</p>
         </div>
     </section>
 
     <!-- Core Introduction Grid -->
-    <section style="padding: 80px 0;">
+    <section style="padding: 100px 0; background-color: var(--bg-primary);">
         <div class="container">
-            <div class="grid-2" style="align-items: center; gap: 50px;">
+            <div class="asym-row">
                 <div class="animate-left">
                     <span class="section-tag">Since 2001</span>
-                    <h2 style="font-size: 2.25rem; margin-bottom: 20px;">25+ Years of Healthcare Excellence</h2>
-                    <p style="margin-bottom: 16px;">
+                    <h2 class="section-title">25+ Years of Healthcare Excellence</h2>
+                    <p style="margin-bottom: 20px; color: var(--text-secondary);">
                         LifeCare Hospital was founded on the core principle that health diagnostics should be rapid, accessible, and error-free. From our humble beginnings as a specialized hematology laboratory, we have grown into a multi-specialty clinical complex housing premium diagnostic systems, radiography wards, and specialist OPD wings.
                     </p>
-                    <p style="margin-bottom: 24px;">
+                    <p style="margin-bottom: 30px; color: var(--text-secondary);">
                         Today, our diagnostic pipelines are fully integrated with modern software, allowing clinicians to monitor testing progress and generate secure digital report downloads for patients within hours.
                     </p>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                        <div class="glass-card" style="padding: 16px; display: flex; align-items: center; gap: 12px;">
-                            <i data-lucide="shield-check" style="color: var(--accent); width: 28px; height: 28px;"></i>
+                    <div class="grid-2">
+                        <div class="card-bespoke" style="padding: 20px; display: flex; align-items: center; gap: 12px;">
+                            <i data-lucide="shield-check" style="color: var(--accent); width: 28px; height: 28px; flex-shrink:0;"></i>
                             <div>
-                                <h4 style="font-size: 1rem;">NABL Standards</h4>
-                                <p style="font-size: 0.8rem;">100% Quality Audited</p>
+                                <h4 style="font-size: 0.95rem; font-weight: 700;">NABL Standards</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary);">100% Quality Audited</p>
                             </div>
                         </div>
-                        <div class="glass-card" style="padding: 16px; display: flex; align-items: center; gap: 12px;">
-                            <i data-lucide="award" style="color: var(--primary); width: 28px; height: 28px;"></i>
+                        <div class="card-bespoke" style="padding: 20px; display: flex; align-items: center; gap: 12px;">
+                            <i data-lucide="award" style="color: var(--primary); width: 28px; height: 28px; flex-shrink:0;"></i>
                             <div>
-                                <h4 style="font-size: 1rem;">ISO 9001:2015</h4>
-                                <p style="font-size: 0.8rem;">Safety & Quality Cert</p>
+                                <h4 style="font-size: 0.95rem; font-weight: 700;">ISO 9001:2015</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary);">Safety Certifications</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="zoom-wrapper animate-right" style="border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border: 4px solid var(--glass-border);">
-                    <img src="assets/gallery/lab.png" alt="LifeCare Medical Lab" style="width: 100%; border-radius: var(--radius-md);">
+                <div class="animate-right">
+                    <div class="image-offset-frame">
+                        <img src="assets/gallery/lab.png" alt="LifeCare Medical Lab" style="width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);">
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Mission, Vision & Values Accordion/Grid -->
-    <section style="padding: 80px 0; background-color: var(--bg-secondary);">
+    <!-- Mission, Vision & Values Grid -->
+    <section style="padding: 100px 0; background-color: var(--bg-secondary);">
         <div class="container">
             <div class="grid-3">
                 <!-- Mission -->
-                <div class="glass-card" style="text-align: center;">
-                    <div style="width: 60px; height: 60px; border-radius: 50%; background-color: var(--bg-blue-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;"><i data-lucide="compass" style="width: 28px; height: 28px;"></i></div>
-                    <h3 style="margin-bottom: 12px; font-size: 1.3rem;">Our Mission</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                <div class="card-bespoke" style="text-align: center;">
+                    <span class="card-number">01</span>
+                    <div style="width: 60px; height: 60px; border-radius: var(--radius-sm); background-color: var(--bg-blue-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                        <i data-lucide="compass" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Our Mission</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">
                         To provide accurate, fast, and patient-centric pathology and radiography reporting, empowering clinicians to make timely medical decisions.
                     </p>
                 </div>
                 <!-- Vision -->
-                <div class="glass-card" style="text-align: center;">
-                    <div style="width: 60px; height: 60px; border-radius: 50%; background-color: var(--bg-accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;"><i data-lucide="eye" style="width: 28px; height: 28px;"></i></div>
-                    <h3 style="margin-bottom: 12px; font-size: 1.3rem;">Our Vision</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                <div class="card-bespoke" style="text-align: center;">
+                    <span class="card-number">02</span>
+                    <div style="width: 60px; height: 60px; border-radius: var(--radius-sm); background-color: var(--bg-accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                        <i data-lucide="eye" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Our Vision</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">
                         To remain a regional leader in diagnostic technologies, setting benchmarks in medical reporting accuracy and compassionate clinical care.
                     </p>
                 </div>
                 <!-- Values -->
-                <div class="glass-card" style="text-align: center;">
-                    <div style="width: 60px; height: 60px; border-radius: 50%; background-color: var(--bg-blue-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;"><i data-lucide="shield-check" style="width: 28px; height: 28px;"></i></div>
-                    <h3 style="margin-bottom: 12px; font-size: 1.3rem;">Core Values</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                <div class="card-bespoke" style="text-align: center;">
+                    <span class="card-number">03</span>
+                    <div style="width: 60px; height: 60px; border-radius: var(--radius-sm); background-color: var(--bg-blue-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                        <i data-lucide="shield-check" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Core Values</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">
                         Unwavering integrity, patient confidentiality, continuous automation, and medical excellence in everything we test and scan.
                     </p>
                 </div>
@@ -182,59 +183,38 @@
     </section>
 
     <!-- Institution Milestones Timeline -->
-    <section style="padding: 100px 0;">
+    <section style="padding: 100px 0; background-color: var(--bg-primary);">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header" style="text-align: center; margin: 0 auto 60px;">
                 <span class="section-tag">Corporate Timeline</span>
                 <h2 class="section-title">Our Growth Milestones</h2>
-                <p class="section-subtitle">A journey of trust, technology, and dedication to saving lives.</p>
+                <p class="section-subtitle" style="margin: 0 auto;">A journey of trust, technology, and dedication to saving lives.</p>
             </div>
 
-            <div style="position: relative; max-width: 800px; margin: 50px auto 0; padding: 20px 0;">
-                <!-- Vertical Line -->
-                <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background-color: var(--border-color); transform: translateX(-50%);"></div>
-
-                <!-- Timeline Item 1 -->
-                <div style="position: relative; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center;">
-                    <div style="width: 45%; text-align: right; padding-right: 30px;">
-                        <h4 style="font-size: 1.2rem; color: var(--primary);">2001 - Inception</h4>
-                        <p style="font-size: 0.9rem; margin-top: 8px;">LifeCare founded as a pathology test laboratory with 3 expert doctors.</p>
+            <!-- Architectural Canvas Style for Timeline -->
+            <div class="arch-grid-canvas" style="max-width: 900px; margin: 0 auto;">
+                <div class="grid-2" style="gap: 0;">
+                    <div class="arch-grid-cell">
+                        <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent); letter-spacing: 1px;">2001</span>
+                        <h4 style="margin: 8px 0; font-size: 1.2rem;">Inception</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">LifeCare founded as a pathology test laboratory with 3 expert doctors.</p>
                     </div>
-                    <!-- Bullet Point -->
-                    <div style="position: absolute; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background-color: var(--primary); border: 4px solid var(--bg-primary); z-index: 2;"></div>
-                    <div style="width: 45%;"></div>
-                </div>
-
-                <!-- Timeline Item 2 -->
-                <div style="position: relative; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center;">
-                    <div style="width: 45%;"></div>
-                    <!-- Bullet Point -->
-                    <div style="position: absolute; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background-color: var(--accent); border: 4px solid var(--bg-primary); z-index: 2;"></div>
-                    <div style="width: 45%; padding-left: 30px;">
-                        <h4 style="font-size: 1.2rem; color: var(--accent);">2008 - NABL Accreditation</h4>
-                        <p style="font-size: 0.9rem; margin-top: 8px;">Received formal NABL and ISO certification for medical accuracy excellence.</p>
+                    <div class="arch-grid-cell">
+                        <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent); letter-spacing: 1px;">2008</span>
+                        <h4 style="margin: 8px 0; font-size: 1.2rem;">NABL Accreditation</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Received formal NABL and ISO certification for medical accuracy excellence.</p>
                     </div>
                 </div>
-
-                <!-- Timeline Item 3 -->
-                <div style="position: relative; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center;">
-                    <div style="width: 45%; text-align: right; padding-right: 30px;">
-                        <h4 style="font-size: 1.2rem; color: var(--primary);">2016 - Multi-specialty Wings</h4>
-                        <p style="font-size: 0.9rem; margin-top: 8px;">Expanded operations into a full hospital complex, adding cardiology, neurology and sonography wards.</p>
+                <div class="grid-2" style="gap: 0;">
+                    <div class="arch-grid-cell">
+                        <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent); letter-spacing: 1px;">2016</span>
+                        <h4 style="margin: 8px 0; font-size: 1.2rem;">Multi-specialty Wings</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Expanded operations into a full hospital complex, adding cardiology, neurology and sonography.</p>
                     </div>
-                    <!-- Bullet Point -->
-                    <div style="position: absolute; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background-color: var(--primary); border: 4px solid var(--bg-primary); z-index: 2;"></div>
-                    <div style="width: 45%;"></div>
-                </div>
-
-                <!-- Timeline Item 4 -->
-                <div style="position: relative; display: flex; justify-content: space-between; align-items: center;">
-                    <div style="width: 45%;"></div>
-                    <!-- Bullet Point -->
-                    <div style="position: absolute; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background-color: var(--accent); border: 4px solid var(--bg-primary); z-index: 2;"></div>
-                    <div style="width: 45%; padding-left: 30px;">
-                        <h4 style="font-size: 1.2rem; color: var(--accent);">2024 - AI Diagnostics Integration</h4>
-                        <p style="font-size: 0.9rem; margin-top: 8px;">Adopted advanced automated sample pipelines for instant report generations.</p>
+                    <div class="arch-grid-cell">
+                        <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent); letter-spacing: 1px;">2024</span>
+                        <h4 style="margin: 8px 0; font-size: 1.2rem;">AI Diagnostics Integration</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Adopted advanced automated sample pipelines for instant report generations.</p>
                     </div>
                 </div>
             </div>
@@ -252,32 +232,32 @@
 
             <div class="grid-3" style="margin-top: 50px;">
                 <!-- Director 1 -->
-                <div class="glass-card" style="text-align: center; padding: 30px;">
-                    <div style="width: 140px; height: 140px; border-radius: 50%; overflow: hidden; margin: 0 auto 20px; border: 4px solid var(--primary);">
+                <div class="card-bespoke" style="text-align: center;">
+                    <div style="width: 140px; height: 140px; border-radius: 50%; overflow: hidden; margin: 0 auto 20px; border: 3px solid var(--primary);">
                         <img src="assets/doctors/doctor1.png" alt="Director MD" style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
                     <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Dr. Sarah Jenkins</h3>
-                    <p style="font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 12px;">Chief Medical Director</p>
+                    <p style="font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 12px;">Chief Medical Director</p>
                     <p style="font-size: 0.85rem; color: var(--text-secondary);">Overseeing all clinical operations and diagnostic lab pipelines at LifeCare.</p>
                 </div>
 
                 <!-- Director 2 -->
-                <div class="glass-card" style="text-align: center; padding: 30px;">
-                    <div style="width: 140px; height: 140px; border-radius: 50%; overflow: hidden; margin: 0 auto 20px; border: 4px solid var(--accent);">
+                <div class="card-bespoke" style="text-align: center;">
+                    <div style="width: 140px; height: 140px; border-radius: 50%; overflow: hidden; margin: 0 auto 20px; border: 3px solid var(--accent);">
                         <img src="assets/doctors/doctor2.png" alt="Director Tech" style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
                     <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Dr. Marcus Vance</h3>
-                    <p style="font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 12px;">Director of Lab Diagnostics</p>
+                    <p style="font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 12px;">Director of Lab Diagnostics</p>
                     <p style="font-size: 0.85rem; color: var(--text-secondary);">Directing biochemistry panels, molecular diagnostics, and NABL compliance.</p>
                 </div>
 
                 <!-- Director 3 -->
-                <div class="glass-card" style="text-align: center; padding: 30px;">
-                    <div style="width: 140px; height: 140px; border-radius: 50%; overflow: hidden; margin: 0 auto 20px; border: 4px solid var(--primary);">
+                <div class="card-bespoke" style="text-align: center;">
+                    <div style="width: 140px; height: 140px; border-radius: 50%; overflow: hidden; margin: 0 auto 20px; border: 3px solid var(--primary);">
                         <img src="assets/doctors/doctor3.png" alt="Director Imaging" style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
                     <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Dr. Aisha Rahman</h3>
-                    <p style="font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 12px;">Chief Radiologist</p>
+                    <p style="font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 12px;">Chief Radiologist</p>
                     <p style="font-size: 0.85rem; color: var(--text-secondary);">Spearheading ultrasound, sonography, MRI imaging and radiology scans.</p>
                 </div>
             </div>
@@ -291,7 +271,7 @@
                 
                 <!-- Column 1 -->
                 <div class="footer-col">
-                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <a href="index.html" class="logo">
                         <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
                         LifeCare<span>Center</span>
                     </a>

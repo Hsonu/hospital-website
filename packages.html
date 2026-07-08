@@ -74,19 +74,8 @@
 
                 <!-- Actions Right -->
                 <div class="nav-actions">
-                    <!-- Theme Toggler Switch -->
-                    <div class="theme-switch-wrapper">
-                        <label class="theme-switch" for="theme-toggle-chk">
-                            <input type="checkbox" id="theme-toggle-chk">
-                            <span class="slider-toggle">
-                                <i data-lucide="sun"></i>
-                                <i data-lucide="moon"></i>
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- Login Button -->
-                    <a href="login.html" class="btn btn-outline" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+<!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline" id="nav-login-btn">
                         <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
                     </a>
 
@@ -105,42 +94,42 @@
     </header>
 
     <!-- Subpage Hero Header -->
-    <section class="subpage-hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.75) 100%); padding: 140px 0 60px; color: #ffffff; text-align: center;">
+    <section class="subpage-hero" style="background: var(--primary); padding: 160px 0 80px; color: #ffffff; text-align: center;">
         <div class="container animate-up">
-            <h1 style="color: #ffffff; font-size: 2.75rem; margin-bottom: 12px;">Preventative Health Packages</h1>
+            <span class="section-tag" style="color: var(--accent);">Preventative Health Packages</span>
+            <h1 style="color: #ffffff; font-size: 3rem; margin-top: 8px; margin-bottom: 16px;">Diagnostic Wellness Checkups</h1>
             <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.85); max-width: 600px; margin: 0 auto;">Comprehensive test panels grouped to screen major physiological systems at reduced bundle pricing.</p>
         </div>
     </section>
 
     <!-- Detailed Packages Section -->
-    <section style="padding: 80px 0;">
-        <div class="container" style="display: flex; flex-direction: column; gap: 60px;">
+    <section style="padding: 100px 0; background-color: var(--bg-primary);">
+        <div class="container" style="display: flex; flex-direction: column; gap: 80px;">
             
             <!-- Package 1 Detail (Executive Full Body) -->
-            <div id="exec" class="glass-card animate-up" style="padding: 0; overflow: hidden; display: grid; grid-template-columns: 1fr 2fr; border-left: 6px solid var(--accent);">
-                <div style="position: relative; min-height: 300px;">
-                    <img src="assets/gallery/lab.png" alt="Executive Package" style="width: 100%; height: 100%; object-fit: cover;">
+            <div id="exec" class="asym-row animate-up">
+                <div class="image-offset-frame">
+                    <img src="assets/gallery/lab.png" alt="Executive Package" style="width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);">
                 </div>
-                <div style="padding: 40px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                            <span class="badge badge-success" style="font-size: 0.85rem; padding: 6px 16px;">68 Parameters Included</span>
-                        </div>
-                        <h2 style="font-size: 1.85rem; margin-bottom: 16px;">Executive Full Body Checkup</h2>
-                        <p style="margin-bottom: 24px; font-size: 0.95rem;">
-                            Our most popular health screen, designed for working professionals to evaluate vital biological metrics across cardiac, metabolic, thyroid and cellular departments. Includes free home sample draw.
-                        </p>
-                        
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 30px;">
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> CBC (General blood health)</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Thyroid Panel (T3, T4, TSH)</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Lipid Profile (Cholesterols)</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Diabetes HbA1c Average Screen</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Kidney Function (Urea/Creatinine)</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Liver Profile (Bilirubin/Enzymes)</div>
-                        </div>
+                <div class="card-bespoke" style="border-left: 5px solid var(--accent);">
+                    <span class="card-number">01</span>
+                    <div style="margin-bottom: 20px;">
+                        <span class="badge badge-success">68 Parameters Included</span>
                     </div>
-                    <div style="border-top: 1px solid var(--border-color); padding-top: 24px; display: flex; gap: 16px;">
+                    <h2 class="section-title" style="font-size: 2rem; margin-bottom: 16px;">Executive Full Body Checkup</h2>
+                    <p style="margin-bottom: 24px; color: var(--text-secondary);">
+                        Our most popular health screen, designed for working professionals to evaluate vital biological metrics across cardiac, metabolic, thyroid and cellular departments. Includes free home sample draw.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 30px;">
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> CBC (General blood health)</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Thyroid Panel (T3, T4, TSH)</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Lipid Profile (Cholesterols)</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Diabetes HbA1c Average Screen</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Kidney Function (Urea/Creatinine)</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Liver Profile (Bilirubin/Enzymes)</div>
+                    </div>
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 24px; display: flex; gap: 16px; flex-wrap: wrap;">
                         <button onclick="addToCart({id: 'pkg-exec', name: 'Executive Full Body Check', price: 0})" class="btn btn-secondary">Book Package Now</button>
                         <a href="appointment.html?package=executive" class="btn btn-outline">Schedule Collection</a>
                     </div>
@@ -148,57 +137,55 @@
             </div>
 
             <!-- Package 2 Detail (Cardiac Screening) -->
-            <div id="cardiac" class="glass-card animate-up" style="padding: 0; overflow: hidden; display: grid; grid-template-columns: 1fr 2fr; border-left: 6px solid var(--primary);">
-                <div style="position: relative; min-height: 300px;">
-                    <img src="assets/services/sonography.png" alt="Cardiac Screening" style="width: 100%; height: 100%; object-fit: cover;">
-                </div>
-                <div style="padding: 40px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                            <span class="badge badge-info" style="font-size: 0.85rem; padding: 6px 16px;">12 Parameters Included</span>
-                        </div>
-                        <h2 style="font-size: 1.85rem; margin-bottom: 16px;">Cardiac Screening Package</h2>
-                        <p style="margin-bottom: 24px; font-size: 0.95rem;">
-                            Focused on cardiovascular health. Includes vital imaging scans like 2D Echocardiography, digital ECG graphs, lipid cholesterol checks, and sugar checks to assess overall heart function.
-                        </p>
-                        
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 30px;">
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--primary); width: 16px; height: 16px;"></i> Advanced 2D Echo Scan</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--primary); width: 16px; height: 16px;"></i> Digital ECG (Heart Rhythm Graph)</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--primary); width: 16px; height: 16px;"></i> Complete Lipid Profile</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--primary); width: 16px; height: 16px;"></i> Cardiac Consultation</div>
-                        </div>
+            <div id="cardiac" class="asym-row reverse animate-up">
+                <div class="card-bespoke" style="border-left: 5px solid var(--primary);">
+                    <span class="card-number">02</span>
+                    <div style="margin-bottom: 20px;">
+                        <span class="badge badge-info">12 Parameters Included</span>
                     </div>
-                    <div style="border-top: 1px solid var(--border-color); padding-top: 24px; display: flex; gap: 16px;">
+                    <h2 class="section-title" style="font-size: 2rem; margin-bottom: 16px;">Cardiac Screening Package</h2>
+                    <p style="margin-bottom: 24px; color: var(--text-secondary);">
+                        Focused on cardiovascular health. Includes vital imaging scans like 2D Echocardiography, digital ECG graphs, lipid cholesterol checks, and sugar checks to assess overall heart function.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 30px;">
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--primary); width: 16px; height: 16px;"></i> Advanced 2D Echo Scan</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--primary); width: 16px; height: 16px;"></i> Digital ECG (Heart Rhythm Graph)</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--primary); width: 16px; height: 16px;"></i> Complete Lipid Profile</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--primary); width: 16px; height: 16px;"></i> Cardiac Consultation</div>
+                    </div>
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 24px; display: flex; gap: 16px; flex-wrap: wrap;">
                         <button onclick="addToCart({id: 'pkg-cardiac', name: 'Cardiac Screening Package', price: 0})" class="btn btn-secondary">Book Package Now</button>
                         <a href="appointment.html?package=cardiac" class="btn btn-outline">Schedule Scan Slot</a>
                     </div>
                 </div>
+                <div class="image-offset-frame">
+                    <img src="assets/services/sonography.png" alt="Cardiac Screening" style="width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);">
+                </div>
             </div>
 
             <!-- Package 3 Detail (Women's Wellness) -->
-            <div id="women" class="glass-card animate-up" style="padding: 0; overflow: hidden; display: grid; grid-template-columns: 1fr 2fr; border-left: 6px solid var(--accent);">
-                <div style="position: relative; min-height: 300px;">
-                    <img src="assets/images/hero-bg.png" alt="Women's Wellness" style="width: 100%; height: 100%; object-fit: cover;">
+            <div id="women" class="asym-row animate-up">
+                <div class="image-offset-frame">
+                    <img src="assets/images/hero-bg.png" alt="Women's Wellness" style="width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);">
                 </div>
-                <div style="padding: 40px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                            <span class="badge badge-success" style="font-size: 0.85rem; padding: 6px 16px;">42 Parameters Included</span>
-                        </div>
-                        <h2 style="font-size: 1.85rem; margin-bottom: 16px;">Women's Wellness Screen</h2>
-                        <p style="margin-bottom: 24px; font-size: 0.95rem;">
-                            Tailored specifically to map women's physiology. Incorporates pelvic ultrasound sonography, Vitamin D/B12 hormone checks, thyroid panels, and complete cellular blood checks.
-                        </p>
-                        
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 30px;">
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Pelvis Ultrasound (Sonography)</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Vitamin D3 & Vitamin B12</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Complete Blood Check + Sugar</div>
-                            <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Thyroid Hormone TSH Screen</div>
-                        </div>
+                <div class="card-bespoke" style="border-left: 5px solid var(--accent);">
+                    <span class="card-number">03</span>
+                    <div style="margin-bottom: 20px;">
+                        <span class="badge badge-success">42 Parameters Included</span>
                     </div>
-                    <div style="border-top: 1px solid var(--border-color); padding-top: 24px; display: flex; gap: 16px;">
+                    <h2 class="section-title" style="font-size: 2rem; margin-bottom: 16px;">Women's Wellness Screen</h2>
+                    <p style="margin-bottom: 24px; color: var(--text-secondary);">
+                        Tailored specifically to map women's physiology. Incorporates pelvic ultrasound sonography, Vitamin D/B12 hormone checks, thyroid panels, and complete cellular blood checks.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 30px;">
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Pelvis Ultrasound (Sonography)</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Vitamin D3 & Vitamin B12</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Complete Blood Check + Sugar</div>
+                        <div style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check-circle" style="color: var(--accent); width: 16px; height: 16px;"></i> Thyroid Hormone TSH Screen</div>
+                    </div>
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 24px; display: flex; gap: 16px; flex-wrap: wrap;">
                         <button onclick="addToCart({id: 'pkg-women', name: 'Women\'s Wellness Screen', price: 0})" class="btn btn-secondary">Book Package Now</button>
                         <a href="appointment.html?package=women" class="btn btn-outline">Schedule Collection</a>
                     </div>
@@ -211,30 +198,33 @@
     <!-- Package Testing Workflow -->
     <section style="padding: 100px 0; background-color: var(--bg-secondary);">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header" style="text-align: center; margin: 0 auto 60px;">
                 <span class="section-tag">How It Works</span>
                 <h2 class="section-title">The Health Package Journey</h2>
-                <p class="section-subtitle">A seamless, clinical workflow guiding you from blood sample draw to wellness consultation.</p>
+                <p class="section-subtitle" style="margin: 0 auto;">A seamless, clinical workflow guiding you from blood sample draw to wellness consultation.</p>
             </div>
 
             <div class="grid-3" style="margin-top: 50px;">
                 <!-- Step 1 -->
-                <div style="text-align: center;">
-                    <div style="width: 70px; height: 70px; border-radius: 50%; background-color: var(--primary); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin: 0 auto 20px; box-shadow: var(--shadow-sm);">1</div>
+                <div style="text-align: center;" class="card-bespoke">
+                    <span class="card-number">01</span>
+                    <div style="width: 56px; height: 56px; border-radius: 50%; background-color: var(--primary); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; margin: 0 auto 20px;">1</div>
                     <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Book & Schedule</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Choose your package online, specify a date, and select home sample drawing or a hospital lobby slot.</p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Choose your package online, specify a date, and select home sample drawing or a lobby slot.</p>
                 </div>
                 <!-- Step 2 -->
-                <div style="text-align: center;">
-                    <div style="width: 70px; height: 70px; border-radius: 50%; background-color: var(--accent); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin: 0 auto 20px; box-shadow: var(--shadow-sm);">2</div>
+                <div style="text-align: center;" class="card-bespoke">
+                    <span class="card-number">02</span>
+                    <div style="width: 56px; height: 56px; border-radius: 50%; background-color: var(--accent); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; margin: 0 auto 20px;">2</div>
                     <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Sample Extraction</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Phlebotomist collects your samples hygienically. They are immediately logged into the barcode analyzer.</p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Phlebotomist collects your samples hygienically. They are immediately logged into the barcode analyzer.</p>
                 </div>
                 <!-- Step 3 -->
-                <div style="text-align: center;">
-                    <div style="width: 70px; height: 70px; border-radius: 50%; background-color: var(--primary); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin: 0 auto 20px; box-shadow: var(--shadow-sm);">3</div>
+                <div style="text-align: center;" class="card-bespoke">
+                    <span class="card-number">03</span>
+                    <div style="width: 56px; height: 56px; border-radius: 50%; background-color: var(--primary); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; margin: 0 auto 20px;">3</div>
                     <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Download & Consult</h3>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Receive sms alerts to secure-download PDF reports. Schedule your physician consultation slot.</p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Receive sms alerts to secure-download PDF reports. Schedule your physician consultation slot.</p>
                 </div>
             </div>
         </div>
@@ -247,7 +237,7 @@
                 
                 <!-- Column 1 -->
                 <div class="footer-col">
-                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <a href="index.html" class="logo">
                         <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
                         LifeCare<span>Center</span>
                     </a>

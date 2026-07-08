@@ -75,19 +75,8 @@
 
                 <!-- Actions Right -->
                 <div class="nav-actions">
-                    <!-- Theme Toggler Switch -->
-                    <div class="theme-switch-wrapper">
-                        <label class="theme-switch" for="theme-toggle-chk">
-                            <input type="checkbox" id="theme-toggle-chk">
-                            <span class="slider-toggle">
-                                <i data-lucide="sun"></i>
-                                <i data-lucide="moon"></i>
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- Login Button -->
-                    <a href="login.html" class="btn btn-outline" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+<!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline" id="nav-login-btn">
                         <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
                     </a>
 
@@ -106,83 +95,92 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="hero-section" style="position: relative; height: 100vh; min-height: 600px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 0; background-color: #0f172a;">
-        <!-- Full-Width Hero Background -->
-        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
-            <!-- Premium overlay linear gradient to ensure high readability -->
-            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(15, 82, 186, 0.85) 0%, rgba(9, 13, 22, 0.9) 100%); z-index: 2;"></div>
-            <img src="assets/images/hero-bg.png" alt="Trusted Diagnostics Partner" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7);">
-        </div>
-
-        <!-- Content Overlay -->
-        <div class="container" style="position: relative; z-index: 3; text-align: center; color: #ffffff;">
-            <div class="animate-up" style="max-width: 800px; margin: 0 auto;">
-                <span class="section-tag" style="background-color: rgba(16, 185, 129, 0.2); color: var(--accent); margin-bottom: 24px; border: 1px solid rgba(16, 185, 129, 0.3);">Trusted Diagnostic & Healthcare Partner</span>
-                <h1 style="font-size: 3.5rem; font-weight: 800; line-height: 1.15; margin-bottom: 24px; text-shadow: 0 4px 10px rgba(0,0,0,0.3); color: #ffffff;">Accurate Reports. Experienced Doctors. Fast Service.</h1>
-                <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 40px; max-width: 650px; margin-left: auto; margin-right: auto;">
-                    Experience healthcare excellence with NABL-standard laboratories, digital test processing, and leading doctors, all under one roof.
-                </p>
-                <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-                    <a href="appointment.html" class="btn btn-secondary pulse-green" style="padding: 16px 36px; font-size: 1.05rem;">
-                        <i data-lucide="calendar-check"></i> Book Appointment
-                    </a>
-                    <a href="tests.html" class="btn btn-white" style="padding: 16px 36px; font-size: 1.05rem; color: var(--primary);">
-                        <i data-lucide="search-code"></i> Explore Tests & Packages
-                    </a>
+    <section class="hero-section" style="padding: 180px 0 100px; background-color: var(--bg-secondary); overflow: hidden;">
+        <div class="container">
+            <div class="asym-row">
+                <div class="animate-left">
+                    <span class="section-tag">Trusted Diagnostic & Healthcare Partner</span>
+                    <h1 class="section-title" style="font-size: 3.2rem; line-height: 1.1; margin-bottom: 24px;">Accurate Reports. Experienced Doctors. Fast Service.</h1>
+                    <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 40px; max-width: 580px;">
+                        Experience healthcare excellence with NABL-standard laboratories, digital test processing, and leading doctors, all under one roof.
+                    </p>
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <a href="appointment.html" class="btn btn-secondary pulse-green">
+                            <i data-lucide="calendar-check"></i> Book Appointment
+                        </a>
+                        <a href="tests.html" class="btn btn-white">
+                            <i data-lucide="search"></i> Explore Tests & Packages
+                        </a>
+                    </div>
+                </div>
+                <div class="animate-right">
+                    <div class="image-offset-frame">
+                        <img src="assets/images/hero-bg.png" alt="LifeCare Diagnostic Hub" style="width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);">
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Home Service Category Cards -->
-    <section class="services-category-section" style="padding: 80px 0; background-color: var(--bg-secondary); position: relative; margin-top: -60px; z-index: 4; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+    <section class="services-category-section" style="padding: 100px 0; background-color: var(--bg-primary);">
         <div class="container">
-            <div class="grid-4">
+            <div class="section-header">
+                <span class="section-tag">Core Offerings</span>
+                <h2 class="section-title">Clinical & Diagnostic Categories</h2>
+                <p class="section-subtitle">Navigate through our primary medical, laboratory, and scan departments.</p>
+            </div>
+            
+            <div class="grid-4" style="margin-top: 40px;">
                 <!-- Card 1 -->
-                <a href="tests.html" class="glass-card animate-up" style="animation-delay: 0.1s; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                    <div style="width: 70px; height: 70px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.6) 100%); display: flex; align-items: center; justify-content: center; color: #ffffff; margin-bottom: 20px; box-shadow: 0 8px 16px rgba(var(--primary-rgb), 0.2);">
-                        <i data-lucide="clipboard-list" style="width: 32px; height: 32px;"></i>
+                <a href="tests.html" class="card-bespoke animate-up">
+                    <span class="card-number">01</span>
+                    <div style="width: 56px; height: 56px; border-radius: var(--radius-sm); background: var(--bg-accent-light); display: flex; align-items: center; justify-content: center; color: var(--accent); margin-bottom: 24px;">
+                        <i data-lucide="clipboard-list" style="width: 24px; height: 24px;"></i>
                     </div>
-                    <h3 style="margin-bottom: 12px; font-size: 1.3rem;">Individual Tests</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 20px;">Book blood tests, lipid profiles, diabetes diagnostics, and more online.</p>
-                    <span style="font-weight: 700; font-size: 0.9rem; color: var(--primary); display: flex; align-items: center; gap: 4px;">Book Now <i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i></span>
+                    <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Individual Tests</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 20px; color: var(--text-secondary);">Book blood tests, lipid profiles, diabetes diagnostics, and more online.</p>
+                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--accent); display: flex; align-items: center; gap: 4px;">Book Now <i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i></span>
                 </a>
 
                 <!-- Card 2 -->
-                <a href="sonography.html" class="glass-card animate-up" style="animation-delay: 0.2s; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                    <div style="width: 70px; height: 70px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--accent) 0%, rgba(var(--accent-rgb), 0.6) 100%); display: flex; align-items: center; justify-content: center; color: #ffffff; margin-bottom: 20px; box-shadow: 0 8px 16px rgba(var(--accent-rgb), 0.2);">
-                        <i data-lucide="scan" style="width: 32px; height: 32px;"></i>
+                <a href="sonography.html" class="card-bespoke animate-up" style="animation-delay: 0.1s;">
+                    <span class="card-number">02</span>
+                    <div style="width: 56px; height: 56px; border-radius: var(--radius-sm); background: var(--bg-blue-light); display: flex; align-items: center; justify-content: center; color: var(--primary); margin-bottom: 24px;">
+                        <i data-lucide="scan" style="width: 24px; height: 24px;"></i>
                     </div>
-                    <h3 style="margin-bottom: 12px; font-size: 1.3rem;">Sonography Scans</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 20px;">Highly detailed ultrasound, abdominal scans, pelvis, 2D echo, and Doppler scans.</p>
-                    <span style="font-weight: 700; font-size: 0.9rem; color: var(--accent); display: flex; align-items: center; gap: 4px;">Book Now <i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i></span>
+                    <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Sonography Scans</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 20px; color: var(--text-secondary);">Highly detailed ultrasound, abdominal scans, pelvis, 2D echo, and Doppler scans.</p>
+                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--primary); display: flex; align-items: center; gap: 4px;">Book Now <i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i></span>
                 </a>
 
                 <!-- Card 3 -->
-                <a href="packages.html" class="glass-card animate-up" style="animation-delay: 0.3s; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                    <div style="width: 70px; height: 70px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.6) 100%); display: flex; align-items: center; justify-content: center; color: #ffffff; margin-bottom: 20px; box-shadow: 0 8px 16px rgba(var(--primary-rgb), 0.2);">
-                        <i data-lucide="package" style="width: 32px; height: 32px;"></i>
+                <a href="packages.html" class="card-bespoke animate-up" style="animation-delay: 0.2s;">
+                    <span class="card-number">03</span>
+                    <div style="width: 56px; height: 56px; border-radius: var(--radius-sm); background: var(--bg-accent-light); display: flex; align-items: center; justify-content: center; color: var(--accent); margin-bottom: 24px;">
+                        <i data-lucide="package" style="width: 24px; height: 24px;"></i>
                     </div>
-                    <h3 style="margin-bottom: 12px; font-size: 1.3rem;">Health Packages</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 20px;">Complete full body checkups, executive health screens, and preventative screening packages.</p>
-                    <span style="font-weight: 700; font-size: 0.9rem; color: var(--primary); display: flex; align-items: center; gap: 4px;">Book Now <i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i></span>
+                    <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Health Packages</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 20px; color: var(--text-secondary);">Complete body checkups, executive health screens, and preventative packages.</p>
+                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--accent); display: flex; align-items: center; gap: 4px;">Book Now <i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i></span>
                 </a>
 
                 <!-- Card 4 -->
-                <a href="#other-services" class="glass-card animate-up" style="animation-delay: 0.4s; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                    <div style="width: 70px; height: 70px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--accent) 0%, rgba(var(--accent-rgb), 0.6) 100%); display: flex; align-items: center; justify-content: center; color: #ffffff; margin-bottom: 20px; box-shadow: 0 8px 16px rgba(var(--accent-rgb), 0.2);">
-                        <i data-lucide="shield-plus" style="width: 32px; height: 32px;"></i>
+                <a href="#other-services" class="card-bespoke animate-up" style="animation-delay: 0.3s;">
+                    <span class="card-number">04</span>
+                    <div style="width: 56px; height: 56px; border-radius: var(--radius-sm); background: var(--bg-blue-light); display: flex; align-items: center; justify-content: center; color: var(--primary); margin-bottom: 24px;">
+                        <i data-lucide="shield-plus" style="width: 24px; height: 24px;"></i>
                     </div>
-                    <h3 style="margin-bottom: 12px; font-size: 1.3rem;">Other Services</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 20px;">Home sample collection, digital X-Ray, advanced ECG, and expert doctor consults.</p>
-                    <span style="font-weight: 700; font-size: 0.9rem; color: var(--accent); display: flex; align-items: center; gap: 4px;">Book Now <i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i></span>
+                    <h3 style="margin-bottom: 12px; font-size: 1.25rem;">Other Services</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 20px; color: var(--text-secondary);">Home sample collection, digital X-Ray, advanced ECG, and doctor consults.</p>
+                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--primary); display: flex; align-items: center; gap: 4px;">Book Now <i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i></span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- USP Section -->
-    <section class="usp-section reveal" style="padding: 100px 0;">
+    <!-- USP Section: Custom Architectural Grid Lines Layout -->
+    <section class="usp-section reveal" style="padding: 100px 0; background-color: var(--bg-secondary);">
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Why Choose Us</span>
@@ -190,105 +188,108 @@
                 <p class="section-subtitle">We pair state-of-the-art testing technology with expert lab consultants to deliver premium medical reports.</p>
             </div>
             
-            <div class="grid-4" style="margin-top: 50px;">
-                <!-- USP Card 1 -->
-                <div class="glass-card" style="text-align: center; padding: 24px;">
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">
-                        <span class="counter-val" data-target="25">0</span>+
+            <div class="arch-grid-canvas" style="margin-top: 50px;">
+                <div class="grid-4" style="gap: 0;">
+                    <!-- USP Cell 1 -->
+                    <div class="arch-grid-cell">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">
+                            <span class="counter-val" data-target="25">0</span>+
+                        </div>
+                        <h4 style="margin-bottom: 8px;">Years Experience</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Serving health departments & communities since 2001.</p>
                     </div>
-                    <h4 style="margin-bottom: 8px;">Years Experience</h4>
-                    <p style="font-size: 0.85rem;">Serving health departments & local communities with trust since 2001.</p>
+                    <!-- USP Cell 2 -->
+                    <div class="arch-grid-cell">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: var(--accent); margin-bottom: 10px;">
+                            100%
+                        </div>
+                        <h4 style="margin-bottom: 8px;">ISO Certified Lab</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Adhering strictly to international laboratory safety standards.</p>
+                    </div>
+                    <!-- USP Cell 3 -->
+                    <div class="arch-grid-cell">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">
+                            <span class="counter-val" data-target="45">0</span>+
+                        </div>
+                        <h4 style="margin-bottom: 8px;">OPD Doctors</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Highly qualified pediatricians, cardiologists, and neurologists.</p>
+                    </div>
+                    <!-- USP Cell 4 -->
+                    <div class="arch-grid-cell">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: var(--accent); margin-bottom: 10px;">
+                            NABL
+                        </div>
+                        <h4 style="margin-bottom: 8px;">National Standards</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Standardized diagnostic operations guaranteeing accurate report values.</p>
+                    </div>
                 </div>
-                <!-- USP Card 2 -->
-                <div class="glass-card" style="text-align: center; padding: 24px;">
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--accent); margin-bottom: 10px;">
-                        100%
+                <div class="grid-4" style="gap: 0;">
+                    <!-- USP Cell 5 -->
+                    <div class="arch-grid-cell">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">
+                            <span class="counter-val" data-target="12">0</span>hr
+                        </div>
+                        <h4 style="margin-bottom: 8px;">Digital Reports</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Secure patient portal dashboard for fast testing report downloads.</p>
                     </div>
-                    <h4 style="margin-bottom: 8px;">ISO Certified Lab</h4>
-                    <p style="font-size: 0.85rem;">Adhering strictly to international ISO laboratory safety standards.</p>
-                </div>
-                <!-- USP Card 3 -->
-                <div class="glass-card" style="text-align: center; padding: 24px;">
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">
-                        <span class="counter-val" data-target="45">0</span>+
+                    <!-- USP Cell 6 -->
+                    <div class="arch-grid-cell">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: var(--accent); margin-bottom: 10px;">
+                            Free
+                        </div>
+                        <h4 style="margin-bottom: 8px;">Home Collection</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Hassle-free, clean blood draws in the comfort of your home.</p>
                     </div>
-                    <h4 style="margin-bottom: 8px;">OPD Doctors</h4>
-                    <p style="font-size: 0.85rem;">Highly qualified pediatricians, cardiologists, and neurologists.</p>
-                </div>
-                <!-- USP Card 4 -->
-                <div class="glass-card" style="text-align: center; padding: 24px;">
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--accent); margin-bottom: 10px;">
-                        NABL
+                    <!-- USP Cell 7 -->
+                    <div class="arch-grid-cell">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">
+                            99.9%
+                        </div>
+                        <h4 style="margin-bottom: 8px;">Accurate Testing</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Robust quality control runs ensure exact sample measurements.</p>
                     </div>
-                    <h4 style="margin-bottom: 8px;">National Standards</h4>
-                    <p style="font-size: 0.85rem;">Standardized diagnostic operations guaranteeing accurate clinical values.</p>
-                </div>
-            </div>
-
-            <div class="grid-4" style="margin-top: 30px;">
-                <!-- USP Card 5 -->
-                <div class="glass-card" style="text-align: center; padding: 24px;">
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">
-                        <span class="counter-val" data-target="12">0</span>hr
+                    <!-- USP Cell 8 -->
+                    <div class="arch-grid-cell">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: var(--accent); margin-bottom: 10px;">
+                            24/7
+                        </div>
+                        <h4 style="margin-bottom: 8px;">Emergency Desk</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Critical emergency clinical laboratory services always accessible.</p>
                     </div>
-                    <h4 style="margin-bottom: 8px;">Fast Digital Reports</h4>
-                    <p style="font-size: 0.85rem;">Fully responsive web dashboards for secure testing report downloads.</p>
-                </div>
-                <!-- USP Card 6 -->
-                <div class="glass-card" style="text-align: center; padding: 24px;">
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--accent); margin-bottom: 10px;">
-                        Free
-                    </div>
-                    <h4 style="margin-bottom: 8px;">Home Collection</h4>
-                    <p style="font-size: 0.85rem;">Hassle-free, clean blood draws in the comfort of your home.</p>
-                </div>
-                <!-- USP Card 7 -->
-                <div class="glass-card" style="text-align: center; padding: 24px;">
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--primary); margin-bottom: 10px;">
-                        99.9%
-                    </div>
-                    <h4 style="margin-bottom: 8px;">Accurate Testing</h4>
-                    <p style="font-size: 0.85rem;">Robust clinical laboratory checks ensure exact sample measurements.</p>
-                </div>
-                <!-- USP Card 8 -->
-                <div class="glass-card" style="text-align: center; padding: 24px;">
-                    <div style="font-size: 2.25rem; font-weight: 800; color: var(--accent); margin-bottom: 10px;">
-                        24/7
-                    </div>
-                    <h4 style="margin-bottom: 8px;">Emergency Support</h4>
-                    <p style="font-size: 0.85rem;">Critical emergency clinical services always accessible.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="about-section reveal" style="padding: 100px 0; background-color: var(--bg-secondary);">
+    <!-- About Section: Asymmetric reverse layout -->
+    <section class="about-section reveal" style="padding: 100px 0; background-color: var(--bg-primary);">
         <div class="container">
-            <div class="grid-2" style="align-items: center;">
-                <div class="zoom-wrapper" style="border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border: 4px solid var(--glass-border);">
-                    <img src="assets/gallery/lab.png" alt="LifeCare Laboratory Facility" style="width: 100%; border-radius: var(--radius-md);">
+            <div class="asym-row reverse">
+                <div class="animate-left">
+                    <div class="image-offset-frame">
+                        <img src="assets/gallery/lab.png" alt="LifeCare Laboratory Facility" style="width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);">
+                    </div>
                 </div>
-                <div>
+                <div class="animate-right">
                     <span class="section-tag">About LifeCare</span>
-                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Redefining Premium Diagnostic & Clinical Care</h2>
-                    <p style="margin-bottom: 24px;">
+                    <h2 class="section-title" style="margin-bottom: 20px;">Redefining Premium Diagnostic & Clinical Care</h2>
+                    <p style="margin-bottom: 24px; color: var(--text-secondary);">
                         LifeCare Hospital & Diagnostic Center represents a pinnacle of corporate clinical operations. By combining NABL accredited automated lab pipelines with highly qualified specialist consulting units, we ensure diagnostic results are delivered fast, secure, and accurate.
                     </p>
                     
-                    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px;">
-                        <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <div style="background-color: var(--bg-blue-light); padding: 8px; border-radius: 50%; color: var(--primary);"><i data-lucide="eye" style="width: 20px; height: 20px;"></i></div>
+                    <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 36px;">
+                        <div style="display: flex; gap: 16px; align-items: flex-start;">
+                            <div style="background-color: var(--bg-blue-light); padding: 10px; border-radius: var(--radius-sm); color: var(--primary);"><i data-lucide="eye" style="width: 20px; height: 20px;"></i></div>
                             <div>
-                                <h4 style="margin-bottom: 4px;">Our Mission</h4>
-                                <p style="font-size: 0.9rem;">To deliver accurate, accessible, and fast laboratory reports leveraging clinical technologies and expert advice.</p>
+                                <h4 style="margin-bottom: 4px; font-weight: 700;">Our Mission</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary);">To deliver accurate, accessible, and fast laboratory reports leveraging clinical technologies and expert advice.</p>
                             </div>
                         </div>
-                        <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <div style="background-color: var(--bg-accent-light); padding: 8px; border-radius: 50%; color: var(--accent);"><i data-lucide="milestone" style="width: 20px; height: 20px;"></i></div>
+                        <div style="display: flex; gap: 16px; align-items: flex-start;">
+                            <div style="background-color: var(--bg-accent-light); padding: 10px; border-radius: var(--radius-sm); color: var(--accent);"><i data-lucide="milestone" style="width: 20px; height: 20px;"></i></div>
                             <div>
-                                <h4 style="margin-bottom: 4px;">Our Vision</h4>
-                                <p style="font-size: 0.9rem;">To stand as the state's most trusted hospital, diagnostic network, and medical consultation institution.</p>
+                                <h4 style="margin-bottom: 4px; font-weight: 700;">Our Vision</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary);">To stand as the state's most trusted hospital, diagnostic network, and medical consultation institution.</p>
                             </div>
                         </div>
                     </div>
@@ -300,100 +301,103 @@
     </section>
 
     <!-- Official Partner Section -->
-    <section class="partner-section" style="padding: 60px 0; background-color: var(--bg-primary); overflow: hidden; border-bottom: 1px solid var(--border-color);">
-        <div class="container" style="text-align: center; margin-bottom: 30px;">
-            <span style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1.5px;">Official Healthcare Partners</span>
+    <section class="partner-section" style="padding: 60px 0; background-color: var(--bg-secondary); overflow: hidden; border-bottom: 1px solid var(--border-color); border-top: 1px solid var(--border-color);">
+        <div class="container" style="text-align: center; margin-bottom: 24px;">
+            <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 2px;">Official Healthcare Partners</span>
         </div>
         
         <!-- Infinite Scrolling Logo Slider -->
         <div style="width: 100%; display: flex; position: relative;">
             <div class="partner-slider-track">
                 <!-- Group 1 -->
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="activity" style="color: var(--primary);"></i> Apollo Healthcare</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="shield-alert" style="color: var(--accent);"></i> Fortis Hospital</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="heart-handshake" style="color: var(--primary);"></i> Max Healthcare</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="dna" style="color: var(--accent);"></i> Manipal Hospitals</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="microscope" style="color: var(--primary);"></i> Dr Lal PathLabs</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="flame" style="color: var(--accent);"></i> Thyrocare</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="award" style="color: var(--primary);"></i> Metropolis Labs</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="activity" style="color: var(--primary);"></i> Apollo Healthcare</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="shield-alert" style="color: var(--accent);"></i> Fortis Hospital</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="heart-handshake" style="color: var(--primary);"></i> Max Healthcare</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="dna" style="color: var(--accent);"></i> Manipal Hospitals</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="microscope" style="color: var(--primary);"></i> Dr Lal PathLabs</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="flame" style="color: var(--accent);"></i> Thyrocare</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="award" style="color: var(--primary);"></i> Metropolis Labs</div>
 
                 <!-- Duplicate for Infinite Loop -->
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="activity" style="color: var(--primary);"></i> Apollo Healthcare</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="shield-alert" style="color: var(--accent);"></i> Fortis Hospital</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="heart-handshake" style="color: var(--primary);"></i> Max Healthcare</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="dna" style="color: var(--accent);"></i> Manipal Hospitals</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="microscope" style="color: var(--primary);"></i> Dr Lal PathLabs</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="flame" style="color: var(--accent);"></i> Thyrocare</div>
-                <div class="glass-card" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 15px 30px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="award" style="color: var(--primary);"></i> Metropolis Labs</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="activity" style="color: var(--primary);"></i> Apollo Healthcare</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="shield-alert" style="color: var(--accent);"></i> Fortis Hospital</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="heart-handshake" style="color: var(--primary);"></i> Max Healthcare</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="dna" style="color: var(--accent);"></i> Manipal Hospitals</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="microscope" style="color: var(--primary);"></i> Dr Lal PathLabs</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="flame" style="color: var(--accent);"></i> Thyrocare</div>
+                <div class="card-bespoke" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 15px; padding: 12px 24px; font-weight: 700; color: var(--text-secondary);"><i data-lucide="award" style="color: var(--primary);"></i> Metropolis Labs</div>
             </div>
         </div>
     </section>
 
     <!-- OPD Doctor Section -->
-    <section class="doctor-section reveal" style="padding: 100px 0;">
+    <section class="doctor-section reveal" style="padding: 100px 0; background-color: var(--bg-primary);">
         <div class="container">
-            <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; text-align: left; max-width: 100%;">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; text-align: left; max-width: 100%; flex-wrap: wrap; gap: 20px;">
                 <div>
                     <span class="section-tag">Specialist Doctors</span>
                     <h2 class="section-title" style="margin-bottom: 0;">Meet Our OPD Consultants</h2>
                 </div>
-                <div style="display: flex; gap: 10px;">
-                    <a href="doctors.html" class="btn btn-outline" style="padding: 10px 20px;">All Doctors <i data-lucide="users" style="width: 16px; height: 16px;"></i></a>
+                <div>
+                    <a href="doctors.html" class="btn btn-outline">All Doctors <i data-lucide="users" style="width: 16px; height: 16px;"></i></a>
                 </div>
             </div>
 
             <!-- Doctor Slider Container -->
             <div class="slider-container" style="position: relative; margin-top: 40px; overflow: hidden;">
                 <!-- Navigation Arrows -->
-                <button class="slider-btn slider-btn-prev" aria-label="Previous Doctor" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 10; background: var(--glass-bg); border: 1px solid var(--border-color); color: var(--text-primary); cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);"><i data-lucide="chevron-left"></i></button>
-                <button class="slider-btn slider-btn-next" aria-label="Next Doctor" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 10; background: var(--glass-bg); border: 1px solid var(--border-color); color: var(--text-primary); cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);"><i data-lucide="chevron-right"></i></button>
+                <button class="slider-btn slider-btn-prev" aria-label="Previous Doctor" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 10;"><i data-lucide="chevron-left"></i></button>
+                <button class="slider-btn slider-btn-next" aria-label="Next Doctor" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 10;"><i data-lucide="chevron-right"></i></button>
 
                 <!-- Wrapper -->
                 <div class="slider-wrapper" style="display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 5px 30px; scrollbar-width: none;">
                     
                     <!-- Doctor Card 1 -->
-                    <div class="glass-card slider-card" style="flex: 0 0 300px; padding: 20px; scroll-snap-align: start; text-align: center;">
-                        <div class="zoom-wrapper" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; border: 3px solid var(--primary);">
+                    <div class="card-bespoke slider-card" style="flex: 0 0 300px; scroll-snap-align: start; text-align: center;">
+                        <div class="zoom-wrapper" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; border: 2px solid var(--primary);">
                             <img src="assets/doctors/doctor1.png" alt="Dr. Sarah Jenkins" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                         </div>
                         <h4 style="font-size: 1.15rem; margin-bottom: 4px;">Dr. Sarah Jenkins</h4>
                         <p style="font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 8px;">MD, DNB (Cardiology)</p>
                         <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">12+ Years Exp • Interventional Cardiology</p>
                         
-                        <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 10px; font-size: 0.8rem; margin-bottom: 20px; color: var(--text-secondary);">
-                            <i data-lucide="calendar" style="width: 12px; height: 12px; display: inline; vertical-align: middle; margin-right: 4px;"></i> Mon - Fri: 10:00 AM - 01:00 PM
+                        <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 10px; font-size: 0.8rem; margin-bottom: 20px; color: var(--text-secondary); text-align: left; display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="calendar" style="width: 14px; height: 14px; color: var(--accent);"></i>
+                            <span>Mon - Fri: 10 AM - 1 PM</span>
                         </div>
-                        <a href="appointment.html?doctor=jenkins" class="btn btn-primary" style="width: 100%; padding: 10px; font-size: 0.85rem;">Book Appointment</a>
+                        <a href="appointment.html?doctor=jenkins" class="btn btn-primary" style="width: 100%;">Book Appointment</a>
                     </div>
 
                     <!-- Doctor Card 2 -->
-                    <div class="glass-card slider-card" style="flex: 0 0 300px; padding: 20px; scroll-snap-align: start; text-align: center;">
-                        <div class="zoom-wrapper" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; border: 3px solid var(--accent);">
+                    <div class="card-bespoke slider-card" style="flex: 0 0 300px; scroll-snap-align: start; text-align: center;">
+                        <div class="zoom-wrapper" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; border: 2px solid var(--accent);">
                             <img src="assets/doctors/doctor2.png" alt="Dr. Marcus Vance" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                         </div>
                         <h4 style="font-size: 1.15rem; margin-bottom: 4px;">Dr. Marcus Vance</h4>
                         <p style="font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 8px;">MD (Pediatrics), Fellowship Neonatology</p>
                         <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">8+ Years Exp • Child Growth & Care</p>
                         
-                        <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 10px; font-size: 0.8rem; margin-bottom: 20px; color: var(--text-secondary);">
-                            <i data-lucide="calendar" style="width: 12px; height: 12px; display: inline; vertical-align: middle; margin-right: 4px;"></i> Mon - Sat: 02:00 PM - 05:00 PM
+                        <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 10px; font-size: 0.8rem; margin-bottom: 20px; color: var(--text-secondary); text-align: left; display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="calendar" style="width: 14px; height: 14px; color: var(--primary);"></i>
+                            <span>Mon - Sat: 2 PM - 5 PM</span>
                         </div>
-                        <a href="appointment.html?doctor=vance" class="btn btn-primary" style="width: 100%; padding: 10px; font-size: 0.85rem;">Book Appointment</a>
+                        <a href="appointment.html?doctor=vance" class="btn btn-primary" style="width: 100%;">Book Appointment</a>
                     </div>
 
                     <!-- Doctor Card 3 -->
-                    <div class="glass-card slider-card" style="flex: 0 0 300px; padding: 20px; scroll-snap-align: start; text-align: center;">
-                        <div class="zoom-wrapper" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; border: 3px solid var(--primary);">
+                    <div class="card-bespoke slider-card" style="flex: 0 0 300px; scroll-snap-align: start; text-align: center;">
+                        <div class="zoom-wrapper" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; border: 2px solid var(--primary);">
                             <img src="assets/doctors/doctor3.png" alt="Dr. Aisha Rahman" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                         </div>
                         <h4 style="font-size: 1.15rem; margin-bottom: 4px;">Dr. Aisha Rahman</h4>
                         <p style="font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 8px;">DM (Neurology), MD Internal Med</p>
                         <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">15+ Years Exp • Neurological Diagnostics</p>
                         
-                        <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 10px; font-size: 0.8rem; margin-bottom: 20px; color: var(--text-secondary);">
-                            <i data-lucide="calendar" style="width: 12px; height: 12px; display: inline; vertical-align: middle; margin-right: 4px;"></i> Tue, Thu, Sat: 11:00 AM - 02:00 PM
+                        <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 10px; font-size: 0.8rem; margin-bottom: 20px; color: var(--text-secondary); text-align: left; display: flex; align-items: center; gap: 8px;">
+                            <i data-lucide="calendar" style="width: 14px; height: 14px; color: var(--accent);"></i>
+                            <span>Tue, Thu, Sat: 11 AM - 2 PM</span>
                         </div>
-                        <a href="appointment.html?doctor=rahman" class="btn btn-primary" style="width: 100%; padding: 10px; font-size: 0.85rem;">Book Appointment</a>
+                        <a href="appointment.html?doctor=rahman" class="btn btn-primary" style="width: 100%;">Book Appointment</a>
                     </div>
 
                 </div>
@@ -407,27 +411,26 @@
             <div class="section-header">
                 <span class="section-tag">Popular Diagnostics</span>
                 <h2 class="section-title">Health Checkup Packages</h2>
-                <p class="section-subtitle">Preventative full body checks tailored to different health goals and budgets.</p>
+                <p class="section-subtitle">Preventative body checks tailored to different health goals and budgets.</p>
             </div>
 
             <!-- Packages Slider -->
             <div class="slider-container" style="position: relative; overflow: hidden; margin-top: 40px;">
-                <button class="slider-btn slider-btn-prev" aria-label="Previous Package" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 10; background: var(--glass-bg); border: 1px solid var(--border-color); color: var(--text-primary); cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);"><i data-lucide="chevron-left"></i></button>
-                <button class="slider-btn slider-btn-next" aria-label="Next Package" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 10; background: var(--glass-bg); border: 1px solid var(--border-color); color: var(--text-primary); cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);"><i data-lucide="chevron-right"></i></button>
+                <button class="slider-btn slider-btn-prev" aria-label="Previous Package" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 10;"><i data-lucide="chevron-left"></i></button>
+                <button class="slider-btn slider-btn-next" aria-label="Next Package" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 10;"><i data-lucide="chevron-right"></i></button>
 
                 <div class="slider-wrapper" style="display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 5px 30px; scrollbar-width: none;">
                     
                     <!-- Package Card 1 -->
-                    <div class="glass-card slider-card" style="flex: 0 0 350px; scroll-snap-align: start; padding: 0; overflow: hidden;">
-                        <div style="height: 180px; position: relative;">
+                    <div class="card-bespoke slider-card" style="flex: 0 0 350px; scroll-snap-align: start; padding: 0; overflow: hidden;">
+                        <div style="height: 180px; position: relative;" class="zoom-wrapper">
                             <img src="assets/gallery/lab.png" alt="Executive Checkup" style="width: 100%; height: 100%; object-fit: cover;">
-                            <span class="badge badge-success" style="position: absolute; top: 15px; left: 15px; box-shadow: var(--shadow-sm);">Most Popular</span>
+                            <span class="badge badge-success" style="position: absolute; top: 15px; left: 15px;">Most Popular</span>
                         </div>
                         <div style="padding: 24px;">
-                            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Executive Full Body Check</h3>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 12px;">Executive Full Body Check</h3>
                             
-                            
-                            <ul style="margin-bottom: 24px; font-size: 0.9rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px;">
+                            <ul style="margin-bottom: 24px; font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px;">
                                 <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check" style="width: 16px; height: 16px; color: var(--accent);"></i> Complete Blood Count (CBC)</li>
                                 <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check" style="width: 16px; height: 16px; color: var(--accent);"></i> Kidney & Liver Profile (LFT/KFT)</li>
                                 <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check" style="width: 16px; height: 16px; color: var(--accent);"></i> Lipid & Thyroid Profile (T3/T4/TSH)</li>
@@ -435,23 +438,22 @@
                             </ul>
                             
                             <div style="display: flex; gap: 12px;">
-                                <button onclick="addToCart({id: 'pkg-exec', name: 'Executive Full Body Check', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
-                                <a href="packages.html#exec" class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.85rem;">View Details</a>
+                                <button onclick="addToCart({id: 'pkg-exec', name: 'Executive Full Body Check', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 12px; font-size: 0.85rem;">Book Now</button>
+                                <a href="packages.html#exec" class="btn btn-outline" style="flex: 1; padding: 12px; font-size: 0.85rem;">Details</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Package Card 2 -->
-                    <div class="glass-card slider-card" style="flex: 0 0 350px; scroll-snap-align: start; padding: 0; overflow: hidden;">
-                        <div style="height: 180px; position: relative;">
+                    <div class="card-bespoke slider-card" style="flex: 0 0 350px; scroll-snap-align: start; padding: 0; overflow: hidden;">
+                        <div style="height: 180px; position: relative;" class="zoom-wrapper">
                             <img src="assets/services/sonography.png" alt="Cardiac Screening" style="width: 100%; height: 100%; object-fit: cover;">
-                            <span class="badge badge-info" style="position: absolute; top: 15px; left: 15px; box-shadow: var(--shadow-sm);">Heart Health</span>
+                            <span class="badge badge-info" style="position: absolute; top: 15px; left: 15px;">Heart Health</span>
                         </div>
                         <div style="padding: 24px;">
-                            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Cardiac Screening Package</h3>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 12px;">Cardiac Screening Package</h3>
                             
-                            
-                            <ul style="margin-bottom: 24px; font-size: 0.9rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px;">
+                            <ul style="margin-bottom: 24px; font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px;">
                                 <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check" style="width: 16px; height: 16px; color: var(--accent);"></i> Advanced 2D Echo Scan</li>
                                 <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check" style="width: 16px; height: 16px; color: var(--accent);"></i> Digital ECG + Report</li>
                                 <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check" style="width: 16px; height: 16px; color: var(--accent);"></i> Extended Lipid Profile</li>
@@ -459,23 +461,22 @@
                             </ul>
                             
                             <div style="display: flex; gap: 12px;">
-                                <button onclick="addToCart({id: 'pkg-cardiac', name: 'Cardiac Screening Package', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
-                                <a href="packages.html#cardiac" class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.85rem;">View Details</a>
+                                <button onclick="addToCart({id: 'pkg-cardiac', name: 'Cardiac Screening Package', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 12px; font-size: 0.85rem;">Book Now</button>
+                                <a href="packages.html#cardiac" class="btn btn-outline" style="flex: 1; padding: 12px; font-size: 0.85rem;">Details</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Package Card 3 -->
-                    <div class="glass-card slider-card" style="flex: 0 0 350px; scroll-snap-align: start; padding: 0; overflow: hidden;">
-                        <div style="height: 180px; position: relative;">
+                    <div class="card-bespoke slider-card" style="flex: 0 0 350px; scroll-snap-align: start; padding: 0; overflow: hidden;">
+                        <div style="height: 180px; position: relative;" class="zoom-wrapper">
                             <img src="assets/images/hero-bg.png" alt="Women's Wellness" style="width: 100%; height: 100%; object-fit: cover;">
-                            <span class="badge badge-warning" style="position: absolute; top: 15px; left: 15px; box-shadow: var(--shadow-sm);">Specialized</span>
+                            <span class="badge badge-warning" style="position: absolute; top: 15px; left: 15px;">Specialized</span>
                         </div>
                         <div style="padding: 24px;">
-                            <h3 style="font-size: 1.25rem; margin-bottom: 8px;">Women's Wellness Screen</h3>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 12px;">Women's Wellness Screen</h3>
                             
-                            
-                            <ul style="margin-bottom: 24px; font-size: 0.9rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px;">
+                            <ul style="margin-bottom: 24px; font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 8px;">
                                 <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check" style="width: 16px; height: 16px; color: var(--accent);"></i> Pelvis Ultrasound (Sonography)</li>
                                 <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check" style="width: 16px; height: 16px; color: var(--accent);"></i> Thyroid Screen (TSH)</li>
                                 <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="check" style="width: 16px; height: 16px; color: var(--accent);"></i> Vitamin D & B12 Tests</li>
@@ -483,8 +484,8 @@
                             </ul>
                             
                             <div style="display: flex; gap: 12px;">
-                                <button onclick="addToCart({id: 'pkg-women', name: 'Women\'s Wellness Screen', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
-                                <a href="packages.html#women" class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.85rem;">View Details</a>
+                                <button onclick="addToCart({id: 'pkg-women', name: 'Women\'s Wellness Screen', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 12px; font-size: 0.85rem;">Book Now</button>
+                                <a href="packages.html#women" class="btn btn-outline" style="flex: 1; padding: 12px; font-size: 0.85rem;">Details</a>
                             </div>
                         </div>
                     </div>
@@ -495,7 +496,7 @@
     </section>
 
     <!-- Individual Tests Preview -->
-    <section class="tests-preview-section reveal" style="padding: 100px 0;">
+    <section class="tests-preview-section reveal" style="padding: 100px 0; background-color: var(--bg-primary);">
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Diagnostic Lab Tests</span>
@@ -503,18 +504,18 @@
                 <p class="section-subtitle">Search from our range of single diagnostic pathology tests.</p>
             </div>
 
-            <!-- Filter tabs & Search -->
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 40px; background: var(--bg-secondary); padding: 16px; border-radius: var(--radius-md);">
+            <!-- Filter tabs & Search Toolbar -->
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 40px; background: var(--bg-secondary); padding: 20px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="test-category-filters">
-                    <a href="tests.html?category=blood" class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Blood Tests</a>
-                    <a href="tests.html?category=thyroid" class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Thyroid</a>
-                    <a href="tests.html?category=diabetes" class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Diabetes</a>
-                    <a href="tests.html?category=vitamin" class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Vitamin</a>
+                    <a href="tests.html?category=blood" class="btn btn-white" style="padding: 8px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Blood Tests</a>
+                    <a href="tests.html?category=thyroid" class="btn btn-white" style="padding: 8px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Thyroid</a>
+                    <a href="tests.html?category=diabetes" class="btn btn-white" style="padding: 8px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Diabetes</a>
+                    <a href="tests.html?category=vitamin" class="btn btn-white" style="padding: 8px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Vitamin</a>
                 </div>
-                <div style="position: relative; max-width: 300px; width: 100%;">
+                <div style="position: relative; max-width: 320px; width: 100%;">
                     <form action="tests.html" method="GET">
-                        <input type="text" name="q" placeholder="Type to search tests..." style="width: 100%; border: 1px solid var(--border-color); padding: 10px 40px 10px 15px; border-radius: var(--radius-sm); outline: none; background: var(--bg-primary); color: var(--text-primary); font-family: inherit;">
-                        <i data-lucide="search" style="position: absolute; right: 12px; top: 12px; width: 16px; height: 16px; color: var(--text-muted);"></i>
+                        <input type="text" name="q" placeholder="Type to search tests..." style="width: 100%; padding-right: 44px;">
+                        <i data-lucide="search" style="position: absolute; right: 14px; top: 15px; width: 16px; height: 16px; color: var(--text-muted);"></i>
                     </form>
                 </div>
             </div>
@@ -522,50 +523,47 @@
             <!-- Preview cards -->
             <div class="grid-3">
                 <!-- Test 1 -->
-                <div class="glass-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
                             <span class="badge badge-info">Blood</span>
-                            
                         </div>
                         <h4 style="font-size: 1.15rem; margin-bottom: 8px;">Complete Blood Count (CBC)</h4>
-                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">Evaluates red/white cells, hemoglobin, and platelets to check general health.</p>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 24px;">Evaluates red/white cells, hemoglobin, and platelets to check general health.</p>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-cbc', name: 'Complete Blood Count', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 8px; font-size: 0.8rem;">Book Now</button>
-                        <a href="tests.html?q=cbc" class="btn btn-outline" style="flex: 1; padding: 8px; font-size: 0.8rem;">Details</a>
+                        <button onclick="addToCart({id: 'test-cbc', name: 'Complete Blood Count', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.8rem;">Book Now</button>
+                        <a href="tests.html?q=cbc" class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.8rem;">Details</a>
                     </div>
                 </div>
 
                 <!-- Test 2 -->
-                <div class="glass-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
                             <span class="badge badge-info">Thyroid</span>
-                            
                         </div>
                         <h4 style="font-size: 1.15rem; margin-bottom: 8px;">Thyroid Profile (T3, T4, TSH)</h4>
-                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">Comprehensive scan of hormone levels to detect hypo/hyperthyroidism.</p>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 24px;">Comprehensive scan of hormone levels to detect hypo/hyperthyroidism.</p>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-thyroid', name: 'Thyroid Profile', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 8px; font-size: 0.8rem;">Book Now</button>
-                        <a href="tests.html?q=thyroid" class="btn btn-outline" style="flex: 1; padding: 8px; font-size: 0.8rem;">Details</a>
+                        <button onclick="addToCart({id: 'test-thyroid', name: 'Thyroid Profile', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.8rem;">Book Now</button>
+                        <a href="tests.html?q=thyroid" class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.8rem;">Details</a>
                     </div>
                 </div>
 
                 <!-- Test 3 -->
-                <div class="glass-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
                             <span class="badge badge-info">Diabetes</span>
-                            
                         </div>
                         <h4 style="font-size: 1.15rem; margin-bottom: 8px;">HbA1c Glycated Hemoglobin</h4>
-                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">Measures average blood sugar levels over the past 3 months for diabetes tracking.</p>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 24px;">Measures average blood sugar levels over the past 3 months for diabetes tracking.</p>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-hba1c', name: 'HbA1c Test', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 8px; font-size: 0.8rem;">Book Now</button>
-                        <a href="tests.html?q=hba1c" class="btn btn-outline" style="flex: 1; padding: 8px; font-size: 0.8rem;">Details</a>
+                        <button onclick="addToCart({id: 'test-hba1c', name: 'HbA1c Test', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.8rem;">Book Now</button>
+                        <a href="tests.html?q=hba1c" class="btn btn-outline" style="flex: 1; padding: 10px; font-size: 0.8rem;">Details</a>
                     </div>
                 </div>
             </div>
@@ -579,63 +577,66 @@
     <!-- Sonography Section -->
     <section class="sonography-section reveal" style="padding: 100px 0; background-color: var(--bg-secondary);">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Ultrasound Diagnostic Imaging</span>
-                <h2 class="section-title">Premium Sonography Center</h2>
-                <p class="section-subtitle">Safe, painless, high-resolution ultrasound imaging conducted by certified radiologists.</p>
-            </div>
-
-            <div class="grid-2" style="align-items: center; margin-bottom: 50px;">
-                <div>
-                    <h3 style="font-size: 1.75rem; margin-bottom: 16px;">3D/4D High-Resolution Scans</h3>
-                    <p style="margin-bottom: 20px; font-size: 1rem;">
-                        Our diagnostics department features premium medical ultrasound equipment mapping real-time tissue flows. We offer specialized pregnancy scans, abdominal structures examinations, color Dopplers, and echocardiograms.
+            <div class="asym-row">
+                <div class="animate-left">
+                    <span class="section-tag">Ultrasound Diagnostic Imaging</span>
+                    <h2 class="section-title">Premium Sonography Center</h2>
+                    <p style="margin-bottom: 24px; font-size: 1rem; color: var(--text-secondary);">
+                        Our diagnostics department features premium medical ultrasound equipment mapping real-time tissue structures. We offer specialized pregnancy scans, abdominal scans, vascular Dopplers, and 2D echocardiograms.
                     </p>
-                    <ul style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 30px; font-size: 0.9rem;">
-                        <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="activity" style="color: var(--accent);"></i> Pregnancy Growth Scan</li>
-                        <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="activity" style="color: var(--accent);"></i> Abdomen & Pelvis Scans</li>
-                        <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="activity" style="color: var(--accent);"></i> Vascular Color Doppler</li>
-                        <li style="display: flex; align-items: center; gap: 8px;"><i data-lucide="activity" style="color: var(--accent);"></i> Cardiac 2D Echo</li>
+                    <ul style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 36px; font-size: 0.9rem;">
+                        <li style="display: flex; align-items: center; gap: 8px; color: var(--text-secondary);"><i data-lucide="activity" style="color: var(--accent); width: 16px; height: 16px;"></i> Pregnancy Growth Scan</li>
+                        <li style="display: flex; align-items: center; gap: 8px; color: var(--text-secondary);"><i data-lucide="activity" style="color: var(--accent); width: 16px; height: 16px;"></i> Abdomen & Pelvis Scans</li>
+                        <li style="display: flex; align-items: center; gap: 8px; color: var(--text-secondary);"><i data-lucide="activity" style="color: var(--accent); width: 16px; height: 16px;"></i> Vascular Color Doppler</li>
+                        <li style="display: flex; align-items: center; gap: 8px; color: var(--text-secondary);"><i data-lucide="activity" style="color: var(--accent); width: 16px; height: 16px;"></i> Cardiac 2D Echo</li>
                     </ul>
                     <a href="sonography.html" class="btn btn-primary">Explore Sonography Scans</a>
                 </div>
-                <div class="zoom-wrapper" style="border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border: 4px solid var(--glass-border);">
-                    <img src="assets/services/sonography.png" alt="Ultrasound scan monitor showing detailed scan" style="width: 100%; border-radius: var(--radius-md);">
+                <div class="animate-right">
+                    <div class="image-offset-frame">
+                        <img src="assets/services/sonography.png" alt="Ultrasound scan room" style="width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);">
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Other Services Section -->
-    <section class="other-services reveal" id="other-services" style="padding: 100px 0;">
+    <section class="other-services reveal" id="other-services" style="padding: 100px 0; background-color: var(--bg-primary);">
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Extended Services</span>
                 <h2 class="section-title">Other Diagnostic Services</h2>
-                <p class="section-subtitle">From radiology to home sample checkups, we bring clinic convenience right to you.</p>
+                <p class="section-subtitle">From radiography to home sample checkups, we bring clinic convenience right to you.</p>
             </div>
 
             <div class="grid-3" style="margin-top: 50px;">
                 <!-- Card 1 -->
-                <div class="glass-card" style="padding: 24px;">
-                    <div style="width: 50px; height: 50px; border-radius: var(--radius-sm); background: var(--bg-blue-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;"><i data-lucide="radiation"></i></div>
+                <div class="card-bespoke">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--bg-blue-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i data-lucide="radiation"></i>
+                    </div>
                     <h4 style="margin-bottom: 12px; font-size: 1.2rem;">Digital X-Ray</h4>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">Low-radiation digital radiography for accurate skeletal bone and lung tissue scans.</p>
-                    <a href="appointment.html?service=xray" style="color: var(--primary); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 4px;">Book Session <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i></a>
+                    <a href="appointment.html?service=xray" style="color: var(--accent); font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px;">Book Session <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i></a>
                 </div>
                 <!-- Card 2 -->
-                <div class="glass-card" style="padding: 24px;">
-                    <div style="width: 50px; height: 50px; border-radius: var(--radius-sm); background: var(--bg-accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;"><i data-lucide="home"></i></div>
+                <div class="card-bespoke">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--bg-accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i data-lucide="home"></i>
+                    </div>
                     <h4 style="margin-bottom: 12px; font-size: 1.2rem;">Home Sample Collection</h4>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">Free pathology blood drawing services at your home step. Clean and certified phlebotomists.</p>
-                    <a href="appointment.html?service=home" style="color: var(--accent); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 4px;">Request Collection <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i></a>
+                    <a href="appointment.html?service=home" style="color: var(--accent); font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px;">Request Collection <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i></a>
                 </div>
                 <!-- Card 3 -->
-                <div class="glass-card" style="padding: 24px;">
-                    <div style="width: 50px; height: 50px; border-radius: var(--radius-sm); background: var(--bg-blue-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;"><i data-lucide="syringe"></i></div>
+                <div class="card-bespoke">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--bg-blue-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i data-lucide="syringe"></i>
+                    </div>
                     <h4 style="margin-bottom: 12px; font-size: 1.2rem;">Vaccination Support</h4>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">All preventative child and travel immunizations administered safely by pediatric nurses.</p>
-                    <a href="appointment.html?service=vaccination" style="color: var(--primary); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 4px;">Schedule Shot <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i></a>
+                    <a href="appointment.html?service=vaccination" style="color: var(--accent); font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px;">Schedule Shot <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i></a>
                 </div>
             </div>
         </div>
@@ -652,29 +653,29 @@
 
             <!-- Testimonials Slider Wrapper -->
             <div class="testimonial-slider" style="max-width: 800px; margin: 40px auto 0; text-align: center; position: relative;">
-                <div style="position: relative; min-height: 250px; display: flex; align-items: center; justify-content: center;">
+                <div style="position: relative; min-height: 200px; display: flex; align-items: center; justify-content: center;">
                     
                     <!-- Testimonial 1 -->
-                    <div class="testimonial-slide active" style="position: absolute; top: 0; left: 0; width: 100%; opacity: 0; transition: opacity 0.5s ease; pointer-events: none;">
+                    <div class="testimonial-slide active" style="position: absolute; width: 100%; opacity: 0; transition: opacity 0.5s ease; pointer-events: none;">
                         <div style="display: flex; flex-direction: column; align-items: center;">
-                            <div style="font-size: 1.5rem; font-weight: 500; font-style: italic; color: var(--text-primary); margin-bottom: 20px;">
+                            <div style="font-size: 1.35rem; font-weight: 500; font-style: italic; color: var(--text-primary); margin-bottom: 20px; line-height: 1.5;">
                                 "The home blood collection service was extremely professional. Phlebotomist arrived on time, was very gentle, and reports were emailed by evening. Outstanding!"
                             </div>
-                            <h4 style="margin-bottom: 4px;">Johnathan Davies</h4>
+                            <h4 style="margin-bottom: 4px; font-weight: 700;">Johnathan Davies</h4>
                             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Executive Full Body Package Patient</p>
-                            <div style="display: flex; gap: 4px; color: #f59e0b;"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+                            <div style="display: flex; gap: 4px; color: var(--accent);"><i data-lucide="star" style="width: 16px; height: 16px;"></i><i data-lucide="star" style="width: 16px; height: 16px;"></i><i data-lucide="star" style="width: 16px; height: 16px;"></i><i data-lucide="star" style="width: 16px; height: 16px;"></i><i data-lucide="star" style="width: 16px; height: 16px;"></i></div>
                         </div>
                     </div>
 
                     <!-- Testimonial 2 -->
-                    <div class="testimonial-slide" style="position: absolute; top: 0; left: 0; width: 100%; opacity: 0; transition: opacity 0.5s ease; pointer-events: none;">
+                    <div class="testimonial-slide" style="position: absolute; width: 100%; opacity: 0; transition: opacity 0.5s ease; pointer-events: none;">
                         <div style="display: flex; flex-direction: column; align-items: center;">
-                            <div style="font-size: 1.5rem; font-weight: 500; font-style: italic; color: var(--text-primary); margin-bottom: 20px;">
+                            <div style="font-size: 1.35rem; font-weight: 500; font-style: italic; color: var(--text-primary); margin-bottom: 20px; line-height: 1.5;">
                                 "Dr. Sarah Jenkins took her time to explain my cardiac reports in detail. The entire staff at LifeCare lobby is helpful and welcoming."
                             </div>
-                            <h4 style="margin-bottom: 4px;">Maria Gonzalez</h4>
+                            <h4 style="margin-bottom: 4px; font-weight: 700;">Maria Gonzalez</h4>
                             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">OPD Consultation Patient</p>
-                            <div style="display: flex; gap: 4px; color: #f59e0b;"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+                            <div style="display: flex; gap: 4px; color: var(--accent);"><i data-lucide="star" style="width: 16px; height: 16px;"></i><i data-lucide="star" style="width: 16px; height: 16px;"></i><i data-lucide="star" style="width: 16px; height: 16px;"></i><i data-lucide="star" style="width: 16px; height: 16px;"></i><i data-lucide="star" style="width: 16px; height: 16px;"></i></div>
                         </div>
                     </div>
 
@@ -689,7 +690,7 @@
     </section>
 
     <!-- Gallery Section -->
-    <section class="gallery-section reveal" style="padding: 100px 0;">
+    <section class="gallery-section reveal" style="padding: 100px 0; background-color: var(--bg-primary);">
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Hospital Walkthrough</span>
@@ -697,14 +698,14 @@
                 <p class="section-subtitle">View our pristine, automated testing environments and comfortable waiting lobbies.</p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 50px;">
-                <div class="zoom-wrapper" style="border-radius: var(--radius-md); box-shadow: var(--shadow-sm); height: 220px; border: 1px solid var(--border-color);">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 50px;">
+                <div class="zoom-wrapper" style="border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); height: 220px; border: 1px solid var(--border-color);">
                     <img src="assets/gallery/lab.png" alt="Pathology Lab Automation" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
-                <div class="zoom-wrapper" style="border-radius: var(--radius-md); box-shadow: var(--shadow-sm); height: 220px; border: 1px solid var(--border-color);">
+                <div class="zoom-wrapper" style="border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); height: 220px; border: 1px solid var(--border-color);">
                     <img src="assets/images/hero-bg.png" alt="Clean Medical Consultation Desk" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
-                <div class="zoom-wrapper" style="border-radius: var(--radius-md); box-shadow: var(--shadow-sm); height: 220px; border: 1px solid var(--border-color);">
+                <div class="zoom-wrapper" style="border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); height: 220px; border: 1px solid var(--border-color);">
                     <img src="assets/services/sonography.png" alt="Radiology Scan Suite" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
             </div>
@@ -723,52 +724,52 @@
             <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 50px;" id="faq-accordions">
                 
                 <!-- FAQ 1 -->
-                <div class="accordion-item glass-card" style="padding: 0; overflow: hidden; border-radius: var(--radius-md);">
-                    <button class="accordion-header" style="width: 100%; background: none; border: none; padding: 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); font-family: var(--font-heading);">
+                <div class="accordion-item">
+                    <div class="accordion-header">
                         How do I schedule a Home Sample Collection?
-                        <span class="accordion-icon" style="transition: var(--transition);"><i data-lucide="chevron-down"></i></span>
-                    </button>
-                    <div class="accordion-body" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;">
-                        <div style="padding: 0 24px 24px; color: var(--text-secondary); font-size: 0.95rem;">
-                            You can easily book a home blood sample collection through our Booking Wizard at <a href="appointment.html" style="color: var(--primary); font-weight: 600;">appointment.html</a>, or call our team directly. Phlebotomy staff will coordinate and visit your location at the selected slot.
+                        <span class="accordion-icon"><i data-lucide="chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            You can easily book a home blood sample collection through our Booking Wizard at <a href="appointment.html" style="color: var(--accent); font-weight: 600;">appointment.html</a>, or call our team directly. Phlebotomy staff will coordinate and visit your location at the selected slot.
                         </div>
                     </div>
                 </div>
 
                 <!-- FAQ 2 -->
-                <div class="accordion-item glass-card" style="padding: 0; overflow: hidden; border-radius: var(--radius-md);">
-                    <button class="accordion-header" style="width: 100%; background: none; border: none; padding: 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); font-family: var(--font-heading);">
+                <div class="accordion-item">
+                    <div class="accordion-header">
                         How long does it take to download my diagnostic reports?
-                        <span class="accordion-icon" style="transition: var(--transition);"><i data-lucide="chevron-down"></i></span>
-                    </button>
-                    <div class="accordion-body" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;">
-                        <div style="padding: 0 24px 24px; color: var(--text-secondary); font-size: 0.95rem;">
+                        <span class="accordion-icon"><i data-lucide="chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
                             For standard pathology blood profiles and urine analysis, digital reports are ready within 12 hours. Advanced hormonal, culture, or imaging scans may require 24 to 48 hours. You will receive an SMS and email notification to login and download.
                         </div>
                     </div>
                 </div>
 
                 <!-- FAQ 3 -->
-                <div class="accordion-item glass-card" style="padding: 0; overflow: hidden; border-radius: var(--radius-md);">
-                    <button class="accordion-header" style="width: 100%; background: none; border: none; padding: 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); font-family: var(--font-heading);">
+                <div class="accordion-item">
+                    <div class="accordion-header">
                         Is fasting required for my diagnostic test?
-                        <span class="accordion-icon" style="transition: var(--transition);"><i data-lucide="chevron-down"></i></span>
-                    </button>
-                    <div class="accordion-body" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;">
-                        <div style="padding: 0 24px 24px; color: var(--text-secondary); font-size: 0.95rem;">
+                        <span class="accordion-icon"><i data-lucide="chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
                             Many blood panel checkups, such as Lipid profiles, Fasting Blood Sugar, or comprehensive health packages require a fasting window of 8-12 hours prior. During this window, you may drink plain water, but should avoid other liquids or meals.
                         </div>
                     </div>
                 </div>
 
                 <!-- FAQ 4 -->
-                <div class="accordion-item glass-card" style="padding: 0; overflow: hidden; border-radius: var(--radius-md);">
-                    <button class="accordion-header" style="width: 100%; background: none; border: none; padding: 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); font-family: var(--font-heading);">
+                <div class="accordion-item">
+                    <div class="accordion-header">
                         Are your diagnostic laboratories NABL accredited?
-                        <span class="accordion-icon" style="transition: var(--transition);"><i data-lucide="chevron-down"></i></span>
-                    </button>
-                    <div class="accordion-body" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;">
-                        <div style="padding: 0 24px 24px; color: var(--text-secondary); font-size: 0.95rem;">
+                        <span class="accordion-icon"><i data-lucide="chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
                             Yes. LifeCare Laboratory maintains formal NABL (National Accreditation Board for Testing and Calibration Laboratories) standards, adhering strictly to global ISO guidelines for clinical laboratory accuracy.
                         </div>
                     </div>
@@ -779,14 +780,14 @@
     </section>
 
     <!-- Contact & Map Section -->
-    <section class="contact-section reveal" style="padding: 100px 0;">
+    <section class="contact-section reveal" style="padding: 100px 0; background-color: var(--bg-primary);">
         <div class="container">
             <div class="grid-2">
                 <!-- Info Column -->
                 <div>
                     <span class="section-tag">Reach Us</span>
-                    <h2 style="font-size: 2.5rem; margin-bottom: 24px;">Locate LifeCare Hospital</h2>
-                    <p style="margin-bottom: 40px; font-size: 1rem;">
+                    <h2 class="section-title">Locate LifeCare Hospital</h2>
+                    <p style="margin-bottom: 40px; font-size: 1rem; color: var(--text-secondary);">
                         Visit our central hospital and diagnostics building. Our customer desks, clinical lobbies, and pharmacy are open 24/7.
                     </p>
                     
@@ -794,50 +795,50 @@
                         <div style="display: flex; gap: 16px; align-items: flex-start;">
                             <div style="background-color: var(--bg-blue-light); padding: 12px; border-radius: var(--radius-sm); color: var(--primary);"><i data-lucide="map-pin"></i></div>
                             <div>
-                                <h4 style="margin-bottom: 4px;">Hospital Location</h4>
+                                <h4 style="margin-bottom: 4px; font-weight: 700;">Hospital Location</h4>
                                 <p style="font-size: 0.9rem; color: var(--text-secondary);">450 Diagnostics Corporate Boulevard, Medical District, NY 10020</p>
                             </div>
                         </div>
                         <div style="display: flex; gap: 16px; align-items: flex-start;">
-                            <div style="background-color: var(--bg-accent-light); padding: 12px; border-radius: var(--radius-sm); color: var(--accent);"><i data-lucide="phone-call"></i></div>
+                            <div style="background-color: var(--bg-accent-light); padding: 12px; border-radius: var(--radius-sm); color: var(--accent);"><i data-lucide="phone"></i></div>
                             <div>
-                                <h4 style="margin-bottom: 4px;">Phone Directory</h4>
+                                <h4 style="margin-bottom: 4px; font-weight: 700;">Phone Directory</h4>
                                 <p style="font-size: 0.9rem; color: var(--text-secondary);">Main desk: +1 (212) 555-0177 • Lab: +1 (212) 555-0188</p>
                             </div>
                         </div>
                         <div style="display: flex; gap: 16px; align-items: flex-start;">
-                            <div style="background-color: var(--bg-blue-light); padding: 12px; border-radius: var(--radius-sm); color: var(--primary);"><i data-lucide="clock-9"></i></div>
+                            <div style="background-color: var(--bg-blue-light); padding: 12px; border-radius: var(--radius-sm); color: var(--primary);"><i data-lucide="clock"></i></div>
                             <div>
-                                <h4 style="margin-bottom: 4px;">Lobby & OP Consultation Hours</h4>
+                                <h4 style="margin-bottom: 4px; font-weight: 700;">Lobby & OP Consultation Hours</h4>
                                 <p style="font-size: 0.9rem; color: var(--text-secondary);">General Consultations: Mon-Sat: 08:00 AM - 08:00 PM • Emergencies: 24/7</p>
                             </div>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Map Placeholder & Form Column -->
-                <div class="glass-card" style="padding: 30px;">
-                    <h3 style="margin-bottom: 20px;">Send a Direct Inquiry</h3>
-                    <form onsubmit="event.preventDefault(); alert('Thank you! Our medical representative will call you shortly.'); this.reset();" style="display: flex; flex-direction: column; gap: 16px;">
+                <!-- Inquiry Form Column -->
+                <div class="card-bespoke">
+                    <h3 style="margin-bottom: 24px; font-size: 1.35rem;">Send a Direct Inquiry</h3>
+                    <form onsubmit="event.preventDefault(); alert('Thank you! Our medical representative will call you shortly.'); this.reset();" style="display: flex; flex-direction: column; gap: 20px;">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                             <div>
-                                <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Patient Name</label>
-                                <input type="text" required placeholder="John Doe" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                                <label>Patient Name</label>
+                                <input type="text" required placeholder="John Doe">
                             </div>
                             <div>
-                                <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Phone Number</label>
-                                <input type="tel" required placeholder="+1 (555) 000-0000" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                                <label>Phone Number</label>
+                                <input type="tel" required placeholder="+1 (555) 000-0000">
                             </div>
                         </div>
                         <div>
-                            <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Email Address</label>
-                            <input type="email" placeholder="john@example.com" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="john@example.com">
                         </div>
                         <div>
-                            <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Inquiry Message</label>
-                            <textarea required rows="4" placeholder="I would like to inquire about..." style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); outline: none; font-family: inherit; resize: none;"></textarea>
+                            <label>Inquiry Message</label>
+                            <textarea required rows="4" placeholder="I would like to inquire about..."></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Send Inquiry</button>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
                     </form>
                 </div>
             </div>
@@ -851,7 +852,7 @@
                 
                 <!-- Column 1 -->
                 <div class="footer-col">
-                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <a href="index.html" class="logo">
                         <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
                         LifeCare<span>Center</span>
                     </a>

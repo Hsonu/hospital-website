@@ -74,19 +74,8 @@
 
                 <!-- Actions Right -->
                 <div class="nav-actions">
-                    <!-- Theme Toggler Switch -->
-                    <div class="theme-switch-wrapper">
-                        <label class="theme-switch" for="theme-toggle-chk">
-                            <input type="checkbox" id="theme-toggle-chk">
-                            <span class="slider-toggle">
-                                <i data-lucide="sun"></i>
-                                <i data-lucide="moon"></i>
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- Login Button -->
-                    <a href="login.html" class="btn btn-outline" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+<!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline" id="nav-login-btn">
                         <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
                     </a>
 
@@ -105,41 +94,42 @@
     </header>
 
     <!-- Subpage Hero Header -->
-    <section class="subpage-hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.75) 100%); padding: 140px 0 60px; color: #ffffff; text-align: center;">
+    <section class="subpage-hero" style="background: var(--primary); padding: 160px 0 80px; color: #ffffff; text-align: center;">
         <div class="container animate-up">
-            <h1 style="color: #ffffff; font-size: 2.75rem; margin-bottom: 12px;">Diagnostic Laboratory Tests</h1>
+            <span class="section-tag" style="color: var(--accent);">Diagnostic Laboratory Tests</span>
+            <h1 style="color: #ffffff; font-size: 3rem; margin-top: 8px; margin-bottom: 16px;">Search Our Diagnostics Catalog</h1>
             <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.85); max-width: 600px; margin: 0 auto;">Select from our comprehensive list of individual lab profiles. Secure reports delivered digitally.</p>
         </div>
     </section>
 
     <!-- Interactive Filters & Tests catalog Grid -->
-    <section style="padding: 80px 0;">
+    <section style="padding: 80px 0; background-color: var(--bg-primary);">
         <div class="container">
             
             <!-- Filters Toolbar -->
-            <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; margin-bottom: 40px;">
+            <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 24px; margin-bottom: 40px;">
                 <div style="display: flex; flex-direction: column; gap: 20px;">
                     <!-- Search Input -->
                     <div style="position: relative; width: 100%;">
-                        <input type="text" id="test-search-input" placeholder="Search by test name or keyword (e.g. sugar, blood, vitamin)..." style="width: 100%; border: 1px solid var(--border-color); padding: 14px 16px 14px 44px; border-radius: var(--radius-sm); outline: none; background: var(--bg-primary); color: var(--text-primary); font-family: inherit; font-size: 1rem; box-shadow: var(--shadow-sm);">
+                        <input type="text" id="test-search-input" placeholder="Search by test name or keyword (e.g. sugar, blood, vitamin)..." style="width: 100%; padding-left: 44px; padding-right: 20px; height: 50px;">
                         <i data-lucide="search" style="position: absolute; left: 16px; top: 16px; color: var(--text-muted);"></i>
                     </div>
 
                     <!-- Category Tabs -->
                     <div>
-                        <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">Filter By Category</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">Filter By Category</span>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="category-filters-container">
-                            <button class="btn btn-outline filter-btn active" data-category="all" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">All Tests</button>
-                            <button class="btn btn-outline filter-btn" data-category="blood" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Blood Test</button>
-                            <button class="btn btn-outline filter-btn" data-category="urine" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Urine Test</button>
-                            <button class="btn btn-outline filter-btn" data-category="thyroid" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Thyroid</button>
-                            <button class="btn btn-outline filter-btn" data-category="diabetes" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Diabetes</button>
-                            <button class="btn btn-outline filter-btn" data-category="vitamin" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Vitamin</button>
-                            <button class="btn btn-outline filter-btn" data-category="liver" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Liver</button>
-                            <button class="btn btn-outline filter-btn" data-category="kidney" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Kidney</button>
-                            <button class="btn btn-outline filter-btn" data-category="heart" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Heart</button>
-                            <button class="btn btn-outline filter-btn" data-category="covid" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Covid</button>
-                            <button class="btn btn-outline filter-btn" data-category="hormone" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Hormone</button>
+                            <button class="btn btn-outline filter-btn active" data-category="all" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">All Tests</button>
+                            <button class="btn btn-outline filter-btn" data-category="blood" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Blood Test</button>
+                            <button class="btn btn-outline filter-btn" data-category="urine" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Urine Test</button>
+                            <button class="btn btn-outline filter-btn" data-category="thyroid" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Thyroid</button>
+                            <button class="btn btn-outline filter-btn" data-category="diabetes" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Diabetes</button>
+                            <button class="btn btn-outline filter-btn" data-category="vitamin" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Vitamin</button>
+                            <button class="btn btn-outline filter-btn" data-category="liver" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Liver</button>
+                            <button class="btn btn-outline filter-btn" data-category="kidney" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Kidney</button>
+                            <button class="btn btn-outline filter-btn" data-category="heart" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Heart</button>
+                            <button class="btn btn-outline filter-btn" data-category="covid" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Covid</button>
+                            <button class="btn btn-outline filter-btn" data-category="hormone" style="padding: 6px 16px; font-size: 0.8rem; border-radius: var(--radius-full);">Hormone</button>
                         </div>
                     </div>
                 </div>
@@ -149,13 +139,12 @@
             <div class="grid-3" id="tests-grid">
                 
                 <!-- CBC (Blood) -->
-                <div class="glass-card test-card-item" data-category="blood" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke test-card-item" data-category="blood" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                             <span class="badge badge-info">Blood Test</span>
-                            
                         </div>
-                        <h3 class="test-name" style="font-size: 1.25rem; margin-bottom: 8px;">Complete Blood Count (CBC)</h3>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">Complete Blood Count (CBC)</h3>
                         <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
                             Evaluates cells in blood. Monitors anemia, general infections, red/white blood counts.
                         </p>
@@ -166,18 +155,17 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-cbc', name: 'Complete Blood Count (CBC)', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
+                        <button onclick="addToCart({id: 'test-cbc', name: 'Complete Blood Count (CBC)', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
                     </div>
                 </div>
 
                 <!-- Lipid Profile (Heart) -->
-                <div class="glass-card test-card-item" data-category="heart" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke test-card-item" data-category="heart" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                             <span class="badge badge-info">Heart</span>
-                            
                         </div>
-                        <h3 class="test-name" style="font-size: 1.25rem; margin-bottom: 8px;">Lipid Profile (Cholesterol Panel)</h3>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">Lipid Profile (Cholesterol Panel)</h3>
                         <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
                             Measures good and bad cholesterol (HDL/LDL) and triglycerides to evaluate cardiac risk.
                         </p>
@@ -188,18 +176,17 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-lipid', name: 'Lipid Profile', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
+                        <button onclick="addToCart({id: 'test-lipid', name: 'Lipid Profile', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
                     </div>
                 </div>
 
                 <!-- Thyroid (Thyroid) -->
-                <div class="glass-card test-card-item" data-category="thyroid" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke test-card-item" data-category="thyroid" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                             <span class="badge badge-info">Thyroid</span>
-                            
                         </div>
-                        <h3 class="test-name" style="font-size: 1.25rem; margin-bottom: 8px;">Thyroid Profile (T3, T4, TSH)</h3>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">Thyroid Profile (T3, T4, TSH)</h3>
                         <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
                             Determines thyroid hormone balance. Monitors hypo- or hyperthyroid conditions.
                         </p>
@@ -210,18 +197,17 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-thyroid', name: 'Thyroid Profile', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
+                        <button onclick="addToCart({id: 'test-thyroid', name: 'Thyroid Profile', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
                     </div>
                 </div>
 
                 <!-- HbA1c (Diabetes) -->
-                <div class="glass-card test-card-item" data-category="diabetes" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke test-card-item" data-category="diabetes" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                             <span class="badge badge-info">Diabetes</span>
-                            
                         </div>
-                        <h3 class="test-name" style="font-size: 1.25rem; margin-bottom: 8px;">HbA1c (Glycated Hemoglobin)</h3>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">HbA1c (Glycated Hemoglobin)</h3>
                         <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
                             Checks three-month average glucose concentration. Standard test for diabetes monitoring.
                         </p>
@@ -232,18 +218,17 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-hba1c', name: 'HbA1c (Glycated Hemoglobin)', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
+                        <button onclick="addToCart({id: 'test-hba1c', name: 'HbA1c (Glycated Hemoglobin)', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
                     </div>
                 </div>
 
                 <!-- Vitamin D3 (Vitamin) -->
-                <div class="glass-card test-card-item" data-category="vitamin" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke test-card-item" data-category="vitamin" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                             <span class="badge badge-info">Vitamin</span>
-                            
                         </div>
-                        <h3 class="test-name" style="font-size: 1.25rem; margin-bottom: 8px;">Vitamin D3 (25-Hydroxy)</h3>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">Vitamin D3 (25-Hydroxy)</h3>
                         <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
                             Measures Vitamin D concentration. Critical for bone mineral density, joint, and immune support.
                         </p>
@@ -254,18 +239,17 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-vitd3', name: 'Vitamin D3 (25-Hydroxy)', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
+                        <button onclick="addToCart({id: 'test-vitd3', name: 'Vitamin D3 (25-Hydroxy)', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
                     </div>
                 </div>
 
                 <!-- Urine Routine (Urine) -->
-                <div class="glass-card test-card-item" data-category="urine" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke test-card-item" data-category="urine" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                             <span class="badge badge-info">Urine Test</span>
-                            
                         </div>
-                        <h3 class="test-name" style="font-size: 1.25rem; margin-bottom: 8px;">Urine Routine & Microscopy</h3>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">Urine Routine & Microscopy</h3>
                         <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
                             Visual, chemical, and microscopic examination of urine to detect kidney infections or UTIs.
                         </p>
@@ -276,20 +260,19 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-urine', name: 'Urine Routine & Microscopy', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
+                        <button onclick="addToCart({id: 'test-urine', name: 'Urine Routine & Microscopy', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
                     </div>
                 </div>
 
                 <!-- LFT (Liver) -->
-                <div class="glass-card test-card-item" data-category="liver" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke test-card-item" data-category="liver" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                             <span class="badge badge-info">Liver</span>
-                            
                         </div>
-                        <h3 class="test-name" style="font-size: 1.25rem; margin-bottom: 8px;">Liver Function Test (LFT)</h3>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">Liver Function Test (LFT)</h3>
                         <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
-                            Measures proteins, enzymes (SGOT/SGPT), and bilirubin levels to check liver cellular health.
+                            Measures proteins, enzymes (SGOT/SGPT), and bilirubin levels to check liver health.
                         </p>
                         <div style="font-size: 0.8rem; color: var(--text-muted); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; border-top: 1px dashed var(--border-color); padding-top: 12px;">
                             <div><i data-lucide="clock" style="width: 12px; height: 12px; vertical-align: middle;"></i> 12 Hours</div>
@@ -298,18 +281,17 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-lft', name: 'Liver Function Test (LFT)', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
+                        <button onclick="addToCart({id: 'test-lft', name: 'Liver Function Test (LFT)', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
                     </div>
                 </div>
 
                 <!-- KFT (Kidney) -->
-                <div class="glass-card test-card-item" data-category="kidney" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke test-card-item" data-category="kidney" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                             <span class="badge badge-info">Kidney</span>
-                            
                         </div>
-                        <h3 class="test-name" style="font-size: 1.25rem; margin-bottom: 8px;">Kidney Function Test (KFT)</h3>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">Kidney Function Test (KFT)</h3>
                         <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
                             Evaluates urea, creatinine, and electrolyte minerals to verify renal blood clearing metrics.
                         </p>
@@ -320,18 +302,17 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-kft', name: 'Kidney Function Test (KFT)', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
+                        <button onclick="addToCart({id: 'test-kft', name: 'Kidney Function Test (KFT)', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
                     </div>
                 </div>
 
                 <!-- Covid-19 (Covid) -->
-                <div class="glass-card test-card-item" data-category="covid" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke test-card-item" data-category="covid" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                             <span class="badge badge-info">Covid</span>
-                            
                         </div>
-                        <h3 class="test-name" style="font-size: 1.25rem; margin-bottom: 8px;">Covid-19 RT-PCR Diagnostic</h3>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">Covid-19 RT-PCR Diagnostic</h3>
                         <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
                             Gold-standard molecular analysis mapping SARS-CoV-2 viral presence. Travel-ready reports.
                         </p>
@@ -342,18 +323,17 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-covid', name: 'Covid-19 RT-PCR Swab', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
+                        <button onclick="addToCart({id: 'test-covid', name: 'Covid-19 RT-PCR Swab', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
                     </div>
                 </div>
 
                 <!-- Testosterone (Hormone) -->
-                <div class="glass-card test-card-item" data-category="hormone" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="card-bespoke test-card-item" data-category="hormone" style="display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                             <span class="badge badge-info">Hormone</span>
-                            
                         </div>
-                        <h3 class="test-name" style="font-size: 1.25rem; margin-bottom: 8px;">Serum Testosterone (Total)</h3>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">Serum Testosterone (Total)</h3>
                         <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
                             Measures total blood testosterone concentration to evaluate endocrine health.
                         </p>
@@ -364,7 +344,7 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
-                        <button onclick="addToCart({id: 'test-testosterone', name: 'Serum Testosterone', price: 0})" class="btn btn-secondary" style="flex: 1; padding: 10px; font-size: 0.85rem;">Book Now</button>
+                        <button onclick="addToCart({id: 'test-testosterone', name: 'Serum Testosterone', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
                     </div>
                 </div>
 
@@ -379,7 +359,7 @@
                 
                 <!-- Column 1 -->
                 <div class="footer-col">
-                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <a href="index.html" class="logo">
                         <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
                         LifeCare<span>Center</span>
                     </a>

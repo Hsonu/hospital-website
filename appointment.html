@@ -74,19 +74,8 @@
 
                 <!-- Actions Right -->
                 <div class="nav-actions">
-                    <!-- Theme Toggler Switch -->
-                    <div class="theme-switch-wrapper">
-                        <label class="theme-switch" for="theme-toggle-chk">
-                            <input type="checkbox" id="theme-toggle-chk">
-                            <span class="slider-toggle">
-                                <i data-lucide="sun"></i>
-                                <i data-lucide="moon"></i>
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- Login Button -->
-                    <a href="login.html" class="btn btn-outline" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+<!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline" id="nav-login-btn">
                         <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
                     </a>
 
@@ -105,18 +94,17 @@
     </header>
 
     <!-- Appointment Area -->
-    <section style="padding: 140px 0 80px; background-color: var(--bg-secondary); min-height: 100vh;">
+    <section style="padding: 160px 0 80px; background-color: var(--bg-secondary); min-height: 100vh;">
         <div class="container">
             <div class="grid-3" style="grid-template-columns: 2fr 1.2fr; gap: 40px; align-items: flex-start;">
                 
                 <!-- Left: Form Wizard -->
-                <div class="glass-card animate-left" style="padding: 40px;">
-                    
+                <div class="card-bespoke animate-left" style="padding: 40px;">
                     <form id="appointment-wizard-form" style="display: flex; flex-direction: column; gap: 24px;">
                         
                         <!-- Step 1: Booking Type -->
                         <div class="wizard-step" id="step-1">
-                            <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary);">Step 1: Select Appointment Type</h3>
+                            <h3 style="font-size: 1.15rem; margin-bottom: 16px; color: var(--primary);">Step 1: Select Appointment Type</h3>
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                                 <label style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; background: var(--bg-primary);">
                                     <input type="radio" name="booking-type" value="doctor" checked style="accent-color: var(--primary);">
@@ -137,7 +125,7 @@
 
                         <!-- Step 2: Specific Details (Changes dynamically based on Step 1) -->
                         <div class="wizard-step" id="step-2">
-                            <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary);">Step 2: Choose Details & Time Slot</h3>
+                            <h3 style="font-size: 1.15rem; margin-bottom: 16px; color: var(--primary);">Step 2: Choose Details & Time Slot</h3>
                             
                             <!-- Doctor Options -->
                             <div id="wrapper-doctor-select" style="margin-bottom: 16px;">
@@ -207,7 +195,7 @@
 
                         <!-- Step 3: Patient Information -->
                         <div class="wizard-step" id="step-3">
-                            <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--primary);">Step 3: Patient Details</h3>
+                            <h3 style="font-size: 1.15rem; margin-bottom: 16px; color: var(--primary);">Step 3: Patient Details</h3>
                             <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
                                 <div>
                                     <label style="display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--text-secondary);">Full Name</label>
@@ -248,7 +236,7 @@
                 </div>
 
                 <!-- Right: Cart System Overview -->
-                <div class="glass-card animate-right" id="cart" style="padding: 30px;">
+                <div class="card-bespoke animate-right" id="cart" style="padding: 30px;">
                     <h3 style="font-size: 1.35rem; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
                         <span><i data-lucide="shopping-basket" style="color: var(--accent); vertical-align: text-bottom;"></i> Diagnostic Basket</span>
                         <button onclick="clearCart()" style="background: none; border: none; font-size: 0.8rem; color: var(--text-muted); cursor: pointer; text-decoration: underline;">Clear All</button>
@@ -259,7 +247,7 @@
                         <!-- Dynamically injected cart items -->
                     </div>
 
-                    <!-- Total Block (Removed Price) -->
+                    <!-- Total Block (Removed Price as per direct instruction, hidden with display:none) -->
                     <div style="border-top: 2px solid var(--border-color); padding-top: 16px; display: none;">
                         <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem; margin-bottom: 20px;">
                             <span>Total Due:</span>
@@ -502,7 +490,7 @@
 
             cart.forEach((item, idx) => {
                 const card = document.createElement('div');
-                card.setAttribute('style', 'display: flex; justify-content: space-between; align-items: center; background: var(--bg-tertiary); padding: 12px; border-radius: var(--radius-sm);');
+                card.setAttribute('style', 'display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);');
                 card.innerHTML = `
                     <div>
                         <span style="font-weight: 700; font-size: 0.9rem; display: block; color: var(--text-primary);">${item.name}</span>
@@ -551,7 +539,7 @@
                 
                 <!-- Column 1 -->
                 <div class="footer-col">
-                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <a href="index.html" class="logo">
                         <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
                         LifeCare<span>Center</span>
                     </a>
@@ -617,16 +605,19 @@
     <!-- Floating Action Buttons -->
     <div class="floating-actions">
         <!-- WhatsApp -->
-        <a href="https://wa.me/18005550199" target="_blank" class="float-btn float-whatsapp" aria-label="Chat on WhatsApp">
+        <a href="https://wa.me/18005550199" target="_blank" class="float-btn float-whatsapp pulse-green" aria-label="Chat on WhatsApp">
             <i data-lucide="message-square"></i>
+            <span class="float-btn-tooltip">Chat with us</span>
         </a>
         <!-- Call -->
-        <a href="tel:+18005550199" class="float-btn float-call" aria-label="Call Emergency Line">
+        <a href="tel:+18005550199" class="float-btn float-call pulse-blue" aria-label="Call Emergency Line">
             <i data-lucide="phone"></i>
+            <span class="float-btn-tooltip">Call Emergency Desk</span>
         </a>
         <!-- Book Appointment Calendar -->
         <a href="appointment.html" class="float-btn float-appointment active" aria-label="Book Appointment Now">
             <i data-lucide="calendar"></i>
+            <span class="float-btn-tooltip">Book Appointment</span>
         </a>
         <!-- Back to Top -->
         <button id="back-to-top" class="float-btn float-backtop" aria-label="Back To Top">

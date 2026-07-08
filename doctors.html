@@ -74,19 +74,8 @@
 
                 <!-- Actions Right -->
                 <div class="nav-actions">
-                    <!-- Theme Toggler Switch -->
-                    <div class="theme-switch-wrapper">
-                        <label class="theme-switch" for="theme-toggle-chk">
-                            <input type="checkbox" id="theme-toggle-chk">
-                            <span class="slider-toggle">
-                                <i data-lucide="sun"></i>
-                                <i data-lucide="moon"></i>
-                            </span>
-                        </label>
-                    </div>
-
-                    <!-- Login Button -->
-                    <a href="login.html" class="btn btn-outline" id="nav-login-btn" style="padding: 8px 18px; font-size: 0.9rem;">
+<!-- Login Button -->
+                    <a href="login.html" class="btn btn-outline" id="nav-login-btn">
                         <i data-lucide="user" style="width: 16px; height: 16px;"></i> Login
                     </a>
 
@@ -105,25 +94,26 @@
     </header>
 
     <!-- Subpage Hero Header -->
-    <section class="subpage-hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.75) 100%); padding: 140px 0 60px; color: #ffffff; text-align: center;">
+    <section class="subpage-hero" style="background: var(--primary); padding: 160px 0 80px; color: #ffffff; text-align: center;">
         <div class="container animate-up">
-            <h1 style="color: #ffffff; font-size: 2.75rem; margin-bottom: 12px;">OPD Doctors Directory</h1>
+            <span class="section-tag" style="color: var(--accent);">Specialist Doctors</span>
+            <h1 style="color: #ffffff; font-size: 3rem; margin-top: 8px; margin-bottom: 16px;">OPD Doctors Directory</h1>
             <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.85); max-width: 600px; margin: 0 auto;">Select from our board of certified medical specialists. Schedule and pre-book consultation slots.</p>
         </div>
     </section>
 
     <!-- OPD Directory Catalog -->
-    <section style="padding: 80px 0;">
+    <section style="padding: 80px 0; background-color: var(--bg-primary);">
         <div class="container">
             
             <!-- Specialty Filter tabs -->
-            <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; margin-bottom: 40px; text-align: center;">
-                <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1.5px;">Filter Doctors by Department</span>
+            <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 20px; margin-bottom: 40px; text-align: center;">
+                <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px;">Filter Doctors by Department</span>
                 <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;" id="doctor-filters">
-                    <button class="btn btn-outline filter-btn active" data-specialty="all" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">All Specialties</button>
-                    <button class="btn btn-outline filter-btn" data-specialty="cardiology" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Cardiology</button>
-                    <button class="btn btn-outline filter-btn" data-specialty="pediatrics" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Pediatrics</button>
-                    <button class="btn btn-outline filter-btn" data-specialty="neurology" style="padding: 6px 16px; font-size: 0.85rem; border-radius: var(--radius-full);">Neurology</button>
+                    <button class="btn btn-outline filter-btn active" data-specialty="all" style="padding: 8px 20px; font-size: 0.8rem; border-radius: var(--radius-full);">All Specialties</button>
+                    <button class="btn btn-outline filter-btn" data-specialty="cardiology" style="padding: 8px 20px; font-size: 0.8rem; border-radius: var(--radius-full);">Cardiology</button>
+                    <button class="btn btn-outline filter-btn" data-specialty="pediatrics" style="padding: 8px 20px; font-size: 0.8rem; border-radius: var(--radius-full);">Pediatrics</button>
+                    <button class="btn btn-outline filter-btn" data-specialty="neurology" style="padding: 8px 20px; font-size: 0.8rem; border-radius: var(--radius-full);">Neurology</button>
                 </div>
             </div>
 
@@ -131,7 +121,7 @@
             <div class="grid-3" id="doctors-list-grid">
                 
                 <!-- Doctor Card 1 -->
-                <div class="glass-card doctor-card-item" data-specialty="cardiology" style="padding: 24px; text-align: center;">
+                <div class="card-bespoke doctor-card-item" data-specialty="cardiology" style="text-align: center;">
                     <div class="zoom-wrapper" style="width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 20px; border: 3px solid var(--primary);">
                         <img src="assets/doctors/doctor1.png" alt="Dr. Sarah Jenkins" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                     </div>
@@ -139,17 +129,18 @@
                     <p style="font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 8px;">MD, DNB (Cardiology)</p>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">12+ Years Exp • Interventional Cardiology</p>
                     
-                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 12px; font-size: 0.8rem; margin-bottom: 20px; text-align: left; color: var(--text-secondary);">
-                        <p><i data-lucide="clock" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Mon - Fri: 10:00 AM - 01:00 PM</p>
+                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 12px; font-size: 0.8rem; margin-bottom: 20px; text-align: left; color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="clock" style="width: 14px; height: 14px; color: var(--accent); flex-shrink: 0;"></i>
+                        <span>Mon - Fri: 10:00 AM - 01:00 PM</span>
                     </div>
 
                     <!-- Interactive Slot Status Grid -->
-                    <div style="margin-bottom: 20px; text-align: left;">
-                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Available slots for today:</span>
-                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
-                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">10:15 AM</span>
-                            <span class="badge badge-warning" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">11:00 AM</span>
-                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">12:30 PM</span>
+                    <div style="margin-bottom: 24px; text-align: left;">
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Today's Available Slots:</span>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 6px 2px;">10:15 AM</span>
+                            <span class="badge badge-warning" style="text-align: center; font-size: 0.7rem; padding: 6px 2px;">11:00 AM</span>
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 6px 2px;">12:30 PM</span>
                         </div>
                     </div>
 
@@ -157,7 +148,7 @@
                 </div>
 
                 <!-- Doctor Card 2 -->
-                <div class="glass-card doctor-card-item" data-specialty="pediatrics" style="padding: 24px; text-align: center;">
+                <div class="card-bespoke doctor-card-item" data-specialty="pediatrics" style="text-align: center;">
                     <div class="zoom-wrapper" style="width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 20px; border: 3px solid var(--accent);">
                         <img src="assets/doctors/doctor2.png" alt="Dr. Marcus Vance" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                     </div>
@@ -165,17 +156,18 @@
                     <p style="font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 8px;">MD (Pediatrics), Fellowship Neonatology</p>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">8+ Years Exp • Child Growth & Care</p>
                     
-                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 12px; font-size: 0.8rem; margin-bottom: 20px; text-align: left; color: var(--text-secondary);">
-                        <p><i data-lucide="clock" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Mon - Sat: 02:00 PM - 05:00 PM</p>
+                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 12px; font-size: 0.8rem; margin-bottom: 20px; text-align: left; color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="clock" style="width: 14px; height: 14px; color: var(--primary); flex-shrink: 0;"></i>
+                        <span>Mon - Sat: 02:00 PM - 05:00 PM</span>
                     </div>
 
                     <!-- Interactive Slot Status Grid -->
-                    <div style="margin-bottom: 20px; text-align: left;">
-                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Available slots for today:</span>
-                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
-                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">02:00 PM</span>
-                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">03:30 PM</span>
-                            <span class="badge badge-warning" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">04:15 PM</span>
+                    <div style="margin-bottom: 24px; text-align: left;">
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Today's Available Slots:</span>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 6px 2px;">02:00 PM</span>
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 6px 2px;">03:30 PM</span>
+                            <span class="badge badge-warning" style="text-align: center; font-size: 0.7rem; padding: 6px 2px;">04:15 PM</span>
                         </div>
                     </div>
 
@@ -183,7 +175,7 @@
                 </div>
 
                 <!-- Doctor Card 3 -->
-                <div class="glass-card doctor-card-item" data-specialty="neurology" style="padding: 24px; text-align: center;">
+                <div class="card-bespoke doctor-card-item" data-specialty="neurology" style="text-align: center;">
                     <div class="zoom-wrapper" style="width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 20px; border: 3px solid var(--primary);">
                         <img src="assets/doctors/doctor3.png" alt="Dr. Aisha Rahman" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                     </div>
@@ -191,17 +183,18 @@
                     <p style="font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 8px;">DM (Neurology), MD Internal Med</p>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">15+ Years Exp • Neurological Diagnostics</p>
                     
-                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 12px; font-size: 0.8rem; margin-bottom: 20px; text-align: left; color: var(--text-secondary);">
-                        <p><i data-lucide="clock" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;"></i> Tue, Thu, Sat: 11:00 AM - 02:00 PM</p>
+                    <div style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 12px; font-size: 0.8rem; margin-bottom: 20px; text-align: left; color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="clock" style="width: 14px; height: 14px; color: var(--accent); flex-shrink: 0;"></i>
+                        <span>Tue, Thu, Sat: 11:00 AM - 02:00 PM</span>
                     </div>
 
                     <!-- Interactive Slot Status Grid -->
-                    <div style="margin-bottom: 20px; text-align: left;">
-                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Available slots for today:</span>
-                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
-                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">11:15 AM</span>
-                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">12:00 PM</span>
-                            <span class="badge badge-warning" style="text-align: center; font-size: 0.7rem; padding: 4px 2px;">01:30 PM</span>
+                    <div style="margin-bottom: 24px; text-align: left;">
+                        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Today's Available Slots:</span>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 6px 2px;">11:15 AM</span>
+                            <span class="badge badge-success" style="text-align: center; font-size: 0.7rem; padding: 6px 2px;">12:00 PM</span>
+                            <span class="badge badge-warning" style="text-align: center; font-size: 0.7rem; padding: 6px 2px;">01:30 PM</span>
                         </div>
                     </div>
 
@@ -246,7 +239,7 @@
                 
                 <!-- Column 1 -->
                 <div class="footer-col">
-                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                    <a href="index.html" class="logo">
                         <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
                         LifeCare<span>Center</span>
                     </a>

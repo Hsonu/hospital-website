@@ -1,23 +1,19 @@
 /* 
    PREMIUM HOSPITAL & DIAGNOSTIC CENTER ANIMATIONS
-   Author: Antigravity AI
-   Version: 1.0.0
+   Author: Antigravity AI (Redesigned for Handcrafted Human Look)
+   Version: 2.0.0
 */
 
 /* Core Keyframes */
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @keyframes slideUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(24px);
     }
     to {
         opacity: 1;
@@ -28,7 +24,7 @@
 @keyframes slideInLeft {
     from {
         opacity: 0;
-        transform: translateX(-40px);
+        transform: translateX(-32px);
     }
     to {
         opacity: 1;
@@ -39,7 +35,7 @@
 @keyframes slideInRight {
     from {
         opacity: 0;
-        transform: translateX(40px);
+        transform: translateX(32px);
     }
     to {
         opacity: 1;
@@ -48,81 +44,45 @@
 }
 
 @keyframes pulse {
-    0% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
-    }
-    70% {
-        box-shadow: 0 0 0 15px rgba(16, 185, 129, 0);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-    }
+    0% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.4); }
+    70% { box-shadow: 0 0 0 12px rgba(180, 83, 9, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0); }
 }
 
 @keyframes pulseBlue {
-    0% {
-        box-shadow: 0 0 0 0 rgba(15, 82, 186, 0.4);
-    }
-    70% {
-        box-shadow: 0 0 0 15px rgba(15, 82, 186, 0);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(15, 82, 186, 0);
-    }
-}
-
-@keyframes float {
-    0% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-8px);
-    }
-    100% {
-        transform: translateY(0px);
-    }
+    0% { box-shadow: 0 0 0 0 rgba(30, 42, 90, 0.4); }
+    70% { box-shadow: 0 0 0 12px rgba(30, 42, 90, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(30, 42, 90, 0); }
 }
 
 @keyframes infiniteScroll {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-50%);
-    }
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes shimmer {
-    0% {
-        background-position: -200% 0;
-    }
-    100% {
-        background-position: 200% 0;
-    }
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
 }
 
 /* Micro-Animation Classes */
 .animate-fade {
-    animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-up {
     opacity: 0;
-    animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-left {
     opacity: 0;
-    animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-right {
     opacity: 0;
-    animation: slideInRight 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-.animate-float {
-    animation: float 4s ease-in-out infinite;
+    animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .pulse-green {
@@ -136,8 +96,8 @@
 /* Scroll-triggered reveal hooks */
 .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.active {
@@ -149,7 +109,7 @@
 .partner-slider-track {
     display: flex;
     width: max-content;
-    animation: infiniteScroll 20s linear infinite;
+    animation: infiniteScroll 25s linear infinite;
 }
 
 .partner-slider-track:hover {
@@ -159,20 +119,41 @@
 /* Card Zoom Effect wrapper */
 .zoom-wrapper {
     overflow: hidden;
+    position: relative;
 }
 
 .zoom-wrapper img {
-    transition: transform 0.5s ease;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .zoom-wrapper:hover img {
-    transform: scale(1.08);
+    transform: scale(1.04);
 }
 
 /* Skeleton Loading (CSS placeholder) */
 .skeleton {
-    background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--border-color) 37%, var(--bg-tertiary) 63%);
+    background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--border-color) 37%, var(--bg-secondary) 63%);
     background-size: 400% 100%;
     animation: shimmer 1.4s ease infinite;
     border-radius: var(--radius-sm);
+}
+
+/* Custom Toast Alert Styling */
+.toast-alert {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 16px 24px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    z-index: 1002;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-left: 4px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
 }

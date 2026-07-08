@@ -1,7 +1,7 @@
 /* 
    PREMIUM HOSPITAL & DIAGNOSTIC CENTER RESPONSIVE CSS
-   Author: Antigravity AI
-   Version: 1.0.0
+   Author: Antigravity AI (Redesigned for Handcrafted Human Look)
+   Version: 2.0.0
 */
 
 /* --- Large Devices & Laptops (max-width: 1024px) --- */
@@ -22,93 +22,87 @@
     }
 }
 
+/* --- Mid-size viewports (769px to 1150px) for navbar density --- */
+@media (min-width: 769px) and (max-width: 1150px) {
+    .nav-menu {
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 0.8rem;
+    }
+
+    .logo {
+        font-size: 1.15rem !important;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .main-navbar #nav-login-btn {
+        padding: 6px 12px !important;
+        font-size: 0.8rem !important;
+    }
+
+    .main-navbar .nav-cta-btn {
+        padding: 6px 12px !important;
+        font-size: 0.8rem !important;
+    }
+}
+
 /* --- Tablets (max-width: 768px) --- */
 @media (max-width: 768px) {
     :root {
         --header-height: 70px;
     }
 
-    /* Stack package grid layouts vertically on mobile/tablets */
+    .container {
+        padding: 0 24px;
+    }
+
+    /* Stack package and asymmetrical layouts vertically on mobile/tablets */
     #exec,
     #cardiac,
-    #women {
+    #women,
+    .asym-row {
         grid-template-columns: 1fr !important;
+        gap: 30px !important;
     }
 
-    #exec>div:first-child,
-    #cardiac>div:first-child,
-    #women>div:first-child {
-        min-height: 200px !important;
+    .image-offset-frame {
+        margin: 0 !important;
     }
 
-    #exec>div:last-child,
-    #cardiac>div:last-child,
-    #women>div:last-child {
-        padding: 24px !important;
+    .image-offset-frame img {
+        transform: none !important;
+        width: 100% !important;
+    }
+
+    .image-offset-frame::before {
+        display: none;
     }
 
     header .container,
     .top-bar .container {
-        padding-left: 16px !important;
-        padding-right: 16px !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
     }
 
     .logo {
-        font-size: 1.25rem !important;
-        gap: 6px !important;
-    }
-
-    .logo i,
-    .logo svg {
-        width: 22px !important;
-        height: 22px !important;
-    }
-
-    .nav-actions {
-        gap: 8px !important;
-    }
-
-    /* Make Login button a compact round icon button on tablet/mobile */
-    .main-navbar #nav-login-btn {
-        width: 40px !important;
-        height: 40px !important;
-        padding: 0 !important;
-        border-radius: 50% !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        font-size: 0 !important;
-        /* Hide "Login" text */
-    }
-
-    .main-navbar #nav-login-btn i,
-    .main-navbar #nav-login-btn svg {
-        width: 18px !important;
-        height: 18px !important;
-        margin: 0 !important;
+        font-size: 1.2rem !important;
     }
 
     .top-bar {
         display: none;
-        /* Hide top bar on tablet/mobile for cleaner screen utilization */
+        /* Hide top bar for clean mobile design */
     }
 
-    /* Mobile Menu Toggle */
+    /* Mobile Navigation Drawer */
     .mobile-toggle {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        border-radius: var(--radius-sm);
-        background-color: var(--bg-tertiary);
-        border: none;
-        color: var(--text-primary);
-        cursor: pointer;
-        font-size: 1.25rem;
     }
 
-    /* Navigation drawer overlay */
     .nav-menu {
         position: fixed;
         top: var(--header-height);
@@ -133,7 +127,7 @@
 
     .main-navbar .nav-menu .nav-link {
         padding: 16px 0;
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         border-bottom: 1px solid var(--border-color);
         display: block;
         color: var(--text-primary) !important;
@@ -141,7 +135,7 @@
 
     .main-navbar .nav-menu .nav-link:hover,
     .main-navbar .nav-menu .nav-link.active {
-        color: var(--primary) !important;
+        color: var(--accent) !important;
     }
 
     .nav-link::after {
@@ -152,26 +146,30 @@
         gap: 8px;
     }
 
-    .nav-actions .btn-primary {
+    .nav-actions .nav-cta-btn {
         display: none;
-        /* Hide primary CTA in main navbar, shown inside drawer or as floating button */
+        /* Hide in header, show inside mobile toggle menu */
     }
 
     .nav-menu-cta {
         display: block !important;
         margin-top: 24px;
-        text-align: center;
+    }
+
+    .main-navbar #nav-login-btn {
+        padding: 8px 12px !important;
+        font-size: 0.8rem !important;
     }
 
     /* Grids & Layouts */
     .grid-2 {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 30px;
     }
 
     .grid-3 {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 24px;
     }
 
     .grid-4 {
@@ -184,7 +182,7 @@
     }
 
     .section-header {
-        margin-bottom: 40px;
+        margin-bottom: 32px;
     }
 
     /* Footers */
@@ -199,15 +197,20 @@
         text-align: center;
     }
 
-    /* Floating buttons placement */
+    /* Floating action buttons */
     .floating-actions {
         bottom: 20px;
         right: 20px;
     }
 
     .float-btn {
-        width: 45px;
-        height: 45px;
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Dashboard page settings */
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
     }
 }
 
@@ -218,60 +221,30 @@
     }
 
     .btn {
-        padding: 10px 20px;
-        font-size: 0.9rem;
+        padding: 12px 20px;
+        font-size: 0.85rem;
     }
 
     .logo {
-        font-size: 1.12rem !important;
-        /* Smaller logo text to prevent wrap */
+        font-size: 1.1rem !important;
     }
 
     .logo span {
         display: none !important;
-        /* Hide "Center" text on mobile screens to free up space */
-    }
-
-    .logo i,
-    .logo svg {
-        width: 20px !important;
-        height: 20px !important;
-    }
-
-    .section-title {
-        font-size: 1.6rem;
+        /* Save space on small headers */
     }
 
     .nav-actions {
         gap: 6px !important;
     }
 
-    /* Make login button and mobile toggle even more compact on small screens */
-    .main-navbar #nav-login-btn {
-        width: 36px !important;
-        height: 36px !important;
-    }
-
-    .main-navbar #nav-login-btn i,
-    .main-navbar #nav-login-btn svg {
-        width: 16px !important;
-        height: 16px !important;
-    }
-
-    .mobile-toggle {
-        width: 36px !important;
-        height: 36px !important;
-    }
-
-    .nav-btn {
-        width: 35px;
-        height: 35px;
-        font-size: 1.1rem;
+    .dashboard-grid {
+        grid-template-columns: 1fr !important;
     }
 
     .footer-bottom-links {
         flex-direction: column;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
     }
 }

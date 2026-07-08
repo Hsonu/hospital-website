@@ -20,13 +20,13 @@
         .dashboard-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+            gap: 24px;
             margin-bottom: 40px;
         }
         .stat-card {
             background: var(--bg-primary);
             border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-sm);
             padding: 24px;
             display: flex;
             align-items: center;
@@ -42,7 +42,7 @@
         .stat-icon {
             width: 50px;
             height: 50px;
-            border-radius: 12px;
+            border-radius: var(--radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -61,7 +61,7 @@
         .table-responsive {
             overflow-x: auto;
             border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-sm);
             background: var(--bg-primary);
         }
         .dashboard-table {
@@ -71,7 +71,7 @@
             font-size: 0.9rem;
         }
         .dashboard-table th {
-            background-color: var(--bg-tertiary);
+            background-color: var(--bg-secondary);
             color: var(--text-primary);
             padding: 16px 20px;
             font-weight: 700;
@@ -110,7 +110,7 @@
             border: none;
             cursor: pointer;
             padding: 6px;
-            border-radius: 4px;
+            border-radius: var(--radius-sm);
             transition: var(--transition);
         }
         .action-btn-complete {
@@ -137,7 +137,17 @@
         }
     </style>
 </head>
-<body class="light-theme">    <!-- Top Bar & Main Header -->
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Top Bar & Main Header -->
     <header>
         <div class="top-bar">
             <div class="container">
@@ -180,17 +190,7 @@
 
                 <!-- Right Actions -->
                 <div class="nav-actions">
-                    <!-- Theme Toggler Switch -->
-                    <div class="theme-switch-wrapper">
-                        <label class="theme-switch" for="theme-toggle-chk">
-                            <input type="checkbox" id="theme-toggle-chk">
-                            <span class="slider-toggle">
-                                <i data-lucide="sun"></i>
-                                <i data-lucide="moon"></i>
-                            </span>
-                        </label>
-                    </div>
-                    <!-- Doctor Logout -->
+<!-- Doctor Logout -->
                     <button onclick="logoutDoctor()" class="btn btn-secondary" style="display: flex; align-items: center; gap: 8px; font-weight: 700; border-radius: var(--radius-sm);">
                         <i data-lucide="log-out" style="width: 16px; height: 16px;"></i> Logout
                     </button>
@@ -198,8 +198,9 @@
             </nav>
         </div>
     </header>
+
     <!-- Dashboard Main Area -->
-    <main style="padding: 140px 0 80px; background-color: var(--bg-secondary); min-height: 100vh;">
+    <main style="padding: 160px 0 80px; background-color: var(--bg-secondary); min-height: 100vh;">
         <div class="container">
             
             <!-- Welcome Header -->
@@ -259,7 +260,7 @@
             </div>
 
             <!-- Appointments Table Card -->
-            <div class="glass-card" style="padding: 30px; margin-bottom: 40px;">
+            <div class="card-bespoke" style="padding: 30px; margin-bottom: 40px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
                     <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 10px;">
                         <i data-lucide="clock" style="color: var(--primary);"></i> Active Scheduling Queue
