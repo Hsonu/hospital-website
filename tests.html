@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Individual Diagnostic Tests | LifeCare Diagnostics</title>
+    <title>Individual Diagnostic Tests | Assurx Diagnostics</title>
     <meta name="description" content="Browse our complete list of individual clinical laboratory tests including CBC, Lipid Profile, Thyroid scans, Vitamin B12, and HbA1c. Book online with free home collection.">
     
     <!-- CSS Stylesheets -->
@@ -38,7 +38,7 @@
                     </div>
                     <div class="top-bar-info">
                         <i data-lucide="mail" style="width: 14px; height: 14px;"></i>
-                        <span>support@lifecarehealth.com</span>
+                        <span>support@assurxhealth.com</span>
                     </div>
                 </div>
                 <div class="top-bar-right">
@@ -55,7 +55,7 @@
                 <!-- Logo -->
                 <a href="index.html" class="logo" id="header-logo">
                     <i data-lucide="heart-pulse" style="width: 28px; height: 28px;"></i>
-                    LifeCare<span>Center</span>
+                    Assurx
                 </a>
 
                 <!-- Navigation Center Menu -->
@@ -361,10 +361,10 @@
                 <div class="footer-col">
                     <a href="index.html" class="logo">
                         <i data-lucide="heart-pulse" style="width: 24px; height: 24px;"></i>
-                        LifeCare<span>Center</span>
+                        Assurx
                     </a>
                     <p class="footer-text">
-                        LifeCare Hospital & Diagnostic Center is a premium healthcare provider offering NABL-standard medical laboratory testing, expert OPD doctor consultations, and advanced diagnostic imaging.
+                        Assurx Hospital & Diagnostic Center is a premium healthcare provider offering NABL-standard medical laboratory testing, expert OPD doctor consultations, and advanced diagnostic imaging.
                     </p>
                     <div class="social-links">
                         <a href="#" class="social-link" aria-label="Facebook"><i data-lucide="facebook"></i></a>
@@ -412,7 +412,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 LifeCare Hospital & Diagnostic Center. All Rights Reserved.</p>
+                <p>&copy; 2026 Assurx Hospital & Diagnostic Center. All Rights Reserved.</p>
                 <div class="footer-bottom-links">
                     <a href="#">Privacy Policy</a>
                     <a href="#">Terms of Service</a>
@@ -423,22 +423,8 @@
     </footer>
 
     <!-- Floating Action Buttons -->
-    <div class="floating-actions">
-        <!-- WhatsApp -->
-        <a href="https://wa.me/18005550199" target="_blank" class="float-btn float-whatsapp pulse-green" aria-label="Chat on WhatsApp">
-            <i data-lucide="message-square"></i>
-            <span class="float-btn-tooltip">Chat with us</span>
-        </a>
-        <!-- Call -->
-        <a href="tel:+18005550199" class="float-btn float-call pulse-blue" aria-label="Call Emergency Line">
-            <i data-lucide="phone"></i>
-            <span class="float-btn-tooltip">Call Emergency Desk</span>
-        </a>
-        <!-- Book Appointment Calendar -->
-        <a href="appointment.html" class="float-btn float-appointment" aria-label="Book Appointment Now">
-            <i data-lucide="calendar"></i>
-            <span class="float-btn-tooltip">Book Appointment</span>
-        </a>
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions" style="bottom: 90px; z-index: 998;">
         <!-- Back to Top -->
         <button id="back-to-top" class="float-btn float-backtop" aria-label="Back To Top">
             <i data-lucide="arrow-up"></i>
@@ -447,6 +433,66 @@
 
     <!-- JS Scripts -->
     <script src="js/app.js"></script>
+    <script>
+        // Dynamically inject admin-added custom tests from localStorage
+        (function() {
+            const customTests = JSON.parse(localStorage.getItem('custom_tests')) || [];
+            const grid = document.getElementById('tests-grid');
+            if (!grid || customTests.length === 0) return;
+
+            // Category label mapping
+            const categoryLabels = {
+                blood: 'Blood Test',
+                urine: 'Urine Test',
+                sonography: 'Sonography',
+                package: 'Health Package',
+                covid: 'Covid Test',
+                imaging: 'Imaging'
+            };
+
+            // Sample type mapping
+            const sampleTypes = {
+                blood: 'Blood sample',
+                urine: 'Urine sample',
+                sonography: 'Scan procedure',
+                package: 'Multiple samples',
+                covid: 'Swab sample',
+                imaging: 'Imaging scan'
+            };
+
+            customTests.forEach(test => {
+                const card = document.createElement('div');
+                card.className = 'card-bespoke test-card-item';
+                card.setAttribute('data-category', test.category);
+                card.style.cssText = 'display: flex; flex-direction: column; justify-content: space-between;';
+
+                const label = categoryLabels[test.category] || test.category;
+                const sample = sampleTypes[test.category] || 'Sample required';
+
+                card.innerHTML = `
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                            <span class="badge badge-info">${label}</span>
+                        </div>
+                        <h3 class="test-name" style="font-size: 1.2rem; margin-bottom: 8px;">${test.name}</h3>
+                        <p class="test-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+                            Custom diagnostic test added by administrator.
+                        </p>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; border-top: 1px dashed var(--border-color); padding-top: 12px;">
+                            <div><i data-lucide="clock" style="width: 12px; height: 12px; vertical-align: middle;"></i> 24 Hours</div>
+                            <div><i data-lucide="activity" style="width: 12px; height: 12px; vertical-align: middle;"></i> ${sample}</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px;">
+                        <button onclick="addToCart({id: '${test.id}', name: '${test.name.replace(/'/g, "\\'")}', price: 0})" class="btn btn-secondary" style="width: 100%;">Book Now</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        })();
+    </script>
     <script src="js/search.js"></script>
 </body>
 </html>

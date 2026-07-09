@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doctor Scheduling Dashboard - LifeCare Hospital</title>
+    <title>Doctor Scheduling Dashboard - Assurx Hospital</title>
     
     <!-- CSS Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
@@ -125,13 +125,98 @@
         .action-btn-cancel:hover {
             background-color: rgba(239, 68, 68, 0.1);
         }
+        /* Admin Catalog Manager Styles */
+        .catalog-manager { display: block; }
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .catalog-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+        .catalog-item:hover {
+            border-color: var(--primary);
+        }
+        .catalog-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .catalog-item-name {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+        .catalog-item-meta {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .catalog-delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #ef4444;
+            padding: 4px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .catalog-delete-btn:hover {
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+        .catalog-add-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+        }
+        .catalog-add-form .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .catalog-add-form .form-group input,
+        .catalog-add-form .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .catalog-add-form .form-group input:focus,
+        .catalog-add-form .form-group select:focus {
+            border-color: var(--primary);
+        }
         @media (max-width: 992px) {
             .dashboard-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+            .catalog-add-form {
+                grid-template-columns: 1fr 1fr;
+            }
         }
         @media (max-width: 576px) {
             .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .catalog-add-form {
                 grid-template-columns: 1fr;
             }
         }
@@ -158,7 +243,7 @@
                     </div>
                     <div class="top-bar-info">
                         <i data-lucide="mail" style="width: 14px; height: 14px;"></i>
-                        <span>support@lifecarehealth.com</span>
+                        <span>support@assurxhealth.com</span>
                     </div>
                 </div>
                 <div class="top-bar-right">
@@ -175,7 +260,7 @@
                 <!-- Logo -->
                 <a href="index.html" class="logo" id="header-logo">
                     <i data-lucide="heart-pulse" style="width: 28px; height: 28px;"></i>
-                    LifeCare<span>Center</span>
+                    Assurx
                 </a>
 
                 <!-- Navigation Center Menu -->
@@ -206,8 +291,8 @@
             <!-- Welcome Header -->
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px;">
                 <div>
-                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">Clinical Panel</span>
-                    <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--text-primary); margin-top: 4px;">Welcome, Dr. Jenkins</h1>
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px;">Admin Panel</span>
+                    <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--text-primary); margin-top: 4px;">Welcome, System Administrator</h1>
                 </div>
                 <div style="background: var(--bg-primary); padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-weight: 600; display: flex; align-items: center; gap: 8px; font-size: 0.9rem;">
                     <i data-lucide="calendar" style="color: var(--primary); width: 18px; height: 18px;"></i>
@@ -259,8 +344,23 @@
                 </div>
             </div>
 
-            <!-- Appointments Table Card -->
-            <div class="card-bespoke" style="padding: 30px; margin-bottom: 40px;">
+            <!-- Dashboard Navigation Tabs -->
+            <div class="dashboard-tabs" style="display: flex; gap: 12px; margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+                <button class="btn btn-outline dashboard-tab-btn active" onclick="switchDashboardTab('scheduling-queue')" style="padding: 10px 20px; font-weight: 700; border-radius: var(--radius-sm);">
+                    <i data-lucide="clock" style="width: 16px; height: 16px; margin-right: 8px; vertical-align: middle;"></i> Scheduling Queue
+                </button>
+                <button id="catalog-tab-btn" class="btn btn-outline dashboard-tab-btn" onclick="switchDashboardTab('catalog-manager')" style="padding: 10px 20px; font-weight: 700; border-radius: var(--radius-sm); display: none;">
+                    <i data-lucide="flask-conical" style="width: 16px; height: 16px; margin-right: 8px; vertical-align: middle;"></i> Diagnostics Catalog
+                </button>
+                <button id="requests-tab-btn" class="btn btn-outline dashboard-tab-btn" onclick="switchDashboardTab('callback-requests')" style="padding: 10px 20px; font-weight: 700; border-radius: var(--radius-sm); display: none;">
+                    <i data-lucide="phone-call" style="width: 16px; height: 16px; margin-right: 8px; vertical-align: middle;"></i> Help Center Requests
+                </button>
+            </div>
+
+            <!-- Scheduling Queue Section -->
+            <div id="section-scheduling-queue">
+                <!-- Appointments Table Card -->
+                <div class="card-bespoke" style="padding: 30px; margin-bottom: 40px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
                     <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 10px;">
                         <i data-lucide="clock" style="color: var(--primary);"></i> Active Scheduling Queue
@@ -289,19 +389,179 @@
                 </div>
             </div>
 
+            <!-- Admin Catalog Manager (visible only for admin login) -->
+            <div id="section-catalog-manager" style="display: none;">
+                <div id="catalog-manager" class="catalog-manager">
+                <div class="card-bespoke" style="padding: 30px; margin-bottom: 40px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 10px;">
+                            <i data-lucide="flask-conical" style="color: var(--accent);"></i> Manage Diagnostics & Packages Catalog
+                        </h3>
+                        <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Admin Only</span>
+                    </div>
+
+                    <!-- Existing Catalog Items -->
+                    <div id="catalog-list" class="catalog-grid">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- Add New Test Form -->
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 20px; margin-top: 8px;">
+                        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 16px;">Add New Diagnostic Test / Package</h4>
+                        <form id="add-test-form" class="catalog-add-form" onsubmit="addNewTest(event)" style="grid-template-columns: 1fr 1fr auto;">
+                            <div class="form-group">
+                                <label>Test / Package Name</label>
+                                <input type="text" id="new-test-name" placeholder="e.g. Serum Electrolytes" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="new-test-category" required>
+                                    <option value="blood">Blood Test</option>
+                                    <option value="urine">Urine Test</option>
+                                    <option value="sonography">Sonography</option>
+                                    <option value="package">Health Package</option>
+                                    <option value="covid">Covid Test</option>
+                                    <option value="imaging">Imaging (X-Ray/CT/MRI)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem; white-space: nowrap;">+ Add</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <!-- Help Center Requests (visible only for admin) -->
+            <div id="section-callback-requests" style="display: none;">
+                <div class="card-bespoke" style="padding: 30px; margin-bottom: 40px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 10px;">
+                            <i data-lucide="phone-call" style="color: var(--primary);"></i> Callback Requests Log
+                        </h3>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <button onclick="openAdminAddCallbackModal()" class="btn btn-primary" style="padding: 6px 12px; font-size: 0.8rem; border-radius: var(--radius-sm); font-weight: 700;">
+                                + Add Request
+                            </button>
+                            <button onclick="exportCallbacksToCSV()" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                                <i data-lucide="download" style="width: 14px; height: 14px; margin-right: 4px; vertical-align: middle;"></i> Export CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filters toolbar -->
+                    <div style="display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <input type="text" id="requests-search" placeholder="Search by name, phone, email, city..." oninput="filterCallbackRequests()" style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); font-size: 0.85rem; outline: none; flex: 1; min-width: 200px;">
+                        
+                        <select id="requests-filter-status" onchange="filterCallbackRequests()" style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); font-size: 0.85rem; outline: none;">
+                            <option value="all">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Called">Called</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        
+                        <select id="requests-filter-service" onchange="filterCallbackRequests()" style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); font-size: 0.85rem; outline: none;">
+                            <option value="all">All Services</option>
+                            <option value="Blood Test">Blood Test</option>
+                            <option value="Home Sample Collection">Home Sample Collection</option>
+                            <option value="Pathology Test">Pathology Test</option>
+                            <option value="Doctor Consultation">Doctor Consultation</option>
+                            <option value="Health Packages">Health Packages</option>
+                            <option value="Download Report">Download Report</option>
+                        </select>
+                    </div>
+
+                    <!-- Requests Table -->
+                    <div class="table-responsive">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Contact</th>
+                                    <th>Location & Service</th>
+                                    <th>Message</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="callbacks-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div id="callbacks-pagination" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                        <!-- JS Pagination Controls -->
+                    </div>
+                </div>
+            </div>
+
         </div>
     </main>
+
+    <!-- Admin Add Callback Modal -->
+    <div id="admin-add-callback-modal" class="callback-modal">
+        <div class="callback-modal-backdrop" onclick="closeAdminAddCallbackModal()"></div>
+        <div class="callback-modal-content">
+            <div class="callback-modal-header">
+                <h3 style="font-size: 1.15rem; font-weight: 800; margin: 0; color: #ffffff !important;">Add Callback Request</h3>
+                <button onclick="closeAdminAddCallbackModal()" class="support-close-btn" style="color: #ffffff; background: none; border: none; cursor: pointer;">
+                    <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+                </button>
+            </div>
+            <form id="admin-add-callback-form" onsubmit="submitAdminAddCallbackForm(event)">
+                <div class="callback-modal-body">
+                    <div class="callback-form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="admin-cb-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="callback-form-group">
+                        <label>Mobile Number *</label>
+                        <input type="tel" id="admin-cb-mobile" placeholder="9876543210" required>
+                    </div>
+                    <div class="callback-form-group">
+                        <label>Email (Optional)</label>
+                        <input type="email" id="admin-cb-email" placeholder="john@example.com">
+                    </div>
+                    <div class="callback-form-group">
+                        <label>City</label>
+                        <input type="text" id="admin-cb-city" placeholder="City name">
+                    </div>
+                    <div class="callback-form-group">
+                        <label>Select Service</label>
+                        <select id="admin-cb-service">
+                            <option value="Blood Test">Blood Test</option>
+                            <option value="Home Sample Collection">Home Sample Collection</option>
+                            <option value="Pathology Test">Pathology Test</option>
+                            <option value="Doctor Consultation">Doctor Consultation</option>
+                            <option value="Health Packages">Health Packages</option>
+                            <option value="Download Report">Download Report</option>
+                        </select>
+                    </div>
+                    <div class="callback-form-group">
+                        <label>Message</label>
+                        <textarea id="admin-cb-message" placeholder="Describe how we can assist you..."></textarea>
+                    </div>
+                </div>
+                <div class="support-footer" style="padding: 16px 24px;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Add Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-bottom" style="border-top: none; padding-top: 0; text-align: center;">
-                <p>&copy; 2026 LifeCare Hospital & Diagnostic Center. Clinical Portal Admin Access.</p>
+                <p>&copy; 2026 Assurx Hospital & Diagnostic Center. Clinical Portal Admin Access.</p>
             </div>
         </div>
     </footer>
 
     <!-- JS Scripts -->
+    <script src="js/tests-data.js"></script>
     <script src="js/app.js"></script>
     <script>
         // Log out Doctor
@@ -476,6 +736,392 @@
             }
         };
 
+        // Admin catalog management functions
+        function renderCatalog() {
+            const catalogList = document.getElementById('catalog-list');
+            if (!catalogList) return;
+
+            // Combine default + custom tests
+            const defaultTests = (typeof DIAGNOSTIC_TESTS_DATA !== 'undefined') ? DIAGNOSTIC_TESTS_DATA : [];
+            const customTests = JSON.parse(localStorage.getItem('custom_tests')) || [];
+            const allTests = defaultTests.concat(customTests);
+
+            catalogList.innerHTML = '';
+            allTests.forEach((test, index) => {
+                const isCustom = index >= defaultTests.length;
+                const customIndex = index - defaultTests.length;
+                const item = document.createElement('div');
+                item.className = 'catalog-item';
+                item.innerHTML = `
+                    <div class="catalog-item-info">
+                        <span class="catalog-item-name">${test.name}</span>
+                        <span class="catalog-item-meta">${test.category} &bull; ${test.id}${isCustom ? ' &bull; <span style="color: var(--accent);">Custom</span>' : ''}</span>
+                    </div>
+                    ${isCustom ? `<button class="catalog-delete-btn" onclick="deleteCustomTest(${customIndex})" title="Remove"><i data-lucide="trash-2" style="width:16px;height:16px;"></i></button>` : ''}
+                `;
+                catalogList.appendChild(item);
+            });
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        window.addNewTest = function(event) {
+            event.preventDefault();
+            const name = document.getElementById('new-test-name').value.trim();
+            const category = document.getElementById('new-test-category').value;
+
+            if (!name) {
+                alert('Please enter a test name.');
+                return;
+            }
+
+            // Auto-generate unique ID from category prefix + name
+            const prefix = category === 'package' ? 'pkg' : category === 'sonography' ? 'sono' : 'test';
+            const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            let id = prefix + '-' + slug;
+
+            // Check for duplicate ID and add a number suffix if needed
+            const defaultTests = (typeof DIAGNOSTIC_TESTS_DATA !== 'undefined') ? DIAGNOSTIC_TESTS_DATA : [];
+            const customTests = JSON.parse(localStorage.getItem('custom_tests')) || [];
+            const allIds = defaultTests.map(t => t.id).concat(customTests.map(t => t.id));
+            let counter = 1;
+            let finalId = id;
+            while (allIds.includes(finalId)) {
+                finalId = id + '-' + counter;
+                counter++;
+            }
+
+            customTests.push({ id: finalId, name, category });
+            localStorage.setItem('custom_tests', JSON.stringify(customTests));
+            document.getElementById('add-test-form').reset();
+            renderCatalog();
+            alert('"' + name + '" has been added to the catalog successfully!');
+        };
+
+        window.deleteCustomTest = function(customIndex) {
+            const customTests = JSON.parse(localStorage.getItem('custom_tests')) || [];
+            if (customIndex >= 0 && customIndex < customTests.length) {
+                const removedName = customTests[customIndex].name;
+                if (confirm('Remove "' + removedName + '" from the catalog?')) {
+                    customTests.splice(customIndex, 1);
+                    localStorage.setItem('custom_tests', JSON.stringify(customTests));
+                    renderCatalog();
+                }
+            }
+        };
+
+        // Callbacks requests state
+        let allCallbacks = [];
+        let filteredCallbacks = [];
+        let callbacksCurrentPage = 1;
+        const callbacksPerPage = 10;
+
+        // Switch Dashboard Tabs
+        window.switchDashboardTab = function(tabId) {
+            const tabs = ['scheduling-queue', 'catalog-manager', 'callback-requests'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`section-${t}`);
+                if (el) el.style.display = t === tabId ? 'block' : 'none';
+            });
+
+            // Update active buttons styling
+            const buttons = document.querySelectorAll('.dashboard-tab-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(tabId)) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            if (tabId === 'callback-requests') {
+                fetchCallbacks();
+            }
+        };
+
+        // Fetch Callbacks requests from backend
+        window.fetchCallbacks = function() {
+            const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:8000' : '';
+            fetch(`${API_BASE}/api/admin/callbacks`)
+                .then(res => res.json())
+                .then(data => {
+                    allCallbacks = data;
+                    filterCallbackRequests();
+                })
+                .catch(err => {
+                    console.error('Failed to load callback requests:', err);
+                });
+        };
+
+        // Filter and Search Callbacks
+        window.filterCallbackRequests = function() {
+            const search = document.getElementById('requests-search').value.toLowerCase().trim();
+            const status = document.getElementById('requests-filter-status').value;
+            const service = document.getElementById('requests-filter-service').value;
+
+            filteredCallbacks = allCallbacks.filter(item => {
+                const matchesSearch = !search || 
+                    item.name.toLowerCase().includes(search) ||
+                    item.mobile.toLowerCase().includes(search) ||
+                    item.email.toLowerCase().includes(search) ||
+                    item.city.toLowerCase().includes(search) ||
+                    (item.message && item.message.toLowerCase().includes(search));
+
+                const matchesStatus = status === 'all' || item.status === status;
+                const matchesService = service === 'all' || item.selectedService === service;
+
+                return matchesSearch && matchesStatus && matchesService;
+            });
+
+            callbacksCurrentPage = 1;
+            renderCallbacksTable();
+        };
+
+        // Render Callbacks requests list
+        window.renderCallbacksTable = function() {
+            const tbody = document.getElementById('callbacks-tbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = '';
+            
+            if (filteredCallbacks.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                            <i data-lucide="inbox" style="width: 32px; height: 32px; margin-bottom: 8px;"></i>
+                            <p>No callback requests found matching the criteria.</p>
+                        </td>
+                    </tr>
+                `;
+                document.getElementById('callbacks-pagination').innerHTML = '';
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+
+            // Pagination slice
+            const start = (callbacksCurrentPage - 1) * callbacksPerPage;
+            const end = start + callbacksPerPage;
+            const paginated = filteredCallbacks.slice(start, end);
+
+            paginated.forEach(item => {
+                const row = document.createElement('tr');
+                
+                // Status badge
+                let statusClass = 'status-scheduled';
+                if (item.status === 'Called') statusClass = 'status-completed';
+                if (item.status === 'Cancelled') statusClass = 'status-cancelled';
+
+                const formattedDate = new Date(item.createdDate).toLocaleDateString('en-US', {
+                    year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+
+                row.innerHTML = `
+                    <td>
+                        <div style="font-weight: 700; color: var(--text-primary);">${item.name}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">${item.city || 'No City Specified'}</div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 600; color: var(--text-primary);">${item.mobile}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">${item.email || 'No Email Specified'}</div>
+                    </td>
+                    <td>
+                        <span style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">${item.selectedService || 'General Request'}</span>
+                    </td>
+                    <td>
+                        <div style="font-size: 0.85rem; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${item.message || ''}">${item.message || '<span style="color:var(--text-muted); font-style:italic;">No message</span>'}</div>
+                    </td>
+                    <td>
+                        <span class="status-pill ${statusClass}">${item.status}</span>
+                    </td>
+                    <td>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">${formattedDate}</div>
+                    </td>
+                    <td style="text-align: right;">
+                        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                            <button onclick="updateCallbackStatus('${item._id}', 'Called')" class="action-btn action-btn-complete" title="Mark Called" ${item.status === 'Called' ? 'disabled style="opacity:0.3; cursor:default;"' : ''}>
+                                <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
+                            </button>
+                            <button onclick="updateCallbackStatus('${item._id}', 'Cancelled')" class="action-btn action-btn-cancel" title="Mark Cancelled" ${item.status === 'Cancelled' ? 'disabled style="opacity:0.3; cursor:default;"' : ''}>
+                                <i data-lucide="x-circle" style="width: 18px; height: 18px;"></i>
+                            </button>
+                            <button onclick="deleteCallbackRequest('${item._id}')" class="action-btn" style="color: #ef4444;" title="Delete Record">
+                                <i data-lucide="trash-2" style="width: 18px; height: 18px;"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            renderCallbacksPagination();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        };
+
+        // Render Pagination controls
+        window.renderCallbacksPagination = function() {
+            const totalPages = Math.ceil(filteredCallbacks.length / callbacksPerPage);
+            const container = document.getElementById('callbacks-pagination');
+            if (!container) return;
+
+            const startIdx = (callbacksCurrentPage - 1) * callbacksPerPage + 1;
+            const endIdx = Math.min(startIdx + callbacksPerPage - 1, filteredCallbacks.length);
+
+            container.innerHTML = `
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                    Showing <strong>${startIdx}-${endIdx}</strong> of <strong>${filteredCallbacks.length}</strong> requests
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" ${callbacksCurrentPage === 1 ? 'disabled style="opacity:0.5; cursor:default;"' : ''} onclick="changeCallbacksPage(-1)">Previous</button>
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" ${callbacksCurrentPage === totalPages ? 'disabled style="opacity:0.5; cursor:default;"' : ''} onclick="changeCallbacksPage(1)">Next</button>
+                </div>
+            `;
+        };
+
+        window.changeCallbacksPage = function(direction) {
+            callbacksCurrentPage += direction;
+            renderCallbacksTable();
+        };
+
+        // Update callback request status
+        window.updateCallbackStatus = function(id, status) {
+            const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:8000' : '';
+            fetch(`${API_BASE}/api/admin/callbacks/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status })
+            })
+            .then(res => {
+                if (!res.ok) throw new Error();
+                return res.json();
+            })
+            .then(() => {
+                fetchCallbacks();
+            })
+            .catch(err => {
+                alert('Failed to update request status.');
+            });
+        };
+
+        // Delete callback request
+        window.deleteCallbackRequest = function(id) {
+            if (!confirm('Are you sure you want to delete this request record?')) {
+                return;
+            }
+            const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:8000' : '';
+            fetch(`${API_BASE}/api/admin/callbacks/${id}`, {
+                method: 'DELETE'
+            })
+            .then(res => {
+                if (!res.ok) throw new Error();
+                return res.json();
+            })
+            .then(() => {
+                fetchCallbacks();
+            })
+            .catch(err => {
+                alert('Failed to delete request record.');
+            });
+        };
+
+        // Toggle Admin Add Callback Modal
+        window.openAdminAddCallbackModal = function() {
+            const modal = document.getElementById('admin-add-callback-modal');
+            if (modal) {
+                modal.classList.add('open');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+        };
+
+        window.closeAdminAddCallbackModal = function() {
+            const modal = document.getElementById('admin-add-callback-modal');
+            if (modal) {
+                modal.classList.remove('open');
+            }
+        };
+
+        window.submitAdminAddCallbackForm = function(event) {
+            event.preventDefault();
+            const name = document.getElementById('admin-cb-name').value.trim();
+            const mobile = document.getElementById('admin-cb-mobile').value.trim();
+            const email = document.getElementById('admin-cb-email').value.trim();
+            const city = document.getElementById('admin-cb-city').value.trim();
+            const selectedService = document.getElementById('admin-cb-service').value;
+            const message = document.getElementById('admin-cb-message').value.trim();
+
+            if (!name || !mobile) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Mobile validation
+            const mobileRegex = /^[0-9+\s-]{8,15}$/;
+            if (!mobileRegex.test(mobile)) {
+                alert('Please enter a valid mobile number.');
+                return;
+            }
+
+            const data = { name, mobile, email, city, selectedService, message };
+            const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:8000' : '';
+
+            fetch(`${API_BASE}/api/callback`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => {
+                if (!res.ok) throw new Error();
+                return res.json();
+            })
+            .then(() => {
+                alert('Callback request added successfully!');
+                document.getElementById('admin-add-callback-form').reset();
+                closeAdminAddCallbackModal();
+                fetchCallbacks(); // Refresh the table
+            })
+            .catch(() => {
+                alert('Failed to add callback request. Please try again.');
+            });
+        };
+
+        // Export callback requests to CSV
+        window.exportCallbacksToCSV = function() {
+            if (filteredCallbacks.length === 0) {
+                alert('No data to export.');
+                return;
+            }
+
+            const headers = ['Name', 'Mobile', 'Email', 'City', 'Service', 'Message', 'Status', 'Date'];
+            const rows = filteredCallbacks.map(item => [
+                item.name,
+                item.mobile,
+                item.email || '',
+                item.city || '',
+                item.selectedService || '',
+                (item.message || '').replace(/"/g, '""'), // escape quotes
+                item.status,
+                new Date(item.createdDate).toISOString()
+            ]);
+
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + [headers.join(','), ...rows.map(e => e.map(val => `"${val}"`).join(','))].join('\n');
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Callback_Requests_Export_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+
+        // Enforce login validation on script execution
+        (function() {
+            const loggedInUser = sessionStorage.getItem('loggedInUser');
+            if (loggedInUser !== 'admin') {
+                alert('Access denied! Admin authorization is required.');
+                window.location.href = 'login.html';
+            }
+        })();
+
         // Initialize display
         document.addEventListener('DOMContentLoaded', () => {
             // Set current date string
@@ -483,6 +1129,19 @@
             document.getElementById('current-date-display').innerText = new Date().toLocaleDateString('en-US', options);
             
             renderDashboard();
+            renderCatalog();
+
+            // Toggle admin tabs
+            const loggedInUser = sessionStorage.getItem('loggedInUser');
+            if (loggedInUser === 'admin') {
+                const welcomeH1 = document.querySelector('main h1');
+                if (welcomeH1) welcomeH1.textContent = 'Welcome, System Administrator';
+
+                const catalogTabBtn = document.getElementById('catalog-tab-btn');
+                const requestsTabBtn = document.getElementById('requests-tab-btn');
+                if (catalogTabBtn) catalogTabBtn.style.display = 'block';
+                if (requestsTabBtn) requestsTabBtn.style.display = 'block';
+            }
         });
     </script>
 </body>

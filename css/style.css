@@ -26,9 +26,9 @@
     --primary-hover: #121c40;
     --primary-rgb: 30, 42, 90;
 
-    --accent: #b45309;              /* Warm Amber Gold */
-    --accent-hover: #92400e;
-    --accent-rgb: 180, 83, 9;
+    --accent: #d97706;              /* Vibrant Amber Gold */
+    --accent-hover: #b45309;
+    --accent-rgb: 217, 119, 6;
 
     --border-color: #cbd5e1;
     --border-hover: #94a3b8;
@@ -90,7 +90,7 @@
 
 html {
     scroll-behavior: smooth;
-    font-size: 16px;
+    font-size: clamp(14px, 0.6vw + 11px, 18px);
     overflow-x: hidden !important;
 }
 
@@ -409,7 +409,7 @@ header .container {
 }
 
 .logo span {
-    color: var(--accent) !important;
+    color: #fbbf24 !important;
 }
 
 .nav-menu {
@@ -421,8 +421,8 @@ header .container {
 .nav-link {
     font-family: var(--font-heading);
     font-size: 0.85rem;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95) !important;
     position: relative;
     padding: 8px 0;
     white-space: nowrap;
@@ -439,7 +439,7 @@ header .container {
     left: 50%;
     width: 0;
     height: 2px;
-    background-color: var(--accent);
+    background-color: #fbbf24;
     transition: var(--transition);
     transform: translateX(-50%);
 }
@@ -792,12 +792,12 @@ footer {
 /* Floating Actions */
 .floating-actions {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
+    bottom: 90px;
+    right: 24px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    z-index: 98;
+    z-index: 998;
 }
 
 .float-btn {
